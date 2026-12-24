@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "policy_id": "m05_rotation_comparison",
+  "policy_version": "1.0.0",
+  "methodology": "Option B transparent evidence-informed prototype; weights and cutoffs are engineering assumptions, not validated agronomic coefficients.",
+  "weights": [
+    {"factor_id": "climate", "weight": 30},
+    {"factor_id": "water", "weight": 25},
+    {"factor_id": "soil", "weight": 20},
+    {"factor_id": "profitability", "weight": 15},
+    {"factor_id": "rotation", "weight": 10}
+  ],
+  "minimum_evaluated_weight_coverage_pct": 60,
+  "essential_scenario_factors": ["climate", "water"],
+  "profitability_available_in_m05": false,
+  "tie_tolerance": 0.000001,
+  "near_tie_margin_index_points": 5,
+  "sensitivity_perturbation_points": 10,
+  "sensitivity_policy": "one-at-a-time bounded score perturbation; clip 0–100; preserve one common factor set and original weights"
+}

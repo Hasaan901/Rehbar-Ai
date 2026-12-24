@@ -1,0 +1,235 @@
+# Config-driven Regional Packs for Rehbar / Kisan AI
+# Loaded by services/regions.py (never shadows config.py module).
+# Primary live engine: Pakistan — Punjab (pk_punjab)
+# Pilot demo config: UAE — Abu Dhabi / Al Ain / Liwa (ae_uae)
+
+default_region: pk_punjab
+
+regions:
+  pk_punjab:
+    id: pk_punjab
+    label: "Pakistan — Punjab"
+    label_ur: "پاکستان — پنجاب"
+    label_pa: "پاکستان — پنجاب"
+    country_code: "PK"
+    currency: "PKR"
+    currency_symbol: "PKR"
+    area_unit: "acre"
+    yield_unit: "maund"
+    yield_unit_kg: 40
+    fx_from_pkr: 1.0
+    default_languages: ["en", "ur", "pa"]
+    emergency_agency: "Punjab Agriculture Dept / PDMA"
+    emergency_agency_ur: "محکمہ زراعت پنجاب / پی ڈی ایم اے"
+    emergency_agency_pa: "محکمہ زراعت پنجاب / پی ڈی ایم اے"
+    rate_provenance: "official_reference_benchmark"
+    rate_provenance_note: "Official govt/AMIS reference benchmarks (verify locally before purchase)."
+    thresholds:
+      heatwave_c: 42.0
+      severe_heatwave_c: 45.0
+      flood_rain_mm_24h: 65.0
+      drought_rain_mm_7d: 2.0
+      water_quota_m3_per_acre: 1800
+    overcharge_alert_pct: 8.0
+    underpay_alert_pct: 8.0
+    districts:
+      sheikhupura:
+        name: "Sheikhupura"
+        name_ur: "شیخوپورہ"
+        name_pa: "شیخوپورہ"
+        markaz: "Sheikhupura Markaz"
+        lat: 31.7167
+        lon: 73.9850
+        has_verified_climate_snapshot: true
+      faisalabad:
+        name: "Faisalabad"
+        name_ur: "فیصل آباد"
+        name_pa: "فیصل آباد"
+        markaz: "Faisalabad Saddar"
+        lat: 31.4504
+        lon: 73.1350
+        has_verified_climate_snapshot: true
+      bahawalpur:
+        name: "Bahawalpur"
+        name_ur: "بہاولپور"
+        name_pa: "بہاولپور"
+        markaz: "Bahawalpur Central"
+        lat: 29.3956
+        lon: 71.6836
+        has_verified_climate_snapshot: true
+    fertilizer_reference_rates:
+      urea_50kg:
+        name: "Urea (50 kg bag)"
+        govt_rate: 4400
+        unit: "PKR/bag"
+        source: "Punjab Govt Official Reference"
+      dap_50kg:
+        name: "DAP (50 kg bag)"
+        govt_rate: 12000
+        unit: "PKR/bag"
+        source: "Punjab Govt Official Reference"
+    crop_reference_rates:
+      wheat:
+        name: "Wheat"
+        mandi_rate: 3900
+        unit: "PKR/maund"
+        source: "AMIS Punjab Reference"
+        typical_yield_maund_per_acre: 38
+        nitrogen_fixer: false
+        fertilizer_bags_urea_per_acre: 2.0
+        diesel_liters_per_acre: 32
+        irrigation_events: 5
+      rice:
+        name: "Rice"
+        mandi_rate: 4200
+        unit: "PKR/maund"
+        source: "AMIS Punjab Reference"
+        typical_yield_maund_per_acre: 45
+        nitrogen_fixer: false
+        fertilizer_bags_urea_per_acre: 2.5
+        diesel_liters_per_acre: 58
+        irrigation_events: 14
+      maize:
+        name: "Maize"
+        mandi_rate: 2800
+        unit: "PKR/maund"
+        source: "AMIS Punjab Reference"
+        typical_yield_maund_per_acre: 65
+        nitrogen_fixer: false
+        fertilizer_bags_urea_per_acre: 2.5
+        diesel_liters_per_acre: 36
+        irrigation_events: 7
+      chickpea:
+        name: "Chickpea (Gram)"
+        mandi_rate: 6500
+        unit: "PKR/maund"
+        source: "AMIS Punjab Reference"
+        typical_yield_maund_per_acre: 14
+        nitrogen_fixer: true
+        fertilizer_bags_urea_per_acre: 0.5
+        diesel_liters_per_acre: 16
+        irrigation_events: 2
+      mung_bean:
+        name: "Mung Bean"
+        mandi_rate: 7200
+        unit: "PKR/maund"
+        source: "AMIS Punjab Reference"
+        typical_yield_maund_per_acre: 11
+        nitrogen_fixer: true
+        fertilizer_bags_urea_per_acre: 0.5
+        diesel_liters_per_acre: 18
+        irrigation_events: 3
+      mustard:
+        name: "Mustard"
+        mandi_rate: 5600
+        unit: "PKR/maund"
+        source: "AMIS Punjab Reference"
+        typical_yield_maund_per_acre: 16
+        nitrogen_fixer: false
+        fertilizer_bags_urea_per_acre: 1.0
+        diesel_liters_per_acre: 20
+        irrigation_events: 3
+
+  ae_uae:
+    id: ae_uae
+    label: "UAE Pilot (Al Ain / Liwa)"
+    label_ur: "متحدہ عرب امارات (العین / لیوا)"
+    label_pa: "متحدہ عرب امارات (العین / لیوا)"
+    country_code: "AE"
+    currency: "AED"
+    currency_symbol: "AED"
+    area_unit: "hectare"
+    yield_unit: "kg"
+    yield_unit_kg: 1
+    fx_from_pkr: 0.0132
+    default_languages: ["en", "ar", "ur"]
+    emergency_agency: "UAE MOCCAE / ADAFSA"
+    emergency_agency_ur: "یو اے ای وزارتِ ماحولیات / عدافسا"
+    emergency_agency_pa: "یو اے ای وزارتِ ماحولیات / عدافسا"
+    rate_provenance: "indicative_pilot_benchmark"
+    rate_provenance_note: "Pilot demo config for arid food-security workflows (indicative AED benchmarks, not live feed)."
+    thresholds:
+      heatwave_c: 48.0
+      severe_heatwave_c: 50.0
+      flood_rain_mm_24h: 35.0
+      drought_rain_mm_7d: 0.5
+      water_quota_m3_per_acre: 1200
+    overcharge_alert_pct: 10.0
+    underpay_alert_pct: 10.0
+    districts:
+      al_ain:
+        name: "Al Ain"
+        name_ur: "العین"
+        name_pa: "العین"
+        markaz: "Al Ain Agricultural Oasis"
+        lat: 24.2075
+        lon: 55.7447
+        has_verified_climate_snapshot: false
+      liwa:
+        name: "Liwa Oasis"
+        name_ur: "لیوا نخلستان"
+        name_pa: "لیوا نخلستان"
+        markaz: "Liwa Desert Farms"
+        lat: 23.1333
+        lon: 53.7833
+        has_verified_climate_snapshot: false
+      abu_dhabi:
+        name: "Abu Dhabi"
+        name_ur: "ابوظہبی"
+        name_pa: "ابوظہبی"
+        markaz: "Abu Dhabi Food Hub"
+        lat: 24.4539
+        lon: 54.3773
+        has_verified_climate_snapshot: false
+    fertilizer_reference_rates:
+      urea_50kg:
+        name: "Urea (50 kg bag)"
+        govt_rate: 95
+        unit: "AED/bag"
+        source: "UAE Pilot Reference"
+      dap_50kg:
+        name: "DAP (50 kg bag)"
+        govt_rate: 165
+        unit: "AED/bag"
+        source: "UAE Pilot Reference"
+    crop_reference_rates:
+      wheat:
+        name: "Wheat (Pilot Trial)"
+        mandi_rate: 2.1
+        unit: "AED/kg"
+        source: "UAE Pilot Benchmark"
+        typical_yield_maund_per_acre: 32
+        nitrogen_fixer: false
+        fertilizer_bags_urea_per_acre: 1.8
+        diesel_liters_per_acre: 28
+        irrigation_events: 6
+      chickpea:
+        name: "Chickpea (Legume)"
+        mandi_rate: 4.5
+        unit: "AED/kg"
+        source: "UAE Pilot Benchmark"
+        typical_yield_maund_per_acre: 12
+        nitrogen_fixer: true
+        fertilizer_bags_urea_per_acre: 0.4
+        diesel_liters_per_acre: 14
+        irrigation_events: 3
+      mung_bean:
+        name: "Mung Bean (Legume)"
+        mandi_rate: 5.2
+        unit: "AED/kg"
+        source: "UAE Pilot Benchmark"
+        typical_yield_maund_per_acre: 10
+        nitrogen_fixer: true
+        fertilizer_bags_urea_per_acre: 0.4
+        diesel_liters_per_acre: 14
+        irrigation_events: 3
+      maize:
+        name: "Maize (Fodder)"
+        mandi_rate: 1.6
+        unit: "AED/kg"
+        source: "UAE Pilot Benchmark"
+        typical_yield_maund_per_acre: 55
+        nitrogen_fixer: false
+        fertilizer_bags_urea_per_acre: 2.2
+        diesel_liters_per_acre: 32
+        irrigation_events: 9

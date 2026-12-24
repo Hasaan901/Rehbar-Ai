@@ -1,0 +1,1455 @@
+{
+  "schema_version": 1,
+  "catalog_scope": {
+    "country": "Pakistan",
+    "province": "Punjab",
+    "pilot_district_ids": [
+      "sheikhupura",
+      "faisalabad",
+      "bahawalpur"
+    ],
+    "scope_note": "Pilot eligibility seasons are application limits, not claims of exclusive growing seasons. District fit must be supported separately; provincial recommendations are not silently narrowed to districts."
+  },
+  "crops": [
+    {
+      "crop_id": "wheat",
+      "names": {
+        "en": "Wheat",
+        "ur": "گندم",
+        "pa": "کنک",
+        "scientific_name": "Triticum aestivum L."
+      },
+      "crop_family": "Poaceae",
+      "mvp_supported_seasons": [
+        "rabi"
+      ],
+      "geographical_scope": {
+        "region": "Punjab, Pakistan",
+        "district_ids": [],
+        "district_note": "AARI page lists varieties for all irrigated areas or all irrigated and barani Punjab; no district-by-district match recorded."
+      },
+      "cultivation_notes": {
+        "en": "Punjab AARI lists variety-specific sowing periods; choose the current locally recommended variety and production system.",
+        "ur": "محکمہ زراعت پنجاب کی اقسام کی سفارشات مختلف کاشت اوقات بیان کرتی ہیں؛ مقامی طور پر منظور شدہ قسم اور طریقۂ کاشت دیکھیں۔",
+        "pa": "پنجاب محکمہ زراعت دیاں سفارشاں وچ ہر قسم دا وکھرا وقت اے؛ اپنے علاقے لئی منظور شدہ قسم تے طریقہ ویکھو۔"
+      },
+      "growing_windows": [
+        {
+          "window_id": "wheat_aari_variety_example",
+          "season": "rabi",
+          "mvp_eligible": true,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              11,
+              1
+            ],
+            "end": [
+              11,
+              20
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": null,
+          "cross_calendar_year": true,
+          "variety_assumption": "Example windows on the AARI page for Falak 2024 and Arooj 2022; not universal. Harvest period is not asserted.",
+          "source_ids": [
+            "punjab_wheat_aari"
+          ]
+        }
+      ],
+      "temperature": {
+        "value": null,
+        "unit": "degC",
+        "metric": null,
+        "growth_stage": null
+      },
+      "water": {
+        "value": {
+          "seasonal_crop_water_need_mm": {
+            "min": 450,
+            "max": 650,
+            "unit": "mm/total growing period",
+            "measure": "indicative total crop evapotranspiration / crop water need; FAO table estimate"
+          },
+          "relative_irrigation_demand": null,
+          "effective_rainfall_mm": null,
+          "irrigation_requirement_mm": null,
+          "measured_central_punjab_et_mm": {
+            "value": 421,
+            "unit": "mm/season",
+            "measure": "measured crop evapotranspiration (ET) in PCRWR Lahore lysimeter experiment",
+            "experimental_scope": "Central Punjab Lahore lysimeter; source-specific season and management; not rainfall or irrigation demand"
+          }
+        }
+      },
+      "soil": {
+        "value": {
+          "texture": null,
+          "drainage": null,
+          "ph_range": null,
+          "restriction_type": null
+        }
+      },
+      "rotation": {
+        "legume": false,
+        "notes": "No candidate-pair rotation restriction or quantified benefit is encoded."
+      },
+      "evidence": {
+        "identity": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_wheat"
+          ],
+          "support": "Kew accepts Triticum aestivum and classifies it in Poaceae."
+        },
+        "crop_family": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_wheat"
+          ],
+          "support": "Kew classification lists Poaceae."
+        },
+        "mvp_supported_seasons": {
+          "status": "prototype_assumption",
+          "source_ids": [
+            "punjab_wheat_aari"
+          ],
+          "support": "Rabi is this application's restricted candidate season, not a claim of exclusive agronomic season."
+        },
+        "growing_windows": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_wheat_aari"
+          ],
+          "support": "Falak 2024 and Arooj 2022 are listed for 1–20 November; recommendation is variety-specific."
+        },
+        "temperature": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No source-backed crop-stage temperature threshold was established for the local candidate set."
+        },
+        "water": {
+          "status": "sourced",
+          "source_ids": [
+            "fao_water_needs",
+            "pcrwr_central_punjab_water_2018"
+          ],
+          "support": "FAO Chapter 3 Table 14 indicates 450–650 mm per total growing period for Barley/Oats/Wheat. FAO labels the table values rough estimates. This is not effective rainfall or irrigation requirement; global guidance is not Punjab-calibrated. PCRWR 2018 also reports 421 mm measured total ET in its Lahore lysimeter study; it is not effective rainfall or irrigation requirement and is kept as a separate experimental reference."
+        },
+        "soil": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No verified soil preference or hard restriction encoded."
+        },
+        "rotation": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No applicable pairwise rule identified."
+        }
+      },
+      "computational_use": {
+        "growing_windows": {
+          "allowed": true,
+          "use": "descriptive seasonal aggregation only; require exact regional zone/district, crop activity and compatible variety or advisory-year scope",
+          "required_inputs": [
+            "farm district",
+            "candidate season",
+            "target crop year",
+            "crop/variety where available"
+          ],
+          "source_ids": [
+            "punjab_wheat_aari"
+          ],
+          "abstain_when": [
+            "district or regional zone is unmatched",
+            "source year is stale for a year-specific advisory",
+            "variety/activity does not match",
+            "only broad seasonal prototype is available"
+          ]
+        },
+        "temperature": {
+          "allowed": false,
+          "use": "none; descriptive source display only",
+          "required_inputs": [
+            "stage-matched local weather series",
+            "stage-specific agronomic threshold"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "no locally applicable stage-specific threshold",
+            "metric mismatch (e.g. daily maximum vs daytime optimum)",
+            "missing stage coverage"
+          ]
+        },
+        "water": {
+          "allowed": false,
+          "use": "none for candidate scoring; global/source numbers may be shown descriptively",
+          "required_inputs": [
+            "locally calibrated crop ETc or demand",
+            "effective rainfall",
+            "irrigation method and efficiency",
+            "soil storage and crop calendar"
+          ],
+          "source_ids": [
+            "fao_water_needs"
+          ],
+          "abstain_when": [
+            "crop water need is not locally calibrated",
+            "effective rainfall or irrigation inputs are missing",
+            "units or measure semantics differ"
+          ]
+        },
+        "soil": {
+          "allowed": false,
+          "use": "preference display only; no exclusion/scoring",
+          "required_inputs": [
+            "measured farm soil property with method and depth",
+            "agronomist-approved crop interpretation"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "farm soil is unknown",
+            "measurement method/depth is unavailable",
+            "only a preference or qualitative adverse condition exists"
+          ]
+        },
+        "rotation": {
+          "allowed": false,
+          "use": "descriptive considerations only",
+          "required_inputs": [
+            "known previous crop and relevant disease/rotation context"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "previous crop is unknown",
+            "evidence is general and not a candidate-pair rule"
+          ]
+        }
+      }
+    },
+    {
+      "crop_id": "chickpea",
+      "names": {
+        "en": "Chickpea",
+        "ur": "چنا",
+        "pa": "چھولے",
+        "scientific_name": "Cicer arietinum L."
+      },
+      "crop_family": "Fabaceae",
+      "mvp_supported_seasons": [
+        "rabi"
+      ],
+      "geographical_scope": {
+        "region": "Punjab, Pakistan",
+        "district_ids": [
+          "faisalabad",
+          "bahawalpur"
+        ],
+        "district_note": "The 2026 advisory names Faisalabad and Bahawalpur in the 15 October–15 November group; Sheikhupura is not explicitly covered by that group."
+      },
+      "cultivation_notes": {
+        "en": "The Punjab advisory gives different sowing windows by region and soil/irrigation context; its 2026 dates should be refreshed for later seasons.",
+        "ur": "پنجاب کی ہدایت میں علاقے، زمین کی نمی اور آبپاشی کے مطابق وقت مختلف ہے؛ 2026 کی تاریخیں اگلے برس کے لیے تازہ کی جائیں۔",
+        "pa": "پنجاب دی ہدایت علاقے، زمین دی نمی تے آبپاشی نال وقت بدل دی اے؛ 2026 دیاں تاریخاں اگلے سال لئی تازہ کرو۔"
+      },
+      "growing_windows": [
+        {
+          "window_id": "chickpea_punjab_2026_faisalabad_bahawalpur",
+          "season": "rabi",
+          "mvp_eligible": true,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              10,
+              15
+            ],
+            "end": [
+              11,
+              15
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": null,
+          "cross_calendar_year": true,
+          "variety_assumption": "Regional advisory for Faisalabad, Bahawalpur and other named central/southern Punjab districts; not verified for Sheikhupura. Advisory dated 2026-10-16.",
+          "source_ids": [
+            "punjab_chickpea_advisory_2026"
+          ]
+        }
+      ],
+      "temperature": {
+        "value": null,
+        "unit": "degC",
+        "metric": null,
+        "growth_stage": null
+      },
+      "water": {
+        "value": {
+          "seasonal_crop_water_need_mm": null,
+          "relative_irrigation_demand": null,
+          "effective_rainfall_mm": null,
+          "irrigation_requirement_mm": null
+        }
+      },
+      "soil": {
+        "value": {
+          "texture": null,
+          "drainage": null,
+          "ph_range": null,
+          "restriction_type": null
+        }
+      },
+      "rotation": {
+        "legume": true,
+        "notes": "Taxonomic family is Fabaceae; no quantified nitrogen or yield effect claimed."
+      },
+      "evidence": {
+        "identity": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_chickpea"
+          ],
+          "support": "Kew accepts Cicer arietinum."
+        },
+        "crop_family": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_chickpea"
+          ],
+          "support": "Kew classification lists Fabaceae."
+        },
+        "mvp_supported_seasons": {
+          "status": "prototype_assumption",
+          "source_ids": [
+            "punjab_chickpea_advisory_2026"
+          ],
+          "support": "Rabi is the restricted MVP season; it is not a universal season claim."
+        },
+        "growing_windows": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_chickpea_advisory_2026"
+          ],
+          "support": "The 2026 Punjab release gives 15 October–15 November for Faisalabad, Bahawalpur and named central/southern districts."
+        },
+        "temperature": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No local crop-stage threshold encoded."
+        },
+        "water": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No Punjab-specific water quantity encoded."
+        },
+        "soil": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No verified soil suitability range encoded."
+        },
+        "rotation": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_pulses_achievements"
+          ],
+          "support": "The institute mentions chickpea intercropping with September-sown sugarcane; that does not establish a rule for candidate crop sequences."
+        }
+      },
+      "computational_use": {
+        "growing_windows": {
+          "allowed": true,
+          "use": "descriptive seasonal aggregation only; require exact regional zone/district, crop activity and compatible variety or advisory-year scope",
+          "required_inputs": [
+            "farm district",
+            "candidate season",
+            "target crop year",
+            "crop/variety where available"
+          ],
+          "source_ids": [
+            "punjab_chickpea_advisory_2026"
+          ],
+          "abstain_when": [
+            "district or regional zone is unmatched",
+            "source year is stale for a year-specific advisory",
+            "variety/activity does not match",
+            "only broad seasonal prototype is available"
+          ]
+        },
+        "temperature": {
+          "allowed": false,
+          "use": "none; descriptive source display only",
+          "required_inputs": [
+            "stage-matched local weather series",
+            "stage-specific agronomic threshold"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "no locally applicable stage-specific threshold",
+            "metric mismatch (e.g. daily maximum vs daytime optimum)",
+            "missing stage coverage"
+          ]
+        },
+        "water": {
+          "allowed": false,
+          "use": "none for candidate scoring; global/source numbers may be shown descriptively",
+          "required_inputs": [
+            "locally calibrated crop ETc or demand",
+            "effective rainfall",
+            "irrigation method and efficiency",
+            "soil storage and crop calendar"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "crop water need is not locally calibrated",
+            "effective rainfall or irrigation inputs are missing",
+            "units or measure semantics differ"
+          ]
+        },
+        "soil": {
+          "allowed": false,
+          "use": "preference display only; no exclusion/scoring",
+          "required_inputs": [
+            "measured farm soil property with method and depth",
+            "agronomist-approved crop interpretation"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "farm soil is unknown",
+            "measurement method/depth is unavailable",
+            "only a preference or qualitative adverse condition exists"
+          ]
+        },
+        "rotation": {
+          "allowed": false,
+          "use": "descriptive considerations only",
+          "required_inputs": [
+            "known previous crop and relevant disease/rotation context"
+          ],
+          "source_ids": [
+            "punjab_pulses_achievements"
+          ],
+          "abstain_when": [
+            "previous crop is unknown",
+            "evidence is general and not a candidate-pair rule"
+          ]
+        }
+      }
+    },
+    {
+      "crop_id": "mustard",
+      "names": {
+        "en": "Mustard",
+        "ur": "سرسوں",
+        "pa": "سرہوں",
+        "scientific_name": null
+      },
+      "crop_family": "Brassicaceae",
+      "mvp_supported_seasons": [
+        "rabi"
+      ],
+      "geographical_scope": {
+        "region": "Punjab, Pakistan",
+        "district_ids": [],
+        "district_note": "AARI cultivar tables mention irrigated and rainfed Punjab and list some districts; exact district coverage is variety-specific."
+      },
+      "cultivation_notes": {
+        "en": "Punjab's AARI groups rapeseed and mustard and lists cultivar-specific windows; this application label does not imply one species or universal schedule.",
+        "ur": "ایوب زرعی تحقیقی ادارہ رائی اور سرسوں کو اکٹھا درج کرتا ہے اور قسم کے مطابق وقت دیتا ہے؛ یہ ایک ہی قسم یا عمومی شیڈول کی ضمانت نہیں۔",
+        "pa": "ایوب ادارہ رائی تے سرہوں نوں اکٹھا لکھدا اے تے قسم دے حساب نال وقت دیندا اے؛ ایہہ اک قسم یا ہر تھان دا شیڈول نئیں۔"
+      },
+      "growing_windows": [
+        {
+          "window_id": "mustard_faisalabad_mustard_aari_example",
+          "season": "rabi",
+          "mvp_eligible": true,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              9,
+              21
+            ],
+            "end": [
+              10,
+              15
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": null,
+          "cross_calendar_year": true,
+          "variety_assumption": "AARI table separately names Faisalabad mustard, 2021, 21 September–15 October, irrigated and rainfed Punjab. Scientific species is not specified in the page; this record remains within grouped rapeseed-mustard scope. No harvest date inferred.",
+          "source_ids": [
+            "punjab_mustard_aari"
+          ]
+        }
+      ],
+      "temperature": {
+        "value": null,
+        "unit": "degC",
+        "metric": null,
+        "growth_stage": null
+      },
+      "water": {
+        "value": {
+          "seasonal_crop_water_need_mm": null,
+          "relative_irrigation_demand": null,
+          "effective_rainfall_mm": null,
+          "irrigation_requirement_mm": null
+        }
+      },
+      "soil": {
+        "value": {
+          "texture": null,
+          "drainage": null,
+          "ph_range": null,
+          "restriction_type": null
+        }
+      },
+      "rotation": {
+        "legume": false,
+        "notes": "No candidate-pair rotation restriction or quantified benefit is encoded."
+      },
+      "evidence": {
+        "identity": {
+          "status": "unavailable",
+          "source_ids": [
+            "kew_taxonomy_mustard"
+          ],
+          "support": "The Punjab crop category groups rapeseed and mustard cultivars; Kew treats the historically used Brassica juncea name as a synonym under a 2024 taxonomic treatment. A single exact species identity for the grouped crop record is therefore not asserted."
+        },
+        "crop_family": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_mustard"
+          ],
+          "support": "Kew places the accepted Brassarda juncea hybrid record in Brassicaceae; Punjab cultivar grouping may encompass more than one species."
+        },
+        "mvp_supported_seasons": {
+          "status": "prototype_assumption",
+          "source_ids": [
+            "punjab_mustard_aari"
+          ],
+          "support": "Rabi is the application's restricted candidate season."
+        },
+        "growing_windows": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_mustard_aari"
+          ],
+          "support": "AARI grouped rapeseed/mustard table has a distinct Faisalabad mustard row dated 2021, with 21 September–15 October; species-level identity is not supplied. TM canola values are not used as generic mustard values."
+        },
+        "temperature": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No suitable locally applicable stage-specific range selected; cluster report qualitative observations are not thresholds."
+        },
+        "water": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No Punjab-specific water amount encoded."
+        },
+        "soil": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No verified soil suitability range encoded."
+        },
+        "rotation": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No candidate-pair evidence established."
+        }
+      },
+      "crop_scope": "Application category: Punjab rapeseed-mustard oilseed group. Not a single taxonomic species. Canola cultivars are not assumed interchangeable with mustard cultivars.",
+      "computational_use": {
+        "growing_windows": {
+          "allowed": true,
+          "use": "descriptive seasonal aggregation only; require exact regional zone/district, crop activity and compatible variety or advisory-year scope",
+          "required_inputs": [
+            "farm district",
+            "candidate season",
+            "target crop year",
+            "crop/variety where available"
+          ],
+          "source_ids": [
+            "punjab_mustard_aari"
+          ],
+          "abstain_when": [
+            "district or regional zone is unmatched",
+            "source year is stale for a year-specific advisory",
+            "variety/activity does not match",
+            "only broad seasonal prototype is available"
+          ]
+        },
+        "temperature": {
+          "allowed": false,
+          "use": "none; descriptive source display only",
+          "required_inputs": [
+            "stage-matched local weather series",
+            "stage-specific agronomic threshold"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "no locally applicable stage-specific threshold",
+            "metric mismatch (e.g. daily maximum vs daytime optimum)",
+            "missing stage coverage"
+          ]
+        },
+        "water": {
+          "allowed": false,
+          "use": "none for candidate scoring; global/source numbers may be shown descriptively",
+          "required_inputs": [
+            "locally calibrated crop ETc or demand",
+            "effective rainfall",
+            "irrigation method and efficiency",
+            "soil storage and crop calendar"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "crop water need is not locally calibrated",
+            "effective rainfall or irrigation inputs are missing",
+            "units or measure semantics differ"
+          ]
+        },
+        "soil": {
+          "allowed": false,
+          "use": "preference display only; no exclusion/scoring",
+          "required_inputs": [
+            "measured farm soil property with method and depth",
+            "agronomist-approved crop interpretation"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "farm soil is unknown",
+            "measurement method/depth is unavailable",
+            "only a preference or qualitative adverse condition exists"
+          ]
+        },
+        "rotation": {
+          "allowed": false,
+          "use": "descriptive considerations only",
+          "required_inputs": [
+            "known previous crop and relevant disease/rotation context"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "previous crop is unknown",
+            "evidence is general and not a candidate-pair rule"
+          ]
+        }
+      }
+    },
+    {
+      "crop_id": "rice",
+      "names": {
+        "en": "Rice",
+        "ur": "چاول",
+        "pa": "جھونا",
+        "scientific_name": "Oryza sativa L."
+      },
+      "crop_family": "Poaceae",
+      "mvp_supported_seasons": [
+        "kharif"
+      ],
+      "geographical_scope": {
+        "region": "Punjab, Pakistan",
+        "district_ids": [],
+        "district_note": "AARI page lists some current varieties as recommended for all Punjab; variety and management-specific dates are retained."
+      },
+      "cultivation_notes": {
+        "en": "Punjab guidance distinguishes nursery sowing from transplanting and varies by variety. Paddy is represented as the rice crop here.",
+        "ur": "پنجاب کی سفارشات میں نرسری اور پنیری کی منتقلی الگ مراحل ہیں اور وقت قسم کے مطابق بدلتا ہے۔",
+        "pa": "پنجاب دی سفارش وچ نرسری تے پنیری دی لَوائی وکھرے مرحلے نیں تے وقت قسم نال بدلدا اے۔"
+      },
+      "growing_windows": [
+        {
+          "window_id": "rice_ksk706_example",
+          "season": "kharif",
+          "mvp_eligible": true,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              5,
+              20
+            ],
+            "end": [
+              6,
+              7
+            ]
+          },
+          "transplanting": {
+            "start": [
+              6,
+              20
+            ],
+            "end": [
+              7,
+              7
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": 99,
+          "cross_calendar_year": false,
+          "variety_assumption": "AARI table's KSK 706 entry: nursery sowing period and maturity are variety-specific. Transplanting dates are cross-checked against the 2025 production-plan table for a coarse variety group, but those dates are not asserted for this cultivar.",
+          "source_ids": [
+            "punjab_rice_aari",
+            "punjab_rice_plan_2025"
+          ]
+        }
+      ],
+      "temperature": {
+        "value": null,
+        "unit": "degC",
+        "metric": null,
+        "growth_stage": null
+      },
+      "water": {
+        "value": {
+          "seasonal_crop_water_need_mm": {
+            "min": 450,
+            "max": 700,
+            "unit": "mm/total growing period",
+            "measure": "indicative total crop evapotranspiration / crop water need; FAO table estimate"
+          },
+          "relative_irrigation_demand": null,
+          "effective_rainfall_mm": null,
+          "irrigation_requirement_mm": null,
+          "measured_central_punjab_et_mm": {
+            "value": 500,
+            "unit": "mm/season",
+            "measure": "measured crop evapotranspiration (ET) in PCRWR Lahore lysimeter experiment",
+            "experimental_scope": "Central Punjab Lahore lysimeter; source-specific season and management; not rainfall or irrigation demand"
+          }
+        }
+      },
+      "soil": {
+        "value": {
+          "texture": null,
+          "drainage": null,
+          "ph_range": null,
+          "restriction_type": null
+        }
+      },
+      "rotation": {
+        "legume": false,
+        "notes": "No candidate-pair rule encoded."
+      },
+      "evidence": {
+        "identity": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_rice"
+          ],
+          "support": "Kew accepts Oryza sativa and lists Poaceae."
+        },
+        "crop_family": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_rice"
+          ],
+          "support": "Kew classification lists Poaceae."
+        },
+        "mvp_supported_seasons": {
+          "status": "prototype_assumption",
+          "source_ids": [
+            "punjab_rice_aari"
+          ],
+          "support": "Kharif is application scope; not an exclusivity claim."
+        },
+        "growing_windows": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_rice_aari",
+            "punjab_rice_plan_2025"
+          ],
+          "support": "KSK 706 AARI row lists 20 May–7 June sowing and 99 day maturity; 2025 plan separately schedules nursery and transplanting by coarse/fine groups. Harvest is not supplied."
+        },
+        "temperature": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No supported local threshold encoded."
+        },
+        "water": {
+          "status": "sourced",
+          "source_ids": [
+            "fao_water_needs",
+            "pcrwr_central_punjab_water_2018"
+          ],
+          "support": "FAO Chapter 3 Table 14 indicates 450–700 mm per total growing period for Rice (paddy). FAO labels the table values rough estimates. This is not effective rainfall or irrigation requirement; global guidance is not Punjab-calibrated. PCRWR 2018 also reports 500 mm measured total ET in its Lahore lysimeter study; it is not effective rainfall or irrigation requirement and is kept as a separate experimental reference."
+        },
+        "soil": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No verified range encoded."
+        },
+        "rotation": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_pulses_achievements"
+          ],
+          "support": "Punjab Pulses Research Institute identifies mungbean as a catch crop in rice–wheat systems; this is not a prohibition on rice following any particular candidate."
+        }
+      },
+      "computational_use": {
+        "growing_windows": {
+          "allowed": true,
+          "use": "descriptive seasonal aggregation only; require exact regional zone/district, crop activity and compatible variety or advisory-year scope",
+          "required_inputs": [
+            "farm district",
+            "candidate season",
+            "target crop year",
+            "crop/variety where available"
+          ],
+          "source_ids": [
+            "punjab_rice_aari",
+            "punjab_rice_plan_2025"
+          ],
+          "abstain_when": [
+            "district or regional zone is unmatched",
+            "source year is stale for a year-specific advisory",
+            "variety/activity does not match",
+            "only broad seasonal prototype is available"
+          ]
+        },
+        "temperature": {
+          "allowed": false,
+          "use": "none; descriptive source display only",
+          "required_inputs": [
+            "stage-matched local weather series",
+            "stage-specific agronomic threshold"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "no locally applicable stage-specific threshold",
+            "metric mismatch (e.g. daily maximum vs daytime optimum)",
+            "missing stage coverage"
+          ]
+        },
+        "water": {
+          "allowed": false,
+          "use": "none for candidate scoring; global/source numbers may be shown descriptively",
+          "required_inputs": [
+            "locally calibrated crop ETc or demand",
+            "effective rainfall",
+            "irrigation method and efficiency",
+            "soil storage and crop calendar"
+          ],
+          "source_ids": [
+            "fao_water_needs"
+          ],
+          "abstain_when": [
+            "crop water need is not locally calibrated",
+            "effective rainfall or irrigation inputs are missing",
+            "units or measure semantics differ"
+          ]
+        },
+        "soil": {
+          "allowed": false,
+          "use": "preference display only; no exclusion/scoring",
+          "required_inputs": [
+            "measured farm soil property with method and depth",
+            "agronomist-approved crop interpretation"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "farm soil is unknown",
+            "measurement method/depth is unavailable",
+            "only a preference or qualitative adverse condition exists"
+          ]
+        },
+        "rotation": {
+          "allowed": false,
+          "use": "descriptive considerations only",
+          "required_inputs": [
+            "known previous crop and relevant disease/rotation context"
+          ],
+          "source_ids": [
+            "punjab_pulses_achievements"
+          ],
+          "abstain_when": [
+            "previous crop is unknown",
+            "evidence is general and not a candidate-pair rule"
+          ]
+        }
+      }
+    },
+    {
+      "crop_id": "maize",
+      "names": {
+        "en": "Maize",
+        "ur": "مکئی",
+        "pa": "مکئی",
+        "scientific_name": "Zea mays L."
+      },
+      "crop_family": "Poaceae",
+      "mvp_supported_seasons": [
+        "kharif"
+      ],
+      "geographical_scope": {
+        "region": "Punjab, Pakistan",
+        "district_ids": [],
+        "district_note": "The official manual gives Punjab-wide season windows and notes a shift for northern Punjab; cultivar-specific guidance takes precedence."
+      },
+      "cultivation_notes": {
+        "en": "Punjab maize is grown in spring and kharif windows. The MVP permits maize only as a Kharif candidate; this restriction does not imply spring cultivation is unsupported.",
+        "ur": "پنجاب میں مکئی بہار اور خریف دونوں میں کاشت ہوتی ہے؛ اس نمونے میں صرف خریف امیدوار ہے۔ یہ پابندی بہاریہ کاشت کی نفی نہیں۔",
+        "pa": "پنجاب وچ مکئی بہار تے خریف دونویں وچ ہُندی اے؛ ایس نمونے وچ صرف خریف امیدوار اے۔ ایہہ بہاری کاشت نوں رد نئیں کردا۔"
+      },
+      "growing_windows": [
+        {
+          "window_id": "maize_kharif_punjab",
+          "season": "kharif",
+          "mvp_eligible": true,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              7,
+              10
+            ],
+            "end": [
+              8,
+              10
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": {
+            "min": 90,
+            "max": 105,
+            "purpose": "grain kernels"
+          },
+          "cross_calendar_year": false,
+          "variety_assumption": "Manual says add about 10 days in northern Punjab and follow each variety's current recommendation; grain duration differs from fodder maize.",
+          "source_ids": [
+            "punjab_maize_heis"
+          ]
+        },
+        {
+          "window_id": "maize_spring_additional",
+          "season": "spring",
+          "mvp_eligible": false,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              1,
+              15
+            ],
+            "end": [
+              2,
+              28
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": {
+            "min": 90,
+            "max": 105,
+            "purpose": "grain kernels"
+          },
+          "cross_calendar_year": false,
+          "variety_assumption": "Documented additional Punjab window; not MVP candidate eligibility. Northern Punjab and cultivar caveats apply.",
+          "source_ids": [
+            "punjab_maize_heis"
+          ]
+        }
+      ],
+      "temperature": {
+        "value": {
+          "germination_optimum_c": [
+            18,
+            20
+          ],
+          "germination_lower_note_c": 10,
+          "development_daytime_optimum_c": [
+            25,
+            35
+          ],
+          "development_nighttime_optimum_c": [
+            17,
+            23
+          ],
+          "yield_reduction_note_above_c": 35
+        },
+        "unit": "degC",
+        "metric": "manual-stated optimum ranges and narrative above-threshold note; metric is not a forecast cutoff",
+        "growth_stage": "germination; general development",
+        "metric_detail": "The manual describes optimum germination/development temperatures and says yield reduction has been noted above 35°C; it does not specify a universal daily maximum or an exact growth-stage threshold."
+      },
+      "water": {
+        "value": {
+          "seasonal_crop_water_need_mm": {
+            "min": 500,
+            "max": 800,
+            "unit": "mm/total growing period",
+            "measure": "indicative total crop evapotranspiration / crop water need; FAO table estimate"
+          },
+          "relative_irrigation_demand": null,
+          "effective_rainfall_mm": null,
+          "irrigation_requirement_mm": null,
+          "measured_central_punjab_et_mm": {
+            "local_variety": {
+              "value": 427,
+              "unit": "mm/season"
+            },
+            "hybrid_2015_17": {
+              "value": 486,
+              "unit": "mm/season"
+            },
+            "measure": "measured crop evapotranspiration (ET) in PCRWR Lahore lysimeter experiments",
+            "experimental_scope": "Local variety studied in 1985; hybrid studied 2015–17; Lahore; not rainfall or irrigation demand"
+          }
+        }
+      },
+      "soil": {
+        "value": {
+          "texture": null,
+          "drainage": "good internal drainage preferred; poor root-zone drainage is adverse",
+          "ph_range": [
+            6.0,
+            7.0
+          ],
+          "ph_range_type": "optimum preference; manual says crop can grow at pH 6.5–8",
+          "restriction_type": "preference, not hard crop exclusion",
+          "salinity_threshold_ds_m": 1.7,
+          "salinity_semantics": "manual reports soils above this level are not preferred; requires comparable soil test method; do not infer from district"
+        }
+      },
+      "rotation": {
+        "legume": false,
+        "notes": "No candidate-pair restriction or quantified benefit encoded."
+      },
+      "evidence": {
+        "identity": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_maize"
+          ],
+          "support": "Kew accepts Zea mays and classifies it in Poaceae."
+        },
+        "crop_family": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_maize"
+          ],
+          "support": "Kew classification lists Poaceae."
+        },
+        "mvp_supported_seasons": {
+          "status": "prototype_assumption",
+          "source_ids": [
+            "punjab_maize_heis"
+          ],
+          "support": "Kharif is the requested MVP restriction, although the manual also documents spring maize."
+        },
+        "growing_windows": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_maize_heis"
+          ],
+          "support": "Manual recommends Punjab spring 15 Jan–end Feb and Kharif 10 Jul–10 Aug, with northern Punjab adjustment; grain duration 90–105 days."
+        },
+        "temperature": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_maize_heis"
+          ],
+          "support": "Printed section 2.2 reports optimum germination 18–20°C and development day/night ranges; notes yield reduction above 35°C without a universal stage-specific forecast rule."
+        },
+        "water": {
+          "status": "sourced",
+          "source_ids": [
+            "fao_water_needs",
+            "pcrwr_central_punjab_water_2018"
+          ],
+          "support": "FAO Chapter 3 Table 14 indicates 500–800 mm per total growing period for Maize. FAO labels the table values rough estimates. This is not effective rainfall or irrigation requirement; global guidance is not Punjab-calibrated. PCRWR 2018 reports separate measured ET totals for local maize (427 mm; 1985 experiment) and hybrid maize (486 mm; 2015–17). These are distinct experimental references, not district-normalized irrigation requirements."
+        },
+        "soil": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_maize_heis"
+          ],
+          "support": "Section 3 reports good drainage, optimum pH 6–7 and growth range 6.5–8, and salinity concern above 1.7 dS/m. These are manual statements, not district inference or automatic exclusion rules."
+        },
+        "rotation": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No candidate-pair rule established."
+        }
+      },
+      "computational_use": {
+        "growing_windows": {
+          "allowed": true,
+          "use": "descriptive seasonal aggregation only; require exact regional zone/district, crop activity and compatible variety or advisory-year scope",
+          "required_inputs": [
+            "farm district",
+            "candidate season",
+            "target crop year",
+            "crop/variety where available"
+          ],
+          "source_ids": [
+            "punjab_maize_heis"
+          ],
+          "abstain_when": [
+            "district or regional zone is unmatched",
+            "source year is stale for a year-specific advisory",
+            "variety/activity does not match",
+            "only broad seasonal prototype is available"
+          ]
+        },
+        "temperature": {
+          "allowed": false,
+          "use": "none; descriptive source display only",
+          "required_inputs": [
+            "stage-matched local weather series",
+            "stage-specific agronomic threshold"
+          ],
+          "source_ids": [
+            "punjab_maize_heis"
+          ],
+          "abstain_when": [
+            "no locally applicable stage-specific threshold",
+            "metric mismatch (e.g. daily maximum vs daytime optimum)",
+            "missing stage coverage"
+          ]
+        },
+        "water": {
+          "allowed": false,
+          "use": "none for candidate scoring; global/source numbers may be shown descriptively",
+          "required_inputs": [
+            "locally calibrated crop ETc or demand",
+            "effective rainfall",
+            "irrigation method and efficiency",
+            "soil storage and crop calendar"
+          ],
+          "source_ids": [
+            "fao_water_needs"
+          ],
+          "abstain_when": [
+            "crop water need is not locally calibrated",
+            "effective rainfall or irrigation inputs are missing",
+            "units or measure semantics differ"
+          ]
+        },
+        "soil": {
+          "allowed": false,
+          "use": "preference display only; no exclusion/scoring",
+          "required_inputs": [
+            "measured farm soil property with method and depth",
+            "agronomist-approved crop interpretation"
+          ],
+          "source_ids": [
+            "punjab_maize_heis"
+          ],
+          "abstain_when": [
+            "farm soil is unknown",
+            "measurement method/depth is unavailable",
+            "only a preference or qualitative adverse condition exists"
+          ]
+        },
+        "rotation": {
+          "allowed": false,
+          "use": "descriptive considerations only",
+          "required_inputs": [
+            "known previous crop and relevant disease/rotation context"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "previous crop is unknown",
+            "evidence is general and not a candidate-pair rule"
+          ]
+        }
+      }
+    },
+    {
+      "crop_id": "mung_bean",
+      "names": {
+        "en": "Mung bean",
+        "ur": "مونگ",
+        "pa": "مونگ",
+        "scientific_name": "Vigna radiata (L.) R.Wilczek"
+      },
+      "crop_family": "Fabaceae",
+      "mvp_supported_seasons": [
+        "kharif"
+      ],
+      "geographical_scope": {
+        "region": "Punjab, Pakistan",
+        "district_ids": [],
+        "district_note": "2018 UAF/PARC/WorldVeg manual distinguishes central and southern Punjab sowing zones, but does not map the three pilot districts to those zones. No district-specific mungbean window is asserted."
+      },
+      "cultivation_notes": {
+        "en": "A 2018 UAF/PARC/WorldVeg manual gives central and southern Punjab planting periods. Its zones are not mapped to pilot districts; variety and current extension guidance must be checked.",
+        "ur": "یونیورسٹی آف ایگریکلچر فیصل آباد، PARC تے ورلڈ ویجی دا 2018 دستور مرکزی تے جنوبی پنجاب لئی وکھرے وقت دیندا اے۔ ایہہ زون ضلع نال پکے طور تے نئیں جوڑے گئے؛ قسم تے تازہ مقامی ہدایت چیک کرو۔",
+        "pa": "UAF، PARC تے ورلڈ ویجی دے 2018 دستور وچ وسطی تے جنوبی پنجاب لئی وکھرے وقت دتے نیں۔ ایہہ زون پائلٹ ضلعیاں نال پکے طور تے نئیں جوڑے؛ قسم تے تازہ مقامی ہدایت چیک کرو۔"
+      },
+      "growing_windows": [
+        {
+          "window_id": "mungbean_central_punjab_spring_manual_2018",
+          "season": "spring",
+          "mvp_eligible": false,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              3,
+              1
+            ],
+            "end": [
+              3,
+              31
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": null,
+          "cross_calendar_year": false,
+          "regional_zone": "Central Punjab",
+          "variety_assumption": "The 2018 manual gives March for Central Punjab and lists NIAB Mung-2016, NIAB Mung-2011 and AZRI Mung-2006. It says spring production requires irrigation. Zone-to-pilot-district mapping is not established; no district is inferred.",
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018"
+          ]
+        },
+        {
+          "window_id": "mungbean_central_punjab_kharif_manual_2018",
+          "season": "kharif",
+          "mvp_eligible": true,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              5,
+              15
+            ],
+            "end": [
+              6,
+              15
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": null,
+          "cross_calendar_year": false,
+          "regional_zone": "Central Punjab",
+          "variety_assumption": "The 2018 manual gives mid-May to mid-June for Central Punjab and lists NIAB Mung-2016, NIAB Mung-2011 and AZRI Mung-2006. The manual describes a suitable climate growing period of 60–90 days, not a cultivar-specific duration; no harvest dates derived.",
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018"
+          ]
+        },
+        {
+          "window_id": "mungbean_southern_punjab_spring_manual_2018",
+          "season": "spring",
+          "mvp_eligible": false,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              2,
+              21
+            ],
+            "end": [
+              3,
+              15
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": null,
+          "cross_calendar_year": false,
+          "regional_zone": "Southern Punjab",
+          "variety_assumption": "The manual gives end-February to mid-March for Southern Punjab. Zone-to-pilot-district mapping is not established; Bahawalpur is not silently assigned to this zone.",
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018"
+          ]
+        },
+        {
+          "window_id": "mungbean_southern_punjab_kharif_manual_2018",
+          "season": "kharif",
+          "mvp_eligible": true,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              5,
+              15
+            ],
+            "end": [
+              6,
+              15
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": null,
+          "cross_calendar_year": false,
+          "regional_zone": "Southern Punjab",
+          "variety_assumption": "The manual gives mid-May to mid-June for Southern Punjab and lists NIAB Mung-2016, NIAB Mung-2011 and AZRI Mung-2006. The manual describes a suitable climate growing period of 60–90 days, not a cultivar-specific duration; no harvest dates derived.",
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018"
+          ]
+        }
+      ],
+      "temperature": {
+        "value": {
+          "whole_period_suitable_range_c": [
+            25,
+            35
+          ]
+        },
+        "unit": "degC",
+        "metric": "manual-described climate temperature range, not a stage-specific air-temperature statistic or forecast cutoff",
+        "growth_stage": "whole growing period climate description",
+        "metric_detail": "The manual describes a warm humid climate with 25–35°C during a 60–90 day growing period as suitable. Applicability is general manual guidance, not locally validated district threshold; excluded from computation."
+      },
+      "water": {
+        "value": {
+          "seasonal_crop_water_need_mm": null,
+          "relative_irrigation_demand": null,
+          "effective_rainfall_mm": null,
+          "irrigation_requirement_mm": null
+        }
+      },
+      "soil": {
+        "value": {
+          "texture": "well-drained loamy to sandy loam preferred",
+          "drainage": "well drained; waterlogged soils unsuitable per manual",
+          "ph_range": null,
+          "restriction_type": "qualitative preference/adverse condition; no hard exclusion encoded",
+          "salinity_note": "Manual says crop does not grow well on highly saline/alkaline soils, while slightly saline soils may be managed; no numeric threshold."
+        }
+      },
+      "rotation": {
+        "legume": true,
+        "notes": "Source context: mungbean is often followed by wheat; Punjab PRI discusses mungbean catch crop in rice–wheat. This does not establish universal candidate-pair benefit, yield gain, nitrogen credit or prohibition."
+      },
+      "evidence": {
+        "identity": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_mung"
+          ],
+          "support": "Kew accepts Vigna radiata and classifies it in Fabaceae."
+        },
+        "crop_family": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_mung"
+          ],
+          "support": "Kew classification lists Fabaceae."
+        },
+        "mvp_supported_seasons": {
+          "status": "prototype_assumption",
+          "source_ids": [
+            "punjab_mung_varieties"
+          ],
+          "support": "Kharif is an application scope restriction; spring cultivation is also documented by Punjab PRI."
+        },
+        "growing_windows": {
+          "status": "sourced",
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018"
+          ],
+          "support": "The 2018 manual table gives Central Punjab spring March and Kharif mid-May to mid-June; Southern Punjab spring end-February to mid-March and Kharif mid-May to mid-June. Zones are not mapped to pilot districts. It gives 60–90 days as a suitable growing-period climate range, not cultivar maturity."
+        },
+        "temperature": {
+          "status": "sourced",
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018"
+          ],
+          "support": "Manual pp. 3–4 describes 25–35°C as suitable whole-period climate; not a stage-specific metric and not computation-ready."
+        },
+        "water": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No local water quantity encoded."
+        },
+        "soil": {
+          "status": "sourced",
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018"
+          ],
+          "support": "Manual pp. 3–4 and 6 favors well-drained loamy to sandy-loam soils and describes waterlogging/high salinity/alkalinity as adverse; no numeric pH or universal exclusion threshold."
+        },
+        "rotation": {
+          "status": "sourced",
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018",
+            "punjab_pulses_achievements"
+          ],
+          "support": "Manual states mungbean is commonly followed by wheat and describes diverse fit; Punjab PRI reports catch-crop development in rice–wheat. Descriptive context only, not a quantified pairwise benefit or prohibition."
+        }
+      },
+      "computational_use": {
+        "growing_windows": {
+          "allowed": true,
+          "use": "descriptive seasonal aggregation only; require exact regional zone/district, crop activity and compatible variety or advisory-year scope",
+          "required_inputs": [
+            "farm district",
+            "candidate season",
+            "target crop year",
+            "crop/variety where available"
+          ],
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018"
+          ],
+          "abstain_when": [
+            "district or regional zone is unmatched",
+            "source year is stale for a year-specific advisory",
+            "variety/activity does not match",
+            "only broad seasonal prototype is available"
+          ]
+        },
+        "temperature": {
+          "allowed": false,
+          "use": "none; descriptive source display only",
+          "required_inputs": [
+            "stage-matched local weather series",
+            "stage-specific agronomic threshold"
+          ],
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018"
+          ],
+          "abstain_when": [
+            "no locally applicable stage-specific threshold",
+            "metric mismatch (e.g. daily maximum vs daytime optimum)",
+            "missing stage coverage"
+          ]
+        },
+        "water": {
+          "allowed": false,
+          "use": "none for candidate scoring; global/source numbers may be shown descriptively",
+          "required_inputs": [
+            "locally calibrated crop ETc or demand",
+            "effective rainfall",
+            "irrigation method and efficiency",
+            "soil storage and crop calendar"
+          ],
+          "source_ids": [],
+          "abstain_when": [
+            "crop water need is not locally calibrated",
+            "effective rainfall or irrigation inputs are missing",
+            "units or measure semantics differ"
+          ]
+        },
+        "soil": {
+          "allowed": false,
+          "use": "preference display only; no exclusion/scoring",
+          "required_inputs": [
+            "measured farm soil property with method and depth",
+            "agronomist-approved crop interpretation"
+          ],
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018"
+          ],
+          "abstain_when": [
+            "farm soil is unknown",
+            "measurement method/depth is unavailable",
+            "only a preference or qualitative adverse condition exists"
+          ]
+        },
+        "rotation": {
+          "allowed": false,
+          "use": "descriptive considerations only",
+          "required_inputs": [
+            "known previous crop and relevant disease/rotation context"
+          ],
+          "source_ids": [
+            "uaf_parc_worldveg_mung_manual_2018",
+            "punjab_pulses_achievements"
+          ],
+          "abstain_when": [
+            "previous crop is unknown",
+            "evidence is general and not a candidate-pair rule"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "previous_crop_id": "rice",
+      "candidate_crop_id": "mung_bean",
+      "seasonal_context": "rice-wheat system / catch crop context",
+      "rule_type": "general_consideration",
+      "description": {
+        "en": "Punjab Pulses Research Institute identifies mungbean as a catch crop within rice–wheat systems. This contextual note is not a universal recommendation or quantified benefit.",
+        "ur": "پنجاب کا ادارہ چاول-گندم نظام میں مونگ کو درمیانی فصل کے طور پر بیان کرتا ہے؛ یہ ہر جگہ کی سفارش یا ناپا ہوا فائدہ نہیں۔",
+        "pa": "پنجاب دا ادارہ چاول-کنک نظام وچ مونگ نوں درمیانی فصل آکھدا اے؛ ایہہ ہر تھاں دی سفارش یا ناپیا فائدہ نئیں۔"
+      },
+      "evidence_status": "sourced",
+      "source_ids": [
+        "punjab_pulses_achievements"
+      ],
+      "applicability_limitations": "Documented system-level context only; the previous-crop value rice alone does not establish timing, water availability or local feasibility. No scoring or prohibition."
+    },
+    {
+      "previous_crop_id": "unknown",
+      "candidate_crop_id": "wheat",
+      "seasonal_context": "any",
+      "rule_type": "insufficient_evidence",
+      "description": {
+        "en": "Previous crop is unknown; no history-dependent rule is applied.",
+        "ur": "پچھلی فصل نامعلوم ہے؛ فصل کی تاریخ سے متعلق کوئی اصول لاگو نہیں ہوتا۔",
+        "pa": "پچھلی فصل دا پتا نئیں؛ فصل دی تاریخ والا کوئی اصول لاگو نئیں ہوندا۔"
+      },
+      "evidence_status": "unavailable",
+      "source_ids": [],
+      "applicability_limitations": "Unknown history must remain unknown; no crop-sequence inference."
+    },
+    {
+      "previous_crop_id": "mung_bean",
+      "candidate_crop_id": "wheat",
+      "seasonal_context": "reported mungbean–wheat cropping pattern",
+      "rule_type": "general_consideration",
+      "description": {
+        "en": "The 2018 production manual reports that about 75% of mungbean cultivation is followed by wheat. This is a reported cropping pattern, not proof of yield, nitrogen or profitability benefit for an individual farm.",
+        "ur": "2018 دے پیداواری دستور وچ مونگ توں بعد کنک دی عام واری دا ذکر اے؛ ایہہ ہر کھیت لئی پیداوار، نائٹروجن یا منافع دا ثابت فائدہ نئیں۔",
+        "pa": "2018 دے پیداواری دستور وچ مونگ توں بعد کنک دی عام واری دا ذکر اے؛ ایہہ ہر کھیت لئی پیداوار، نائٹروجن یا منافع دا ثابت فائدہ نئیں۔"
+      },
+      "evidence_status": "sourced",
+      "source_ids": [
+        "uaf_parc_worldveg_mung_manual_2018"
+      ],
+      "applicability_limitations": "Reported national pattern in a 2018 manual. Not district-specific and not a recommendation or quantified benefit."
+    },
+    {
+      "previous_crop_id": "mustard",
+      "candidate_crop_id": "maize",
+      "seasonal_context": "regional rapeseed-mustard cluster description",
+      "rule_type": "general_consideration",
+      "description": {
+        "en": "A Government of Pakistan cluster report lists mustard–maize–mustard among described Punjab regional systems. This is contextual reporting, not a general recommendation or proven pairwise benefit.",
+        "ur": "پاکستانی سرکاری کلسٹر رپورٹ پنجاب دے علاقائی نظاماں وچ سرسوں-مکئی-سرسوں دا ذکر کردی اے؛ ایہہ عمومی سفارش یا ثابت شدہ فائدہ نئیں۔",
+        "pa": "پاکستانی سرکاری کلسٹر رپورٹ پنجاب دے علاقائی نظاماں وچ سرہوں-مکئی-سرہوں دا ذکر کردی اے؛ ایہہ عمومی سفارش یا ثابت شدہ فائدہ نئیں۔"
+      },
+      "evidence_status": "sourced",
+      "source_ids": [
+        "pakistan_plan_mustard_cluster"
+      ],
+      "applicability_limitations": "Report gives regional production context and planting/harvest summaries; cultivar, pilot district and farm conditions are not resolved. No score or prohibition."
+    }
+  ]
+}

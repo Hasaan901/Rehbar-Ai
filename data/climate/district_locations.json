@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "coordinate_semantics": "Reference points for the named district headquarters/city, not district centroids and not exact farm locations.",
+  "locations": [
+    {
+      "district_id": "sheikhupura",
+      "latitude": 31.7130555556,
+      "longitude": 73.9780555556,
+      "reference_location_name": "Sheikhupura city reference point",
+      "coordinate_source": "Deputy Commissioner Sheikhupura, Geography page; published city coordinates 31°42′47″N, 73°58′41″E.",
+      "source_url": "https://sheikhupura.punjab.gov.pk/geography",
+      "accessed_at": "2026-12-15",
+      "location_type": "district_headquarters_city_reference",
+      "applicability_notes": "A city point for district-level exploration. It is not the district geometric centroid and does not represent every farm in the district."
+    },
+    {
+      "district_id": "faisalabad",
+      "latitude": 31.4180833333,
+      "longitude": 73.077575,
+      "reference_location_name": "Faisalabad district reference point",
+      "coordinate_source": "Punjab Urban Unit, Faisalabad Regional Development Plan — Environment Sector, location for Faisalabad District 31°25′05.10″N 73°04′39.27″E.",
+      "source_url": "https://urbanunit.gov.pk/Download/publications/Files/17/2023/Faisalabad%20Regional%20Development%20Plan%20-%20Enviroment%20Sector_compressed.pdf",
+      "accessed_at": "2026-12-15",
+      "location_type": "district_reference_point",
+      "applicability_notes": "Published representative district point. It is not a district geometric centroid and does not represent every farm in the district."
+    },
+    {
+      "district_id": "bahawalpur",
+      "latitude": 29.3978,
+      "longitude": 71.6752,
+      "reference_location_name": "Bahawalpur city reference point",
+      "coordinate_source": "Punjab Urban Unit, Bahawalpur City Biodiversity Action Plan, geographical profile: longitude 71.6752°E, latitude 29.3978°N.",
+      "source_url": "https://urbanunit.gov.pk/Download/publications/Files/27/2026/Bahawalpur_CBAP_Final14012026.pdf",
+      "accessed_at": "2026-12-15",
+      "location_type": "district_headquarters_city_reference",
+      "applicability_notes": "A city point for district-level exploration. It is not the district geometric centroid and does not represent every farm in the district."
+    }
+  ]
+}

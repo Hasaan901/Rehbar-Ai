@@ -1,0 +1,221 @@
+{
+  "dataset_id": "nasa-power-daily-sheikhupura-2006-2025-2026-12-14",
+  "provider": "NASA POWER",
+  "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CPRECTOTCORR&community=AG&latitude=31.7130555556&longitude=73.9780555556&start=20060101&end=20251231&format=JSON&time-standard=LST",
+  "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+  "http_status": 200,
+  "retrieved_at": "2026-12-14T20:11:44.603504+00:00",
+  "request_parameters": {
+    "parameters": "T2M,T2M_MAX,T2M_MIN,PRECTOTCORR",
+    "community": "AG",
+    "latitude": "31.7130555556",
+    "longitude": "73.9780555556",
+    "start": "20060101",
+    "end": "20251231",
+    "format": "JSON",
+    "time-standard": "LST"
+  },
+  "request_latency_seconds": 1.855,
+  "provider_latency_seconds": 1.155072,
+  "provider_metadata": {
+    "title": "NASA/POWER Source Native Resolution Daily Data",
+    "api": {
+      "version": "v2.10.5",
+      "name": "POWER Daily API"
+    },
+    "sources": [
+      "MERRA2",
+      "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "start": "20060101",
+    "end": "20251231"
+  },
+  "provider_parameter_metadata": {
+    "T2M": {
+      "units": "C",
+      "longname": "Temperature at 2 Meters"
+    },
+    "T2M_MAX": {
+      "units": "C",
+      "longname": "Temperature at 2 Meters Maximum"
+    },
+    "T2M_MIN": {
+      "units": "C",
+      "longname": "Temperature at 2 Meters Minimum"
+    },
+    "PRECTOTCORR": {
+      "units": "mm/day",
+      "longname": "Precipitation Corrected"
+    }
+  },
+  "requested_coordinates": {
+    "latitude": 31.7130555556,
+    "longitude": 73.9780555556
+  },
+  "returned_coordinates": [
+    73.978,
+    31.713,
+    196.55
+  ],
+  "reference_location": {
+    "district_id": "sheikhupura",
+    "latitude": 31.7130555556,
+    "longitude": 73.9780555556,
+    "reference_location_name": "Sheikhupura city reference point",
+    "coordinate_source": "Deputy Commissioner Sheikhupura, Geography page; published city coordinates 31°42′47″N, 73°58′41″E.",
+    "source_url": "https://sheikhupura.punjab.gov.pk/geography",
+    "accessed_at": "2026-12-15",
+    "location_type": "district_headquarters_city_reference",
+    "applicability_notes": "A city point for district-level exploration. It is not the district geometric centroid and does not represent every farm in the district."
+  },
+  "geographic_applicability": "A city point for district-level exploration. It is not the district geometric centroid and does not represent every farm in the district.",
+  "temporal_coverage_requested": {
+    "start": "2006-01-01",
+    "end": "2025-12-31",
+    "expected_days": 7305
+  },
+  "temporal_coverage_returned": {
+    "first": "2006-01-01",
+    "last": "2025-12-31",
+    "daily_record_count": 7305
+  },
+  "units": {
+    "T2M": "C",
+    "T2M_MAX": "C",
+    "T2M_MIN": "C",
+    "PRECTOTCORR": "mm/day"
+  },
+  "quality_summary": {
+    "expected_day_count": 7305,
+    "received_date_count": 7305,
+    "missing_dates": 0,
+    "outside_requested_dates": [],
+    "invalid_date_identifiers": [],
+    "quality": {
+      "temperature_mean_c": {
+        "expected_days": 7305,
+        "received_date_count": 7305,
+        "valid_days": 7305,
+        "missing_or_invalid_days": 0,
+        "coverage_pct": 100.0,
+        "first_available_date": "2006-01-01",
+        "last_available_date": "2025-12-31"
+      },
+      "temperature_max_c": {
+        "expected_days": 7305,
+        "received_date_count": 7305,
+        "valid_days": 7305,
+        "missing_or_invalid_days": 0,
+        "coverage_pct": 100.0,
+        "first_available_date": "2006-01-01",
+        "last_available_date": "2025-12-31"
+      },
+      "temperature_min_c": {
+        "expected_days": 7305,
+        "received_date_count": 7305,
+        "valid_days": 7305,
+        "missing_or_invalid_days": 0,
+        "coverage_pct": 100.0,
+        "first_available_date": "2006-01-01",
+        "last_available_date": "2025-12-31"
+      },
+      "precipitation_mm": {
+        "expected_days": 7305,
+        "received_date_count": 7305,
+        "valid_days": 7305,
+        "missing_or_invalid_days": 0,
+        "coverage_pct": 100.0,
+        "first_available_date": "2006-01-01",
+        "last_available_date": "2025-12-31"
+      },
+      "dates_with_all_required_variables_valid": 7305,
+      "complete_years": [
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "incomplete_years": []
+    },
+    "units": {
+      "T2M": "C",
+      "T2M_MAX": "C",
+      "T2M_MIN": "C",
+      "PRECTOTCORR": "mm/day"
+    },
+    "parameter_metadata": {
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "T2M_MAX": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters Maximum"
+      },
+      "T2M_MIN": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters Minimum"
+      },
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      }
+    },
+    "fill_value": -999.0,
+    "time_standard": "LST",
+    "returned_coordinates": [
+      73.978,
+      31.713,
+      196.55
+    ],
+    "provider_header": {
+      "title": "NASA/POWER Source Native Resolution Daily Data",
+      "api": {
+        "version": "v2.10.5",
+        "name": "POWER Daily API"
+      },
+      "sources": [
+        "MERRA2",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "LST",
+      "start": "20060101",
+      "end": "20251231"
+    },
+    "provider_messages": []
+  },
+  "raw_sha256": "97f9f214b8f056a82140d14f644d3412fef526e5800fc7687563542db652a793",
+  "normalized_sha256": "5560b0a839d9ffa224ab0ea0497e7845e757cd92ee83a877d62e3257946270f8",
+  "raw_response_file": "raw_response.json",
+  "normalized_file": "normalized_daily.json",
+  "processing_schema_version": 1,
+  "provenance_classification": "genuine_provider_observations",
+  "source_revision": "workspace snapshot; uncommitted",
+  "data_status": "complete",
+  "transformations": [
+    "Parsed NASA POWER daily JSON",
+    "Converted date IDs to ISO 8601 calendar dates",
+    "Retained provider Celsius and mm/day units",
+    "Mapped provider fill values to null with quality flags",
+    "Did not interpolate or impute"
+  ]
+}

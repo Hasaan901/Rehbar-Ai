@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scenario_id": "rotation_demo",
+  "scenario_version": "1.0.0",
+  "title": "Synthetic preference demonstration",
+  "provenance_type": "synthetic_demo",
+  "evidence_status": "prototype_assumption",
+  "enabled_by_default": false,
+  "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values.",
+  "limitations": [
+    "Synthetic values do not represent validated crop performance or suitability.",
+    "The preferences are not derived from the agricultural catalog or historical climate data.",
+    "Profitability is not included and remains pending M06.",
+    "The numerical leader, if any, is conditional on these assumptions only."
+  ],
+  "assumptions": [
+    {"assumption_id":"demo_wheat_climate","factor_id":"climate","crop_id":"wheat","score":68},
+    {"assumption_id":"demo_wheat_water","factor_id":"water","crop_id":"wheat","score":64},
+    {"assumption_id":"demo_wheat_soil","factor_id":"soil","crop_id":"wheat","score":70},
+    {"assumption_id":"demo_wheat_rotation","factor_id":"rotation","crop_id":"wheat","score":65},
+    {"assumption_id":"demo_chickpea_climate","factor_id":"climate","crop_id":"chickpea","score":70},
+    {"assumption_id":"demo_chickpea_water","factor_id":"water","crop_id":"chickpea","score":72},
+    {"assumption_id":"demo_chickpea_soil","factor_id":"soil","crop_id":"chickpea","score":65},
+    {"assumption_id":"demo_chickpea_rotation","factor_id":"rotation","crop_id":"chickpea","score":70},
+    {"assumption_id":"demo_mustard_climate","factor_id":"climate","crop_id":"mustard","score":60},
+    {"assumption_id":"demo_mustard_water","factor_id":"water","crop_id":"mustard","score":62},
+    {"assumption_id":"demo_mustard_soil","factor_id":"soil","crop_id":"mustard","score":68},
+    {"assumption_id":"demo_mustard_rotation","factor_id":"rotation","crop_id":"mustard","score":58},
+    {"assumption_id":"demo_rice_climate","factor_id":"climate","crop_id":"rice","score":67},
+    {"assumption_id":"demo_rice_water","factor_id":"water","crop_id":"rice","score":62},
+    {"assumption_id":"demo_rice_soil","factor_id":"soil","crop_id":"rice","score":70},
+    {"assumption_id":"demo_rice_rotation","factor_id":"rotation","crop_id":"rice","score":65},
+    {"assumption_id":"demo_maize_climate","factor_id":"climate","crop_id":"maize","score":70},
+    {"assumption_id":"demo_maize_water","factor_id":"water","crop_id":"maize","score":69},
+    {"assumption_id":"demo_maize_soil","factor_id":"soil","crop_id":"maize","score":65},
+    {"assumption_id":"demo_maize_rotation","factor_id":"rotation","crop_id":"maize","score":71},
+    {"assumption_id":"demo_mung_bean_climate","factor_id":"climate","crop_id":"mung_bean","score":74},
+    {"assumption_id":"demo_mung_bean_water","factor_id":"water","crop_id":"mung_bean","score":70},
+    {"assumption_id":"demo_mung_bean_soil","factor_id":"soil","crop_id":"mung_bean","score":68},
+    {"assumption_id":"demo_mung_bean_rotation","factor_id":"rotation","crop_id":"mung_bean","score":75}
+  ]
+}

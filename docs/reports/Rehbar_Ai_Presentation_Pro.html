@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Rehbar Ai (رہبر) — 10-Slide Pro Presentation</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #1f2933;
+    background: #eef3f0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    padding: 0.52in 0.72in 0.5in 0.72in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .hero {
+    background: linear-gradient(135deg, #0f3a24 0%, #1b5e3c 55%, #2a7850 100%);
+    color: #fff;
+    justify-content: center;
+    padding: 0.85in 0.92in;
+  }
+  .badge {
+    display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3);
+    color: #d9f2e4; font-size: 9.5pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 20px; width: fit-content;
+  }
+  .hero h1 { font-size: 56pt; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px; }
+  .urdu { font-family: "Noto Nastaliq Urdu", "Geeza Pro", serif; font-size: 46pt; font-weight: 400; color: #a7e3c2; margin-left: 14px; }
+  .hero-sub { font-size: 19.5pt; color: #e4f4eb; max-width: 9.4in; line-height: 1.38; margin-bottom: 34px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 10.7in; }
+  .stat { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; padding: 16px 18px; }
+  .stat .val { font-size: 22pt; font-weight: 700; }
+  .stat .lbl { font-size: 10pt; color: #c8ead7; margin-top: 2px; }
+  .hero-ft {
+    position: absolute; bottom: 0.4in; left: 0.92in; right: 0.92in; display: flex; justify-content: space-between;
+    font-size: 10pt; color: #b7e0c9; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 12px;
+  }
+
+  .hdr {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 2px solid #e1ebe5; padding-bottom: 10px; margin-bottom: 18px;
+  }
+  .eyebrow { font-size: 9pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2f7a53; margin-bottom: 2px; }
+  .title { font-size: 25.5pt; font-weight: 800; color: #123c26; letter-spacing: -0.02em; }
+  .tag { font-size: 9.5pt; font-weight: 700; color: #1b5e3c; background: #eaf4ee; border: 1px solid #cce0d4; padding: 5px 13px; border-radius: 999px; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .ft { display: flex; justify-content: space-between; font-size: 9pt; color: #6b7b72; border-top: 1px solid #e6eee9; padding-top: 9px; margin-top: 12px; }
+
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .card { background: #f8fbf9; border: 1px solid #d7e5dd; border-left: 5px solid #1b5e3c; border-radius: 10px; padding: 20px 22px; }
+  .card.top { border-left: 1px solid #d7e5dd; border-top: 5px solid #1b5e3c; }
+  .card.dark { background: #123c26; color: #fff; border: none; }
+  .card h3 { font-size: 15.5pt; font-weight: 700; color: #123c26; margin-bottom: 6px; }
+  .card.dark h3 { color: #a7e3c2; }
+  .card .kicker { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2f7a53; margin-bottom: 6px; }
+  .card.dark .kicker { color: #d9f2e4; }
+  .card p { font-size: 11.4pt; line-height: 1.46; color: #2f3f36; }
+  .card.dark p { color: #e4f2ea; }
+  .num { font-size: 18pt; font-weight: 800; color: #2f7a53; margin-right: 8px; }
+
+  .callout { background: #eef6f1; border: 1px solid #c9dfd2; border-left: 5px solid #1b5e3c; border-radius: 8px; padding: 12px 18px; font-size: 11pt; font-weight: 600; color: #123c26; text-align: center; }
+  .amber { background: #fff8eb; border: 1px solid #e2b857; border-left: 5px solid #c9921e; border-radius: 8px; padding: 12px 18px; font-size: 10.2pt; font-weight: 600; color: #6e4a07; line-height: 1.42; }
+
+  /* Workflow diagram */
+  .wf-lanes { display: grid; grid-template-columns: 2.7fr 0.35fr 4.4fr 0.35fr 3.3fr; align-items: center; gap: 6px; }
+  .lane-hdr { background: #eaf4ee; border: 1px solid #c9dfd2; color: #1b5e3c; font-size: 9pt; font-weight: 800; text-align: center; padding: 5px; border-radius: 6px; margin-bottom: 10px; letter-spacing: 0.08em; }
+  .wf-box { background: #f8fbf9; border: 1.5px solid #1b5e3c; border-radius: 9px; padding: 11px 14px; text-align: center; margin-bottom: 10px; }
+  .wf-box.dark { background: #123c26; color: #fff; border-color: #123c26; }
+  .wf-box h4 { font-size: 11.4pt; font-weight: 700; color: #123c26; margin-bottom: 2px; }
+  .wf-box.dark h4 { color: #a7e3c2; }
+  .wf-box p { font-size: 9.2pt; color: #34443b; line-height: 1.32; }
+  .wf-box.dark p { color: #e2f2e9; }
+  .wf-core { background: #f5faf7; border: 2px solid #1b5e3c; border-radius: 11px; padding: 14px; }
+  .wf-sub { background: #fff; border: 1px solid #cfe0d6; border-left: 4px solid #1b5e3c; border-radius: 7px; padding: 9px 12px; margin-top: 9px; }
+  .wf-sub h5 { font-size: 10.8pt; color: #123c26; margin-bottom: 1px; }
+  .wf-sub p { font-size: 9pt; color: #4d5f55; }
+  .arr { text-align: center; font-size: 24pt; font-weight: 800; color: #2f7a53; }
+
+  /* Manifest proof card */
+  .manifest { border: 1.5px solid #1b5e3c; border-radius: 10px; overflow: hidden; }
+  .manifest-hdr { background: #123c26; color: #a7e3c2; font-size: 9.5pt; font-weight: 700; letter-spacing: 0.06em; padding: 9px 16px; }
+  .manifest-body { padding: 12px 18px; background: #fff; font-size: 10pt; display: grid; grid-template-columns: 2.3in 1fr; row-gap: 7px; }
+  .manifest-body .k { font-weight: 700; color: #123c26; }
+  .manifest-body .v { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.3pt; color: #26352d; }
+
+  /* Pipe card */
+  .pipe-box { background: #f8fbf9; border: 1.5px solid #1b5e3c; border-radius: 10px; padding: 16px 16px; height: 100%; }
+  .pipe-box.dark { background: #123c26; color: #fff; border-color: #123c26; }
+  .pipe-box h4 { font-size: 12.2pt; font-weight: 700; color: #123c26; margin-bottom: 7px; }
+  .pipe-box.dark h4 { color: #a7e3c2; }
+  .pipe-box p { font-size: 9.8pt; line-height: 1.42; color: #314239; }
+  .pipe-box.dark p { color: #e4f2ea; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 10.6pt; }
+  th { background: #123c26; color: #fff; text-align: left; padding: 11px 14px; font-size: 10pt; }
+  td { padding: 11px 14px; border-bottom: 1px solid #e1ebe5; }
+  tr:nth-child(even) td { background: #f7fbf8; }
+  .pill-live { background: #1b5e3c; color: #fff; font-size: 8.5pt; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .pill-ready { background: #e6f2eb; color: #1b5e3c; border: 1px solid #c3dccd; font-size: 8.5pt; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+</style>
+</head>
+<body>
+
+  <!-- 1 HERO -->
+  <section class="slide hero">
+    <div class="badge">Global Smallholder AgTech Platform</div>
+    <h1>Rehbar Ai <span class="urdu" dir="rtl">رہبر</span></h1>
+    <p class="hero-sub">Offline-first, climate-informed farming guide backed by live runtime data feeds, transparent math, and local languages — built to scale worldwide.</p>
+    <div class="stats">
+      <div class="stat"><div class="val">20 Years</div><div class="lbl">NASA POWER Daily API (2006–2025)</div></div>
+      <div class="stat"><div class="val">3 Languages</div><div class="lbl">English · Urdu · Punjabi (Shahmukhi)</div></div>
+      <div class="stat"><div class="val">$0 / API</div><div class="lbl">Local-First · Offline SQLite v2</div></div>
+      <div class="stat"><div class="val">678 / 683</div><div class="lbl">Automated Tests Passed in QA</div></div>
+    </div>
+    <div class="hero-ft"><span>Pilot Live: Punjab, Pakistan (Sheikhupura · Faisalabad · Bahawalpur)</span><span>Slide 1 / 10</span></div>
+  </section>
+
+  <!-- 2 PROBLEM -->
+  <section class="slide">
+    <div class="hdr"><div><div class="eyebrow">01 · The Problem</div><div class="title">Why Smallholder Farmers Lose Income Every Season</div></div><div class="tag">Part 1 of 2</div></div>
+    <div class="body">
+      <div class="g2">
+        <div class="card"><h3><span class="num">01</span>Guesswork Planting</h3><p>Farmers commit an entire season based on word of mouth while heat waves and erratic rainfall keep shifting.</p></div>
+        <div class="card"><h3><span class="num">02</span>No Plot-Specific Math</h3><p>Generic advice rarely shows real input costs, revenue, ROI, or break-even yield for the farmer’s own acreage and budget.</p></div>
+        <div class="card"><h3><span class="num">03</span>Language &amp; Access Barriers</h3><p>Most agritech tools assume English text, smartphones, and stable 4G — locking out millions of rural growers.</p></div>
+        <div class="card"><h3><span class="num">04</span>Untrusted Black-Box AI</h3><p>Opaque scores with no source citations fail farmers whenever local soil or water evidence does not exist.</p></div>
+      </div>
+      <div class="callout">One poor crop choice erases months of household income — farmers need verifiable numbers, not black-box guesses.</div>
+    </div>
+    <div class="ft"><span>Rehbar Ai (رہبر) — Verifiable, Offline-First Smallholder Decision Support</span><span>Slide 2 / 10</span></div>
+  </section>
+
+  <!-- 3 STAKEHOLDERS -->
+  <section class="slide">
+    <div class="hdr"><div><div class="eyebrow">01 · Our Stakeholders</div><div class="title">Built Around the Whole Agricultural Ecosystem</div></div><div class="tag">Part 2 of 2</div></div>
+    <div class="body">
+      <div class="g2">
+        <div class="card dark"><div class="kicker">Primary End Users</div><h3>Smallholder Farmers</h3><p>Plan seasons, inspect real local climate risk, compare break-even math, and hear guidance in Urdu, Punjabi, or English.</p></div>
+        <div class="card top"><div class="kicker">Field Onboarding Partners</div><h3>Extension Workers &amp; NGOs</h3><p>Help farmers create profiles, distribute verified offline snapshots, and bring real village feedback back to the platform.</p></div>
+        <div class="card top"><div class="kicker">Public Sector Partners</div><h3>Agriculture Ministries</h3><p>Connect via the two-way Govt Portal to issue seasonal advisories and track farmer support requests at district level.</p></div>
+        <div class="card dark"><div class="kicker">Evidence &amp; Language QA</div><h3>Agronomists &amp; Reviewers</h3><p>Validate local soil/water thresholds, crop reference rates, and native Urdu / Shahmukhi Punjabi phrasing.</p></div>
+      </div>
+    </div>
+    <div class="ft"><span>Rehbar Ai (رہبر) — Verifiable, Offline-First Smallholder Decision Support</span><span>Slide 3 / 10</span></div>
+  </section>
+
+  <!-- 4 MODULES 1-4 -->
+  <section class="slide">
+    <div class="hdr"><div><div class="eyebrow">02 · Product Functionality</div><div class="title">Core Planning &amp; Climate Modules</div></div><div class="tag">Modules 1–4</div></div>
+    <div class="body">
+      <div class="g2">
+        <div class="card"><div class="kicker">Local SQLite v2</div><h3>1. Farm Profile</h3><p>Stores district, land area, previous crop, upcoming season, irrigation access, soil texture, optional pH/coordinates, and budget — fully private on-device.</p></div>
+        <div class="card"><div class="kicker">NASA POWER + Open-Meteo</div><h3>2. Climate Intelligence</h3><p>2006–2025 daily historical heat/rain exposure, 7-day forecast (Asia/Karachi), and verified offline pilot district snapshots.</p></div>
+        <div class="card"><div class="kicker">6 Core Staples</div><h3>3. Crop Rotation Catalog</h3><p>Offline, source-traceable catalog for wheat, chickpea, mustard, rice, maize, and mung bean with honest abstentions where unverified.</p></div>
+        <div class="card"><div class="kicker">Multi-Crop Comparison</div><h3>4. Season Planner</h3><p>Side-by-side comparison using labeled illustrative presets, break-even math, and indicative currency/unit conversions.</p></div>
+      </div>
+    </div>
+    <div class="ft"><span>Rehbar Ai (رہبر) — Verifiable, Offline-First Smallholder Decision Support</span><span>Slide 4 / 10</span></div>
+  </section>
+
+  <!-- 5 MODULES 5-8 -->
+  <section class="slide">
+    <div class="hdr"><div><div class="eyebrow">02 · Product Functionality</div><div class="title">Economics, AI, Voice &amp; Reporting</div></div><div class="tag">Modules 5–8</div></div>
+    <div class="body">
+      <div class="g2">
+        <div class="card"><div class="kicker">Deterministic Math</div><h3>5. Economics Engine</h3><p>Computes itemized costs, gross revenue, profit/loss, ROI %, break-even selling price/yield, budget balance, and sensitivity scenarios.</p></div>
+        <div class="card"><div class="kicker">Ollama qwen2.5:7b</div><h3>6. Local AI Assistant</h3><p>Grounded Q&amp;A validated for citations, privacy, and language — backed by a dependable deterministic offline fallback.</p></div>
+        <div class="card"><div class="kicker">Web Speech API</div><h3>7. Call Rehbar Ai (Voice)</h3><p>Guided voice-first session in English, Urdu, and Punjabi (Shahmukhi) with zero-cost spoken playback directly in the browser.</p></div>
+        <div class="card"><div class="kicker">Audit-Ready Output</div><h3>8. Govt Portal &amp; PDF Report</h3><p>Two-way ministry advisories/requests plus local Playwright A4 PDF evidence reports exported in EN, UR, or PA.</p></div>
+      </div>
+    </div>
+    <div class="ft"><span>Rehbar Ai (رہبر) — Verifiable, Offline-First Smallholder Decision Support</span><span>Slide 5 / 10</span></div>
+  </section>
+
+  <!-- 6 WORKFLOW DIAGRAM -->
+  <section class="slide">
+    <div class="hdr"><div><div class="eyebrow">03 · System Workflow Diagram</div><div class="title">End-to-End Architecture &amp; Farmer Flow</div></div><div class="tag">Visual Flowchart</div></div>
+    <div class="body">
+      <div class="wf-lanes">
+        <div>
+          <div class="lane-hdr">1. INPUT LAYER</div>
+          <div class="wf-box"><h4>Region Pack</h4><p>regions.yaml<br/>Currency · Units · Lang</p></div>
+          <div class="wf-box dark"><h4>Farm Profile</h4><p>Plot · Crop · Soil ·<br/>Irrigation · Budget (SQLite)</p></div>
+          <div class="wf-box" style="margin-bottom:0;"><h4>Climate Sources</h4><p>NASA POWER 2006–25<br/>+ Open-Meteo 7-day</p></div>
+        </div>
+        <div class="arr">→</div>
+        <div>
+          <div class="lane-hdr">2. SHARED OFFLINE CORE ENGINE</div>
+          <div class="wf-core">
+            <div style="text-align:center;font-size:8.5pt;font-weight:800;color:#1b5e3c;letter-spacing:0.08em;">PYTHON 3.13 · DETERMINISTIC PIPELINE</div>
+            <div class="wf-sub"><h5>Climate &amp; Risk Analytics</h5><p>Heat/rain exposure + snapshot fallback</p></div>
+            <div class="wf-sub"><h5>Crop Rotation &amp; 6-Crop Catalog</h5><p>Evidence-first facts · honest abstentions</p></div>
+            <div class="wf-sub"><h5>Season Planner &amp; Economics</h5><p>Cost · profit · ROI % · break-even math</p></div>
+          </div>
+        </div>
+        <div class="arr">→</div>
+        <div>
+          <div class="lane-hdr">3. AI / VOICE &amp; OUTPUTS</div>
+          <div class="wf-box dark"><h4>Local AI &amp; Voice Layer</h4><p>Ollama qwen2.5:7b + Validator<br/>Offline fallback + Call Rehbar Ai</p></div>
+          <div style="text-align:center;font-size:18pt;font-weight:800;color:#2f7a53;line-height:1;margin:-4px 0 6px;">↓</div>
+          <div class="wf-box" style="margin-bottom:0;text-align:left;padding:12px 16px;">
+            <h4 style="text-align:center;">Farmer-Ready Outputs</h4>
+            <p>• EN / UR / PA Dashboard<br/>• A4 PDF Evidence Report<br/>• Two-Way Govt Portal Alerts</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout">↺ &nbsp;CLOSED FEEDBACK LOOP: Saved seasons, decisions &amp; Govt Portal advisories feed back into local SQLite — improving next-season planning with zero cloud lock-in.</div>
+    </div>
+    <div class="ft"><span>Rehbar Ai (رہبر) — Verifiable, Offline-First Smallholder Decision Support</span><span>Slide 6 / 10</span></div>
+  </section>
+
+  <!-- 7 RUNTIME DATA FEED -->
+  <section class="slide">
+    <div class="hdr"><div><div class="eyebrow">04 · Runtime Data Feed</div><div class="title">How Live Data Flows In — Verifiable &amp; Auditable</div></div><div class="tag">Trust Layer 1 / 2</div></div>
+    <div class="body">
+      <div class="g4">
+        <div class="pipe-box"><h4>1. Live Fetch</h4><p>NASA POWER Daily API v2.10.5 &amp; Open-Meteo 7-Day Forecast.<br/><br/>Real HTTP 200 JSON (Asia/Karachi vs LST separated).</p></div>
+        <div class="pipe-box"><h4>2. Cache &amp; Clean</h4><p>Local disk cache in <code>data/cache/climate/</code>.<br/><br/>Missing or <code>-999</code> fill values explicitly cleaned &amp; flagged.</p></div>
+        <div class="pipe-box"><h4>3. Offline Snapshot</h4><p>Verified pilot bundles (manifest + raw + normalized).<br/><br/>Auto-switches offline with clear provenance label.</p></div>
+        <div class="pipe-box dark"><h4>4. UI Binding</h4><p>Every chart, KPI &amp; AI reply shows exact source, date window &amp; farm ID.<br/><br/>Stale results blocked from PDF.</p></div>
+      </div>
+      <div class="manifest">
+        <div class="manifest-hdr">LIVE REPO PROOF — ACTUAL MANIFEST RECORD (data/climate/snapshots/sheikhupura/manifest.json)</div>
+        <div class="manifest-body">
+          <div class="k">Provider &amp; API:</div><div class="v">NASA POWER Daily API v2.10.5 (sources: MERRA2, POWER) · community=AG</div>
+          <div class="k">Coordinates &amp; Window:</div><div class="v">Sheikhupura — 31.7131°N, 73.9781°E · 2006-01-01 to 2025-12-31 (20 full years)</div>
+          <div class="k">Parameters Ingested:</div><div class="v">T2M, T2M_MAX, T2M_MIN (°C), PRECTOTCORR (mm/day) · fill_value: -999.0 handled explicitly</div>
+          <div class="k">Runtime Telemetry:</div><div class="v">HTTP 200 OK · Latency: 1.855s (provider: 1.155s) · dataset: nasa-power-daily-sheikhupura-2006-2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="ft"><span>Rehbar Ai (رہبر) — Verifiable, Offline-First Smallholder Decision Support</span><span>Slide 7 / 10</span></div>
+  </section>
+
+  <!-- 8 TRUST GUARDRAILS -->
+  <section class="slide">
+    <div class="hdr"><div><div class="eyebrow">04 · Verification &amp; Trust Guardrails</div><div class="title">Why Judges &amp; Farmers Can Trust Every Output</div></div><div class="tag">Trust Layer 2 / 2</div></div>
+    <div class="body">
+      <div class="g2">
+        <div class="card"><h3>Evidence Binding Gate</h3><p>Every AI Assistant reply passes 4 checks before display: grounding, citation, privacy, and language. If any check fails, the deterministic fallback runs instead.</p></div>
+        <div class="card"><h3>Zero Silent Hallucination</h3><p>Crop Rotation preserves explicit abstentions when verified district-level soil/water thresholds are missing — never invents fake suitability scores.</p></div>
+        <div class="card"><h3>Separate Live vs. Illustrative</h3><p>Season Planner clearly tags illustrative cost presets and indicative FX helpers so synthetic math is never confused with live market quotes.</p></div>
+        <div class="card"><h3>Automated QA Verification</h3><p><code>compileall</code> exits 0 across all modules. Latest full suite: <strong>678 passed / 683 executed</strong> (log committed in <code>docs/evidence/FINAL_QA/</code>).</p></div>
+      </div>
+      <div class="amber">
+        HONEST RESIDUAL LIMITATIONS (STATED UPFRONT): &nbsp;3 PDF tests await Playwright Chromium binary install · 2 climate tests expect offline snapshot label instead of populated cache · Live keypad phone helpline requires a telecom/IVR bridge · Native Punjabi speaker review required prior to production rollout.
+      </div>
+    </div>
+    <div class="ft"><span>Rehbar Ai (رہبر) — Verifiable, Offline-First Smallholder Decision Support</span><span>Slide 8 / 10</span></div>
+  </section>
+
+  <!-- 9 GLOBAL SCALABILITY -->
+  <section class="slide">
+    <div class="hdr"><div><div class="eyebrow">05 · Global Scalability</div><div class="title">One Core Engine, Infinite Regional Packs</div></div><div class="tag">Config-Driven</div></div>
+    <div class="body">
+      <table>
+        <thead><tr><th>Region Pack</th><th>Status</th><th>Currency</th><th>Land Unit</th><th>Yield Unit</th><th>Languages</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Punjab, Pakistan</strong> (3 pilot districts)</td><td><span class="pill-live">LIVE PILOT</span></td><td>PKR</td><td>Acres</td><td>Maund (~40 kg)</td><td>EN · اردو · پنجابی</td></tr>
+          <tr><td><strong>Northern India</strong></td><td><span class="pill-ready">Adapter-ready</span></td><td>INR</td><td>Acres</td><td>Kilogram (kg)</td><td>English (pack ready)</td></tr>
+          <tr><td><strong>Kenya / East Africa</strong></td><td><span class="pill-ready">Adapter-ready</span></td><td>KES</td><td>Hectares</td><td>Kilogram (kg)</td><td>English (pack ready)</td></tr>
+          <tr><td><strong>Global Custom Farm</strong></td><td><span class="pill-ready">Adapter-ready</span></td><td>USD</td><td>Hectares</td><td>Metric Ton</td><td>English</td></tr>
+        </tbody>
+      </table>
+      <div class="g3">
+        <div class="card top"><h3>Global Weather APIs</h3><p>NASA POWER &amp; Open-Meteo cover any latitude/longitude on Earth — zero country lock-in.</p></div>
+        <div class="card top"><h3>7 Currencies · 4+4 Units</h3><p>PKR, USD, EUR, INR, BDT, KES, NGN · acres/hectares/kanals/bighas · maund/kg/ton/bushel.</p></div>
+        <div class="card top"><h3>Zero-Fork Country Launch</h3><p>Add one <code>regions.yaml</code> entry with local rates, ministry name &amp; reviewed translations.</p></div>
+      </div>
+    </div>
+    <div class="ft"><span>Rehbar Ai (رہبر) — Verifiable, Offline-First Smallholder Decision Support</span><span>Slide 9 / 10</span></div>
+  </section>
+
+  <!-- 10 BUSINESS MODEL & ROADMAP -->
+  <section class="slide">
+    <div class="hdr"><div><div class="eyebrow">06 · Business Model &amp; Roadmap</div><div class="title">Sustainable Economics &amp; Next Steps</div></div><div class="tag">Ready to Pilot</div></div>
+    <div class="body">
+      <div class="g3">
+        <div class="card top"><div class="kicker">Individual Smallholders</div><h3>B2C · Core Free</h3><p>Farm profile, offline climate snapshots, break-even math &amp; deterministic assistant stay free forever.</p></div>
+        <div class="card top"><div class="kicker">Cooperatives &amp; Agribusiness</div><h3>B2B · Co-op SaaS</h3><p>Per-officer subscription for multi-farm dashboards, custom datasets &amp; bulk PDF reporting.</p></div>
+        <div class="card dark"><div class="kicker">Climate Programs</div><h3>B2G · Ministries &amp; NGOs</h3><p>Program licensing, regional pack localization &amp; two-way Govt Portal deployment.</p></div>
+      </div>
+      <div class="g3">
+        <div class="card" style="padding:14px 18px;"><div class="kicker">Phase 1 · Months 0–6</div><h3 style="font-size:13pt;">Punjab Pilot (3 Districts)</h3><p style="font-size:10pt;">50–150 farmers in Sheikhupura, Faisalabad &amp; Bahawalpur. Native Punjabi review &amp; field phone QA.</p></div>
+        <div class="card" style="padding:14px 18px;"><div class="kicker">Phase 2 · Months 6–12</div><h3 style="font-size:13pt;">Province Scale + IVR</h3><p style="font-size:10pt;">8–12 Punjab districts, 6+ crops, co-op SaaS &amp; toll-free keypad helpline bridge.</p></div>
+        <div class="card" style="padding:14px 18px;"><div class="kicker">Phase 3 · Year 2+</div><h3 style="font-size:13pt;">Global Region Packs</h3><p style="font-size:10pt;">Activate Northern India (<code>in_north</code>) &amp; Kenya (<code>ke_rift</code>) with local ministries &amp; NGOs.</p></div>
+      </div>
+      <div class="callout">STACK: Python 3.13 · Streamlit · SQLite v2 · NASA POWER · Open-Meteo · Ollama qwen2.5:7b · Web Speech API · Playwright PDF<br/>https://github.com/Hasaan901/Rehbar-Ai</div>
+    </div>
+    <div class="ft"><span>Rehbar Ai (رہبر) — Verifiable, Offline-First Smallholder Decision Support</span><span>Slide 10 / 10</span></div>
+  </section>
+
+</body>
+</html>

@@ -9,14 +9,15 @@
 [data-testid="stSidebar"] [data-testid="stRadio"] label { border-radius: 10px; padding: .22rem .45rem; }
 [data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background: rgba(255,255,255,.09); }
 [data-testid="stSidebar"] hr { border-color: rgba(255,255,255,.18); }
-.brand { display:flex; align-items:center; gap:.75rem; padding:.45rem 0 1.15rem; }
-.brand-mark { width:42px;height:42px;border-radius:14px;background:#C1DC91;color:#143E30;display:grid;place-items:center;font-size:23px; }
-.brand-name { font-size:1.18rem;font-weight:750;letter-spacing:-.03em;color:#fff; }
-.brand-sub { font-size:.72rem;opacity:.72;letter-spacing:.09em;text-transform:uppercase; }
-.eyebrow { color:#567047; letter-spacing:.14em; font-size:.72rem; font-weight:750; margin:1rem 0 .55rem; }
-h1 { color:#143E30; font-size:clamp(2.5rem,5vw,4.4rem)!important; line-height:1.02!important; letter-spacing:-.055em!important; white-space:pre-line; margin:.2rem 0 1rem!important; }
-h2,h3 { color:#143E30!important; letter-spacing:-.025em; }
-.lead { color:#53625A;font-size:1.12rem;max-width:720px;line-height:1.65;margin-bottom:1.2rem; }
+.brand { display:flex; align-items:center; gap:.65rem; padding:.35rem 0 1rem; }
+.brand-mark { width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+.brand-name { font-size:1.02rem;font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1.15; }
+.brand-sub { font-size:.66rem;opacity:.7;letter-spacing:.07em;text-transform:uppercase;margin-top:2px; }
+.eyebrow { color:#4A614F; letter-spacing:.09em; font-size:.7rem; font-weight:650; margin:.6rem 0 .35rem; text-transform:uppercase; }
+h1 { color:#163A2E; font-size:1.95rem!important; line-height:1.18!important; letter-spacing:-.028em!important; white-space:normal; margin:.15rem 0 .55rem!important; font-weight:700!important; }
+h2 { color:#163A2E!important; font-size:1.25rem!important; line-height:1.3!important; letter-spacing:-.018em!important; font-weight:650!important; }
+h3 { color:#163A2E!important; font-size:1.02rem!important; letter-spacing:-.01em!important; font-weight:650!important; }
+.lead { color:#4E5D55;font-size:.96rem;max-width:680px;line-height:1.58;margin-bottom:.9rem; }
 .hero { background:linear-gradient(120deg,#E8F0E3,#F8FAF6 74%);border:1px solid #DEE8DA;border-radius:24px;padding:2.6rem 2.8rem;margin:.5rem 0 1.1rem; }
 .tag { display:inline-block;border:1px solid #C7D8BF;border-radius:999px;padding:.35rem .7rem;color:#36513D;background:#F7FAF4;font-size:.78rem;font-weight:650; }
 .scope-card,.feature-card,.status-card,.placeholder-card { background:#fff;border:1px solid #E5EAE2;border-radius:18px;padding:1.2rem 1.3rem;height:100%;box-shadow:0 3px 14px rgba(20,62,48,.035); }
@@ -229,59 +230,58 @@ div[data-testid="stAudioInput"] { margin:.5rem 0 .9rem; }
   background: #FFFFFF !important;
 }
 [data-testid="stMain"] button[data-testid="stBaseButton-primary"] {
-  background: #143E30 !important;
-  border: 1px solid #143E30 !important;
-  border-radius: 10px !important;
-  font-weight: 650 !important;
-  box-shadow: 0 2px 8px rgba(20, 62, 48, .16) !important;
-  transition: background .15s ease, transform .12s ease !important;
+  background: #163A2E !important;
+  border: 1px solid #163A2E !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: .9rem !important;
+  box-shadow: none !important;
+  transition: background .14s ease !important;
 }
 [data-testid="stMain"] button[data-testid="stBaseButton-primary"]:hover {
-  background: #1D5540 !important;
-  border-color: #1D5540 !important;
-  transform: translateY(-1px);
+  background: #1F5140 !important;
+  border-color: #1F5140 !important;
 }
 [data-testid="stMain"] button[data-testid="stBaseButton-secondary"] {
-  border: 1px solid #CDD7CB !important;
-  border-radius: 10px !important;
+  border: 1px solid #CFD6CC !important;
+  border-radius: 8px !important;
   background: #FFFFFF !important;
   color: #1D2A23 !important;
-  font-weight: 550 !important;
-  transition: border-color .15s ease, background .15s ease !important;
+  font-weight: 500 !important;
+  font-size: .9rem !important;
+  transition: border-color .14s ease, background .14s ease !important;
 }
 [data-testid="stMain"] button[data-testid="stBaseButton-secondary"]:hover {
-  border-color: #143E30 !important;
-  background: #F4F8F2 !important;
+  border-color: #163A2E !important;
+  background: #F4F7F3 !important;
 }
 div[data-testid="stExpander"] {
   background: #FFFFFF !important;
-  border: 1px solid #DCE5D8 !important;
-  border-radius: 14px !important;
-  box-shadow: 0 2px 8px rgba(20, 62, 48, .03) !important;
+  border: 1px solid #E1E6DE !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
 }
 div[data-testid="stMetric"] {
-  border: 1px solid #DCE5D8 !important;
-  border-radius: 14px !important;
-  padding: .95rem 1.1rem !important;
-  box-shadow: 0 2px 10px rgba(20, 62, 48, .03) !important;
+  border: 1px solid #E1E6DE !important;
+  border-radius: 10px !important;
+  padding: .85rem 1rem !important;
+  box-shadow: none !important;
 }
 .hero {
-  background: linear-gradient(125deg, #FFFFFF 0%, #F2F7F0 100%) !important;
-  border: 1px solid #D8E4D5 !important;
-  border-radius: 20px !important;
-  padding: 2.1rem 2.3rem !important;
-  box-shadow: 0 8px 28px rgba(20, 62, 48, .05) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E1E6DE !important;
+  border-radius: 12px !important;
+  padding: 1.55rem 1.8rem !important;
+  box-shadow: none !important;
 }
 .scope-card, .feature-card, .status-card {
-  border: 1px solid #DCE5D8 !important;
-  border-radius: 16px !important;
-  box-shadow: 0 2px 10px rgba(20, 62, 48, .03) !important;
-  transition: border-color .16s ease, box-shadow .16s ease, transform .14s ease !important;
+  border: 1px solid #E1E6DE !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transition: border-color .14s ease !important;
 }
 .scope-card:hover, .feature-card:hover, .status-card:hover {
-  border-color: #8FB08B !important;
-  box-shadow: 0 8px 22px rgba(20, 62, 48, .07) !important;
-  transform: translateY(-2px);
+  border-color: #9FB09B !important;
 }
 @media (max-width: 700px) {
   [data-testid="stMainBlockContainer"] { padding: 2.1rem 1rem 1.8rem !important; }

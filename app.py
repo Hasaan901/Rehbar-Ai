@@ -60,7 +60,21 @@ def main() -> None:
 
     current_user = get_session_user(st.session_state) if db_ok else None
     with st.sidebar:
-        st.markdown(f'<div class="brand"><div class="brand-mark">🌿</div><div><div class="brand-name">Rehbar Ai</div><div class="brand-sub">{t(st.session_state.language,"brand_tagline")}</div></div></div>',unsafe_allow_html=True)
+        brand_svg = (
+            '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">'
+            '<rect width="36" height="36" rx="8" fill="#E8F0E3"/>'
+            '<path d="M18 27V12" stroke="#163A2E" stroke-width="2.2" stroke-linecap="round"/>'
+            '<path d="M18 19C14.2 19 11.5 16.4 11.5 12.6C15.2 12.6 18 15.2 18 19Z" stroke="#163A2E" stroke-width="2" stroke-linejoin="round"/>'
+            '<path d="M18 16C21.8 16 24.5 13.4 24.5 9.6C20.8 9.6 18 12.2 18 16Z" fill="#163A2E"/>'
+            '<path d="M12.5 27H23.5" stroke="#163A2E" stroke-width="2.2" stroke-linecap="round"/>'
+            '</svg>'
+        )
+        st.markdown(
+            f'<div class="brand"><div class="brand-mark">{brand_svg}</div>'
+            f'<div><div class="brand-name">Rehbar Ai</div>'
+            f'<div class="brand-sub">{t(st.session_state.language,"brand_tagline")}</div></div></div>',
+            unsafe_allow_html=True,
+        )
         st.caption(t(st.session_state.language,"lang"))
         st.radio(t(st.session_state.language,"lang"),("English","اردو","پنجابی"),key="language",horizontal=True,label_visibility="collapsed")
         lang = st.session_state.language
@@ -89,9 +103,9 @@ def main() -> None:
                 "Workspace Mode",
                 ("farmer_voice", "govt_portal", "advanced_tabs"),
                 format_func=lambda m: {
-                    "farmer_voice": "🎙️ Farmer Voice Co-Pilot",
-                    "govt_portal": "🏛️ Govt / Co-op Command",
-                    "advanced_tabs": "⚙️ Advanced / Officer Mode",
+                    "farmer_voice": "Farmer Voice Co-Pilot",
+                    "govt_portal": "Govt / Co-op Command",
+                    "advanced_tabs": "Advanced / Officer Mode",
                 }[m],
                 key="app_mode",
             )

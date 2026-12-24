@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\title{Kisan AI: Reproducible Climate Data Preparation for a Punjab Farming Prototype}
+\author{Project implementation draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This implementation note documents the verified climate-data acquisition and descriptive processing prepared for Kisan AI M04. It is not a report of a completed agricultural recommendation experiment or a claim of crop-suitability validation.
+\end{abstract}
+\section{Data acquisition}
+Daily temperature and corrected precipitation fields were retrieved from the NASA POWER Daily Point API for Sheikhupura, Faisalabad and Bahawalpur city/district reference points for 1 January 2006 through 31 December 2025. The requests specify the Agriculture community, four daily parameters, JSON, and NASA Local Solar Time. The provider response identifies temperature in degrees Celsius and corrected precipitation in mm/day. Coordinates and applicability limits are recorded per dataset manifest.
+\section{Normalization and completeness}
+Provider date identifiers are normalized to ISO dates and aligned to the expected inclusive calendar index (7,305 dates for this interval). Provider fill values and invalid numeric values are represented as missing with quality flags. Missing observations are not interpolated. Complete-period precipitation totals require every expected daily precipitation value; partial observed totals remain separately identified.
+\section{Geographic and temporal limits}
+The three points are representative city/district references, not geometric district centroids or exact field locations. NASA LST is not Pakistan Standard Time. Open-Meteo forecast days use Asia/Karachi and are kept separate from the historical series. These data describe point-based climate exposure; they do not validate crop suitability or predict crop outcomes.
+\section{Reproducibility}
+Raw provider payloads, normalized daily records and JSON manifests are kept separately. Manifests preserve exact query parameters, retrieval timestamp, provider metadata, units, coverage, transformation notes and SHA-256 checksums. Structured summaries are available through the Python climate service and machine-readable export interface.
+\section{Seasonal aggregation}
+November--April Rabi and May--October Kharif windows are prototype descriptive reporting assumptions. Cross-year windows use season start and end years and include leap days. No crop-specific complete growing periods or crop suitability scores are inferred.
+\section{Research status}
+Missingness, incomplete-window, geographic mismatch, replay and sensitivity experiments are proposed infrastructure only; no such experiments have been run for this note. The canonical project development prompt, experiment protocol, source manuscript and bibliography were absent from the supplied workspace at implementation time; this draft must be reconciled against them before submission.
+\end{document}

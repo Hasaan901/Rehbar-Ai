@@ -1,0 +1,105 @@
+{
+  "provider": "Open-Meteo",
+  "http_status": 200,
+  "request_url": "https://api.open-meteo.com/v1/forecast?latitude=31.7130555556&longitude=73.9780555556&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cweather_code&timezone=Asia%2FKarachi&temperature_unit=celsius&precipitation_unit=mm&forecast_days=7",
+  "request_parameters": {
+    "latitude": 31.7130555556,
+    "longitude": 73.9780555556,
+    "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,weather_code",
+    "timezone": "Asia/Karachi",
+    "temperature_unit": "celsius",
+    "precipitation_unit": "mm",
+    "forecast_days": 7
+  },
+  "retrieved_at": "2026-12-14T20:21:02.366352+00:00",
+  "request_latency_seconds": 0.576,
+  "provider_latency_seconds": 0.572738,
+  "dataset": {
+    "dataset_id": "open_meteo_forecast_20261214T202102.366352+0000",
+    "provider": "Open-Meteo",
+    "source_url": "https://api.open-meteo.com/v1/forecast",
+    "retrieved_at": "2026-12-14T20:21:02.366352+00:00",
+    "valid_dates": [
+      "2026-12-15",
+      "2026-12-21"
+    ],
+    "timezone": "Asia/Karachi",
+    "latitude": 31.739893,
+    "longitude": 74.009605,
+    "units": {
+      "time": "iso8601",
+      "temperature_2m_max": "\u00b0C",
+      "temperature_2m_min": "\u00b0C",
+      "precipitation_sum": "mm",
+      "precipitation_probability_max": "%",
+      "weather_code": "wmo code"
+    },
+    "records": [
+      {
+        "date": "2026-12-15",
+        "temperature_max_c": 18.7,
+        "temperature_min_c": 7.0,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_max_pct": 0,
+        "weather_code": 3,
+        "weather_description": "Overcast"
+      },
+      {
+        "date": "2026-12-16",
+        "temperature_max_c": 17.9,
+        "temperature_min_c": 9.0,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_max_pct": 2,
+        "weather_code": 3,
+        "weather_description": "Overcast"
+      },
+      {
+        "date": "2026-12-17",
+        "temperature_max_c": 18.2,
+        "temperature_min_c": 7.4,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_max_pct": 0,
+        "weather_code": 2,
+        "weather_description": "Partly cloudy"
+      },
+      {
+        "date": "2026-12-18",
+        "temperature_max_c": 18.7,
+        "temperature_min_c": 6.7,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_max_pct": 0,
+        "weather_code": 3,
+        "weather_description": "Overcast"
+      },
+      {
+        "date": "2026-12-19",
+        "temperature_max_c": 19.4,
+        "temperature_min_c": 9.2,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_max_pct": 0,
+        "weather_code": 3,
+        "weather_description": "Overcast"
+      },
+      {
+        "date": "2026-12-20",
+        "temperature_max_c": 20.0,
+        "temperature_min_c": 9.1,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_max_pct": 2,
+        "weather_code": 3,
+        "weather_description": "Overcast"
+      },
+      {
+        "date": "2026-12-21",
+        "temperature_max_c": 20.0,
+        "temperature_min_c": 9.8,
+        "precipitation_mm": 0.0,
+        "precipitation_probability_max_pct": 27,
+        "weather_code": 3,
+        "weather_description": "Overcast"
+      }
+    ]
+  },
+  "raw_response_sha256": "c78929a3c85b05d3defad147518a8edeb6ce2852ac156acd948e570a4ee2135c",
+  "response_bytes": 717
+}

@@ -1,0 +1,10 @@
+{
+  "protocol_id": "m04_missingness_sensitivity_proposal_v1",
+  "status": "proposed_not_executed",
+  "random_seed": 20261215,
+  "missingness_rates": [0.01, 0.05, 0.1],
+  "mask_modes": ["parameter_independent_random", "contiguous_date_blocks"],
+  "immutable_source_required": true,
+  "output_directory": "research/experiments/results/variants",
+  "note": "Engineering experiment configuration only; no results or agricultural thresholds are implied."
+}

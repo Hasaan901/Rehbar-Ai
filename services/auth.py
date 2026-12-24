@@ -165,6 +165,35 @@ def create_user(
     return AuthUser(id=user_id, username=clean_username, display_name=clean_display, role=role, is_active=True)
 
 
+def get_or_create_demo_user(
+    *,
+    username: str = "judge_demo",
+    display_name: str = "Judge Demo",
+    path: str | Path | None = None,
+) -> AuthUser:
+    """Return the sandbox demo account, creating it with a random password if absent."""
+    db_file = _db_path(path)
+    normalized = normalize_username(username)
+    with _connection(db_file) as connection:
+        row = connection.execute(
+            "SELECT id, username, display_name, role, is_active FROM users WHERE username = ?",
+            (normalized,),
+        ).fetchone()
+    if row is not None:
+        if not bool(row[4]):
+            raise AuthError("Demo account is disabled.")
+        return AuthUser(
+            id=str(row[0]),
+            username=str(row[1]),
+            display_name=str(row[2]),
+            role=str(row[3]),
+            is_active=True,
+        )
+    # Random unguessable password: demo access is controlled solely by ALLOW_DEMO_LOGIN.
+    random_password = secrets.token_urlsafe(32)
+    return create_user(normalized, random_password, display_name, role="farmer", path=db_file)
+
+
 def authenticate_user(
     username: str,
     password: str,

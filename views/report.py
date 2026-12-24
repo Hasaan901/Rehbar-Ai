@@ -58,7 +58,7 @@ def render(language: str, *, owner_id: str | None = None) -> None:
     pdf=st.session_state.get("farm_report_pdf")
     if pdf and st.session_state.get("farm_report_language")==lang:
         st.success(labels["ready"])
-        st.download_button(labels["button"],data=pdf,file_name="kisan_ai_farm_evidence_report.pdf",
+        st.download_button(labels["button"],data=pdf,file_name="rehbar_ai_farm_evidence_report.pdf",
             mime="application/pdf",key="farm_report_download")
 
 

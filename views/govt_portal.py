@@ -25,9 +25,12 @@ def render(language: str, officer_name: str, region_id: str) -> None:
     st.markdown(
         f"""
         <div style="background:#102a20;color:#fff;padding:18px 22px;border-radius:12px;margin-bottom:14px;">
-          <div style="font-size:12px;color:#9bd1b5;">TWO-WAY INSTITUTIONAL COMMAND VIEW &bull; ZERO PII EXPOSED</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div style="font-size:12px;color:#9bd1b5;">TWO-WAY INSTITUTIONAL COMMAND VIEW &bull; ZERO PII EXPOSED</div>
+            <div style="font-size:11px;font-weight:600;color:#102a20;background:#d9f2e4;padding:2px 8px;border-radius:999px;">DEMO ROLE PREVIEW &bull; PRODUCTION RBAC</div>
+          </div>
           <h2 style="margin:4px 0 2px 0;color:#fff;">🏛️ {pack.localized_agency(lang)} — {pack.localized_label(lang)}</h2>
-          <div style="font-size:12px;opacity:0.85;">Aggregated Markaz-level stress signals &amp; crisis dispatch. Personal names, phones, CNICs, and exact GPS coordinates are excluded.</div>
+          <div style="font-size:12px;opacity:0.85;">Aggregated Markaz-level stress signals &amp; crisis dispatch. Personal names, phones, CNICs, and exact GPS coordinates are excluded. Role switching is unlocked here strictly for live demonstration; production restricts this portal to verified officer accounts.</div>
         </div>
         """,
         unsafe_allow_html=True,

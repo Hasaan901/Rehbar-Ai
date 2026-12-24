@@ -16,7 +16,9 @@ from services.auth import (
     clear_per_user_session_state,
     create_session,
     create_user,
+    get_or_create_demo_user,
 )
+from services.demo_loader import load_full_demo_workspace
 from ui.translations import canonical_language, is_rtl
 
 _HERO_PATH = Path(__file__).resolve().parents[1] / "assets" / "login_hero.jpg"
@@ -64,6 +66,8 @@ _COPY = {
             "**Privacy.** Farm profiles, budgets, and conversations are isolated to your account and are never sold or shared."
         ),
         "terms_footer": "By continuing, you agree to the Rehbar Ai Terms & Conditions.",
+        "demo_btn": "One-Click Judge Demo (No Signup)",
+        "demo_note": "Opens a preloaded 3.5-acre Sheikhupura sandbox with sample climate, crop, and budget data.",
     },
     "ur": {
         "brand": "Rehbar Ai",
@@ -97,6 +101,8 @@ _COPY = {
             "**رازداری۔** آپ کا تمام ڈیٹا صرف آپ کے اکاؤنٹ تک محدود رہتا ہے اور کبھی فروخت نہیں کیا جاتا۔"
         ),
         "terms_footer": "آگے بڑھ کر آپ رہبر کی شرائط و ضوابط سے اتفاق کرتے ہیں۔",
+        "demo_btn": "جج ڈیمو میں فوری داخل ہوں (بغیر اکاؤنٹ)",
+        "demo_note": "شیخوپورہ کے 3.5 ایکڑ مثالی کھیت کا مکمل ڈیمو فوراً کھل جائے گا۔",
     },
     "pa": {
         "brand": "Rehbar Ai",
@@ -130,6 +136,8 @@ _COPY = {
             "**رازداری۔** تہاڈا ڈیٹا صرف تہاڈے اکاؤنٹ واسطے رہندا اے۔"
         ),
         "terms_footer": "اگے ودھ کے تسیں رہبر دیاں شرائط نال متفق او۔",
+        "demo_btn": "جج ڈیمو وچ فوری آؤ (بنا اکاؤنٹ)",
+        "demo_note": "شیخوپورہ دے 3.5 ایکڑ مثالی کھیت دا مکمل ڈیمو فوراں کھل جائے گا۔",
     },
 }
 
@@ -316,6 +324,22 @@ def render_login(language: str) -> None:
                     st.session_state["auth_session_token"] = create_session(user.id)
                     st.session_state["page"] = "overview"
                     st.rerun()
+            if config.ALLOW_DEMO_LOGIN:
+                if st.button(auth_text(language, "demo_btn"), key="kisan_demo_login_btn", use_container_width=True):
+                    try:
+                        demo_user = get_or_create_demo_user()
+                    except AuthError as exc:
+                        st.error(str(exc))
+                    else:
+                        clear_per_user_session_state(st.session_state)
+                        st.session_state["auth_session_token"] = create_session(demo_user.id)
+                        st.session_state["page"] = "overview"
+                        try:
+                            load_full_demo_workspace(st.session_state, owner_id=demo_user.id)
+                        except Exception:
+                            pass
+                        st.rerun()
+                st.caption(auth_text(language, "demo_note"))
 
         if reg_tab is not None:
             with reg_tab:

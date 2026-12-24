@@ -74,6 +74,11 @@ def render(language: str, *, owner_id: str | None = None) -> None:
         st.success(at(language,"model_ready"))
     else:
         st.warning(at(language,"model_missing"))
+        st.info({
+            "en": "Cloud preview mode — local Ollama LLM runs on-device. Deterministic evidence answers remain available below.",
+            "ur": "کلاؤڈ پری ویو موڈ — لوکل Ollama ماڈل ڈیوائس پر چلتا ہے۔ مستند شواہد پر مبنی جوابات نیچے دستیاب ہیں۔",
+            "pa": "کلاؤڈ پری ویو موڈ — لوکل Ollama ماڈل ڈیوائس تے چلدا اے۔ پکے ثبوتاں دے جواب تھلے موجود نیں۔",
+        }.get(lang, "Cloud preview mode — local Ollama LLM runs on-device. Deterministic evidence answers remain available below."))
 
     contract=None; readiness_error=None
     try:

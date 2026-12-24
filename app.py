@@ -87,27 +87,57 @@ def main() -> None:
             )
         if current_user is not None:
             st.divider()
+            _lang_code = canonical_language(lang)
             region_ids = list_region_ids()
             if "active_region_id" not in st.session_state or st.session_state.active_region_id not in region_ids:
                 st.session_state.active_region_id = get_default_region_id()
             st.selectbox(
-                "Region Pack",
+                {
+                    "en": "Region Pack",
+                    "ur": "علاقائی پیک",
+                    "pa": "علاقائی پیک",
+                }.get(_lang_code, "Region Pack"),
                 region_ids,
                 index=region_ids.index(st.session_state.active_region_id),
-                format_func=lambda rid: get_region_pack(rid).localized_label(canonical_language(lang)),
+                format_func=lambda rid: get_region_pack(rid).localized_label(_lang_code),
                 key="active_region_id",
             )
             if "app_mode" not in st.session_state:
                 st.session_state.app_mode = "farmer_voice"
+            _role_heading = {
+                "en": "Demo Role View",
+                "ur": "ڈیمو کردار کا انتخاب",
+                "pa": "ڈیمو کردار دی چون",
+            }.get(_lang_code, "Demo Role View")
+            _mode_labels = {
+                "farmer_voice": {
+                    "en": "Farmer Voice Co-Pilot",
+                    "ur": "کسان وائس کو پائلٹ",
+                    "pa": "کسان وائس کو پائلٹ",
+                }.get(_lang_code, "Farmer Voice Co-Pilot"),
+                "govt_portal": {
+                    "en": "Govt / Co-op Command (Demo)",
+                    "ur": "سرکاری کمانڈ (ڈیمو)",
+                    "pa": "سرکاری کمانڈ (ڈیمو)",
+                }.get(_lang_code, "Govt / Co-op Command (Demo)"),
+                "advanced_tabs": {
+                    "en": "Advanced / Officer Mode",
+                    "ur": "ایڈوانسڈ / آفیسر موڈ",
+                    "pa": "ایڈوانسڈ / آفیسر موڈ",
+                }.get(_lang_code, "Advanced / Officer Mode"),
+            }
             st.radio(
-                "Workspace Mode",
+                _role_heading,
                 ("farmer_voice", "govt_portal", "advanced_tabs"),
-                format_func=lambda m: {
-                    "farmer_voice": "Farmer Voice Co-Pilot",
-                    "govt_portal": "Govt / Co-op Command",
-                    "advanced_tabs": "Advanced / Officer Mode",
-                }[m],
+                format_func=lambda m: _mode_labels[m],
                 key="app_mode",
+            )
+            st.caption(
+                {
+                    "en": "Role switcher enabled for live demo; production enforces officer RBAC.",
+                    "ur": "لائیو ڈیمو کے لیے کردار تبدیل کریں؛ پروڈکشن میں آفیسر اجازت لازم ہے۔",
+                    "pa": "لائیو ڈیمو لئی کردار بدلو؛ پروڈکشن وچ آفیسر اجازت لازمی اے۔",
+                }.get(_lang_code, "Role switcher enabled for live demo; production enforces officer RBAC.")
             )
             if st.session_state.app_mode == "advanced_tabs":
                 st.divider()

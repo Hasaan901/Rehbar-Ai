@@ -29,6 +29,7 @@ AUTH_SESSION_TTL_SECONDS = int(os.getenv("KISAN_SESSION_TTL_SECONDS", str(8 * 36
 AUTH_MAX_FAILED_LOGINS = int(os.getenv("KISAN_MAX_FAILED_LOGINS", "5"))
 AUTH_LOCKOUT_SECONDS = int(os.getenv("KISAN_LOCKOUT_SECONDS", str(15 * 60)))
 ALLOW_SELF_REGISTRATION = os.getenv("KISAN_ALLOW_SELF_REGISTRATION", "true").strip().lower() in {"1", "true", "yes"}
+ALLOW_DEMO_LOGIN = os.getenv("KISAN_ALLOW_DEMO_LOGIN", "true").strip().lower() in {"1", "true", "yes"}
 ASSISTANT_RATE_LIMIT_REQUESTS = int(os.getenv("KISAN_ASSISTANT_RATE_LIMIT_REQUESTS", "20"))
 ASSISTANT_RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("KISAN_ASSISTANT_RATE_LIMIT_WINDOW_SECONDS", "60"))
 # M11-A voice accessibility settings (feature-flagged, ephemeral in-memory audio).

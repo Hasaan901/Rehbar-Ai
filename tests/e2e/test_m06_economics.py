@@ -134,7 +134,7 @@ def test_m06_economic_workflow_and_review_screenshots(page, application, request
     with page.expect_download() as download_event:
         download_button.click()
     download = download_event.value
-    assert download.suggested_filename == "kisan_ai_economic_summary.json"
+    assert download.suggested_filename == "rehbar_ai_economic_summary.json"
     download_button.scroll_into_view_if_needed()
     screenshot(page, SCREENSHOTS_DIR, "economics_public_export.png", full_page=False)
     context = request.node._kisan_context

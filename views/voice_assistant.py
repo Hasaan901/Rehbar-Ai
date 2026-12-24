@@ -216,6 +216,14 @@ def render(language: str, *, owner_id: str | None = None) -> None:
         _render_readiness_panel(language, readiness)
         return
 
+    if not readiness.local_asr_installed:
+        _vc = canonical_language(language)
+        st.info({
+            "en": "Cloud preview mode — local Whisper ASR runs on-device. Voice capture checks and guided text/browser speech controls remain available.",
+            "ur": "کلاؤڈ پری ویو موڈ — لوکل Whisper سپیچ ماڈل ڈیوائس پر چلتا ہے۔ آڈیو چیک اور گائیڈڈ ٹیکسٹ/اسپیچ کنٹرول دستیاب ہیں۔",
+            "pa": "کلاؤڈ پری ویو موڈ — لوکل Whisper ماڈل ڈیوائس تے چلدا اے۔ آڈیو چیک تے ٹیکسٹ/اسپیچ کنٹرول موجود نیں۔",
+        }.get(_vc, "Cloud preview mode — local Whisper ASR runs on-device. Voice capture checks and guided text/browser speech controls remain available."))
+
     current_step = 3 if state.audio_bytes else 2
     _render_step_strip(language, current_step, direction=direction, locale_cls=locale_cls)
 

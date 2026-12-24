@@ -441,5 +441,5 @@ def render(language: str, *, owner_id: str | None = None) -> None:
     if st.button(et(language, "export"), key="economics_prepare_export"):
         public = public_economic_export(stored, current=True)
         payload = json.dumps(public, ensure_ascii=False, indent=2, allow_nan=False)
-        st.download_button(et(language, "download"), payload, "kisan_ai_economic_summary.json",
+        st.download_button(et(language, "download"), payload, "rehbar_ai_economic_summary.json",
                            "application/json", key="economics_download")

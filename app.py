@@ -95,12 +95,6 @@ def main() -> None:
                 }[m],
                 key="app_mode",
             )
-            st.divider()
-            st.caption(f"{auth.auth_text(lang, 'signed_in_as')}: **{current_user.display_name}** (`{current_user.username}`)")
-            if st.button(auth.auth_text(lang, "logout_btn"), key="kisan_logout_btn"):
-                revoke_session(st.session_state.get("auth_session_token"))
-                clear_per_user_session_state(st.session_state)
-                st.rerun()
             if st.session_state.app_mode == "advanced_tabs":
                 st.divider()
                 active_page_ids = PAGE_IDS if config.VOICE_ENABLED else tuple(pid for pid in PAGE_IDS if pid != "voice")
@@ -125,6 +119,22 @@ def main() -> None:
                 st.session_state.page = selected_page
         st.divider()
         st.caption(t(st.session_state.language, "module_caption"))
+        if current_user is not None:
+            st.markdown('<div class="sidebar-account-spacer"></div>', unsafe_allow_html=True)
+            initials = "".join(part[0].upper() for part in current_user.display_name.split()[:2] if part) or "U"
+            st.markdown(
+                f'<div class="sidebar-user-card">'
+                f'<div class="sidebar-avatar">{initials}</div>'
+                f'<div class="sidebar-user-meta">'
+                f'<div class="sidebar-user-name">{current_user.display_name}</div>'
+                f'<div class="sidebar-user-handle">@{current_user.username}</div>'
+                f'</div></div>',
+                unsafe_allow_html=True,
+            )
+            if st.button(auth.auth_text(lang, "logout_btn"), key="kisan_logout_btn", use_container_width=True):
+                revoke_session(st.session_state.get("auth_session_token"))
+                clear_per_user_session_state(st.session_state)
+                st.rerun()
 
     if not db_ok:
         return

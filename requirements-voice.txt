@@ -1,0 +1,9 @@
+# Optional local neural speech inference dependencies for M11 voice features.
+# Tested on macOS 26.5.2 (Apple M4, ARM64), Python 3.13.9.
+# Core Kisan AI continues to start and run cleanly without these packages.
+torch==2.16.0
+transformers==5.27.1
+accelerate==1.16.0
+soundfile==0.14.0
+scipy==1.18.1
+psutil==7.2.2

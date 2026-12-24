@@ -1,0 +1,4 @@
+# Install after requirements.txt for test execution and the Playwright pytest plugin.
+# The Playwright runtime itself is required by the application's PDF export.
+pytest==9.0.2
+pytest-playwright==0.10.0

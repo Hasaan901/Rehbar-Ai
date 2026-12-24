@@ -4,6 +4,7 @@
 
 **Offline-first, climate-informed agricultural decision support — built on regional packs to scale worldwide.**
 
+[![Live App](https://img.shields.io/badge/Live%20App-rehbar--ai.streamlit.app-FF4B4B?logo=streamlit&logoColor=white)](https://rehbar-ai.streamlit.app)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![SQLite](https://img.shields.io/badge/Storage-Local%20SQLite-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
@@ -11,7 +12,7 @@
 [![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20%D8%A7%D8%B1%D8%AF%D9%88%20%7C%20%D9%BE%D9%86%D8%AC%D8%A7%D8%A8%DB%8C-2F7A53)](#-key-features)
 [![Zero Cloud APIs](https://img.shields.io/badge/Cloud%20APIs-None%20Required-success)](#-offline-first-architecture)
 
-[Project Proposal](docs/reports/Project%20Proposal.pdf) · [Pitch Deck](docs/reports/Rehbar_Presentation.pptx) · [QA Report](docs/reports/REHBAR_QA_REPORT.md) · [Demo Guide](docs/DEMO_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md)
+[🌐 **Live Demo**](https://rehbar-ai.streamlit.app) · [Project Proposal](docs/reports/Project%20Proposal.pdf) · [Pitch Deck](docs/reports/Rehbar_Presentation.pptx) · [QA Report](docs/reports/REHBAR_QA_REPORT.md) · [Demo Guide](docs/DEMO_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md)
 
 </div>
 
@@ -102,8 +103,7 @@ python scripts/check_environment.py
 python -m streamlit run app.py
 ```
 
-Open **http://localhost:8501** in your browser.  
-*(Port busy? Pass `--server.port 8502`.)*
+Open **https://rehbar-ai.streamlit.app** in your browser for the live hosted app (or run locally on port `8501`; if busy, pass `--server.port 8502`).
 
 ### 3. Optional — Enable Local AI Model
 

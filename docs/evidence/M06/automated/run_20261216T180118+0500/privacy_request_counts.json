@@ -1,0 +1,7 @@
+{
+  "scenario": "custom farm cache loaded offline, then both historical and forecast refresh attempted without consent",
+  "NASA POWER": 0,
+  "Open-Meteo": 0,
+  "provider_events": [],
+  "result": "PASS"
+}

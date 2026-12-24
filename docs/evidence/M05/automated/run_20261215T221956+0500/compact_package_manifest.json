@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "archive": "Kisan_AI_M05_R1_Review_run_20261215T221956+0500.zip",
+  "purpose": "Exact inventory of compact review archive contents and omitted current-run evidence.",
+  "included_artifacts": [
+    {
+      "path": "docs/evidence/M02/automated/run_20261214T223045+0500/evidence_manifest.json",
+      "size_bytes": 5980,
+      "sha256": "715fc5b8f6dafda20339dcd035d5718304770f82a9a752e44a6f33d641edd3b2"
+    },
+    {
+      "path": "docs/evidence/M03/automated/run_20261215T001229+0500/evidence_manifest.json",
+      "size_bytes": 8108,
+      "sha256": "b30342cab7a1cd3acabb32c1be7c8d24db4ea442d32a62e769760f588e56f717"
+    },
+    {
+      "path": "docs/evidence/M04/automated/run_20261215T085651+0500/evidence_manifest.json",
+      "size_bytes": 13499,
+      "sha256": "0a335dfa25849c135c66f82067e5be252234bc3ac1ad0030b54e1299f5c61bbc"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/acceptance_results.json",
+      "size_bytes": 1762,
+      "sha256": "f3bd8133f03edffcabbfd11f59e3a89a1e1423ae8c3ae1854c79d8c6f4d5d82d"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/application_stderr.txt",
+      "size_bytes": 5886,
+      "sha256": "443f6c71b3b27c522d0fcf855d4e16512c5ab499272714367f449bd3d5be2917"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/application_stdout.txt",
+      "size_bytes": 446,
+      "sha256": "af065ec81ca6de583f3fac74e800df0bfcaab8ede012068f8f0f1e2dd2122ca0"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/backend_external_request_audit.json",
+      "size_bytes": 275,
+      "sha256": "21152f28010c004953dc79ed0e45dee08445dc10710303a0b02d8972e6f6acd7"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/backend_junit.xml",
+      "size_bytes": 32065,
+      "sha256": "c2cd8444f02d8bfe54b99d823271dca515e89a48c58134a4ed0535bd245e6035"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/baseline_regression_results.txt",
+      "size_bytes": 220,
+      "sha256": "24103aac25426f25c67e19e1f7c9012696a87a5e2ba99a2e440bd30db950aef7"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/browser_console.json",
+      "size_bytes": 987912,
+      "sha256": "45ea9ead3092b91b090409f8abe8c4cbee25a46eb24ec0052645d894cdca2de3"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/browser_junit.xml",
+      "size_bytes": 1389,
+      "sha256": "9caa71a81f801bd6ed21dc4dc2945491d919fbfcd6eec664812812eab27a23fd"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/browser_runtime.json",
+      "size_bytes": 116,
+      "sha256": "effdf1c4905eac9ef80ed3aa0b96c5cf3481e9833364da048e7e51e52dc73e0c"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/browser_selection_results.json",
+      "size_bytes": 528,
+      "sha256": "8e70833eddf4a8f51d65b9e5cde2a131a73118bab030966f9ad1b42f051e25fd"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/browser_test_results.txt",
+      "size_bytes": 238,
+      "sha256": "a7d6a6bafee8ddca388a9db454d0aeb39181b6eb245837d8042b512c2d47e5ee"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/candidate_generation_verification.json",
+      "size_bytes": 269,
+      "sha256": "2c0b2bc1ba03af153bc82b15d76d55265e02d11929dde8ee558da8867a59c271"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/climate_context_verification.json",
+      "size_bytes": 395,
+      "sha256": "e4597585591f40546c0c1b36e6e8902f2ee49601e370d954d4f824072c31a30b"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/compile_check.txt",
+      "size_bytes": 153,
+      "sha256": "f8d6ef3d32f0350bc7ef31c3f876af71c0a897b5dd8a2a8ac0c66f68044f9299"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/dependency_check.txt",
+      "size_bytes": 101,
+      "sha256": "e84140129638d44a0a188813cff77db7467232bdf16c0fb099b3328637a11f84"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/environment.json",
+      "size_bytes": 492,
+      "sha256": "b8916065c382f32a9ace793f63c9535f00eb8b1e4244434ffd05ed2e8d61faad"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/evidence_first_abstention_verification.json",
+      "size_bytes": 395,
+      "sha256": "efc27361cdc33b29ad847a986af2983e08735a29bf28f4da41510428a25400ad"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/evidence_manifest.json",
+      "size_bytes": 18561,
+      "sha256": "4d5aa551d072d02875097e0448a885f1fd93270ce6d025bda03b2048dbad99ce"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/git_diff_check.txt",
+      "size_bytes": 31,
+      "sha256": "553395c3676ddff123696c4c442fb47f80209f3c9b43d3380d9114384f3003f2"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/knowledge_restriction_verification.json",
+      "size_bytes": 387,
+      "sha256": "e544798db614d5aac15f9d5db6fb509dfc684e663c18a3d866966daf0c7340c0"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/live_forecast_regression_reference.json",
+      "size_bytes": 183,
+      "sha256": "4e6209a6e02174eb6357053a8d2828166aa364c664194fd2a2ca5bfd16c8b56e"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/localization_verification.json",
+      "size_bytes": 605,
+      "sha256": "829e229ec38b6be1562f71dea52047b1be1d77da293ecb0309e894bb2ca83ed5"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/m05_acceptance_results.json",
+      "size_bytes": 15080,
+      "sha256": "135eebcc3ca7f8ba74f52b4b12a627d30fc36f7aceec7129d2d019166cb4edbf"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/m05_evidence_collection.txt",
+      "size_bytes": 31,
+      "sha256": "00b42c4c4717acc9c42661f448fd8d2db592e9f3bd3a544a48b93991e79f72f1"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/numerical_cross_check.json",
+      "size_bytes": 1556,
+      "sha256": "025b7ef47dd58d2c8bdec3647e8fa67e4e881295fcb9f2d3572190e837a0d3a7"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/numerical_cross_check.txt",
+      "size_bytes": 1587,
+      "sha256": "9afa87f409cc66d260f9874b00a65e4545662a5714eb2fc17705c144a2dca699"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/offline_backend_request_counts.json",
+      "size_bytes": 133,
+      "sha256": "012a2816fe56889cb4a179e20b4b6c8ff7645cf9c1f642a13c964382f3bea08f"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/prior_review_references.json",
+      "size_bytes": 2608,
+      "sha256": "37013aebfae9e3752c5a75c306f0a724c40a582fe45eecca6aeaddf81ff64925"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/privacy_request_counts.json",
+      "size_bytes": 204,
+      "sha256": "56912f2713a9b442c98ee86009f7e31cc80273177708214ceea5d9a4ed2fc296"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/pytest_results.txt",
+      "size_bytes": 436,
+      "sha256": "e9b014bf7a85964062318fe740b37c7424499c3694f4a45c1e4645a8d343b583"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/representative_structured_result.json",
+      "size_bytes": 8001,
+      "sha256": "e04acaad90e43e9b50f85112b3f9e36bf080217e74c1b9cd9933f492373832a4"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/review_archive.txt",
+      "size_bytes": 137,
+      "sha256": "e8c2b4b29c14f171edc503d8d734323cfc59187295dca1e1772357f427270a09"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/rotation_browser_verification.json",
+      "size_bytes": 464,
+      "sha256": "e8740da93f09eb16cc668095e3c8203fc2aba2d05beefdbbc0466bd50ce1be52"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/scenario_calculation_verification.json",
+      "size_bytes": 1557,
+      "sha256": "957fb8f6b38c5eee0442b693aaac7891e1f082db46ad9b51a40e7a916bd02d3f"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_abstention.png",
+      "size_bytes": 139484,
+      "sha256": "1f7c7342560a9cf0d7a3903a4202dd26b98e9c2db299dd3a6b67a49791c2792a"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_baseline_rabi.png",
+      "size_bytes": 463340,
+      "sha256": "4e4cc0cdcc70cd0e29ec16ebae2b8fa36f3267ba912c84a4e182a9285e40965a"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_climate_context.png",
+      "size_bytes": 143006,
+      "sha256": "a06b13c58883f7e9fd8a71eb2f83010392d1610a115e29e096dbff96c33840ed"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_climate_insufficiency.png",
+      "size_bytes": 123216,
+      "sha256": "9841ebaa3a97e789a87ed81091f8ccfa78b180b204e688891b162905e7ed6086"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_evidence_first_english.png",
+      "size_bytes": 133001,
+      "sha256": "1f96976950ce50b8ae22ad60dc1b71881d24cbd02e863ad4af54e32ae33f1767"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_evidence_next_actions.png",
+      "size_bytes": 132767,
+      "sha256": "2a00d395eb6f9acf3a7fa1cbd99664cf1b9c64fbf7c84d5a2c482d83722d7470"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_factor_comparison.png",
+      "size_bytes": 149919,
+      "sha256": "b3c5722cc0011749daad061aeb51dfe2702607615dd67b38d615a56fd7232e3f"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_hypothetical_comparison.png",
+      "size_bytes": 654664,
+      "sha256": "ecb52b38269e9d1f57c7943b601b68dea4e3f28aa05df7c558d815fd0e156b3f"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_kharif_candidates.png",
+      "size_bytes": 132523,
+      "sha256": "1d1f025f946cad7a55e54bedf6cd6de05a167afa760c796d589bc3f7cac83c76"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_no_active_farm.png",
+      "size_bytes": 76909,
+      "sha256": "69c5527f2a7a6cd29c09d715e273bc69ea3da07ab18572134400eadd1c8ebf32"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_overview_punjabi.png",
+      "size_bytes": 120876,
+      "sha256": "81d6953c53e9040dff39713706c0109790bf559f3d14b12d47b09ef579cb44e2"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_overview_urdu.png",
+      "size_bytes": 120529,
+      "sha256": "032c2b5b6363021d3e272604837e437802d013ce63ede98cd4e1c4cb8eacbd24"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_scenario_assumptions.png",
+      "size_bytes": 512644,
+      "sha256": "0fef2d82b4b51965f7388d2da058e982e7dae09d4ade7bf22d05abaaa9731cd7"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_sensitivity_warning.png",
+      "size_bytes": 129139,
+      "sha256": "e71b6ac759328aece0164767afb57a8e7595de112c29c3ee5a90e3f3612ee8e0"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/rotation_stale_comparison.png",
+      "size_bytes": 150357,
+      "sha256": "5c28af1096bf1117330450b789112f48e3ede0bd81465f674f86e6f00122b44d"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/sensitivity_verification.json",
+      "size_bytes": 1020,
+      "sha256": "9e4b47268c98643154c8f2e4329371c065261748b0e077c4e6272088b93e7e85"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/shared_factor_coverage_verification.json",
+      "size_bytes": 412,
+      "sha256": "c3652d3d29afa4bc3389dcfe4da0015c48dc7f9659ae687cb61bf70450adb058"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/snapshot_immutability_check.txt",
+      "size_bytes": 2732,
+      "sha256": "d4977170478efefd4d44d8935af4bcdf5d5923e60aa024755d50454ffee60992"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/snapshot_preservation_hashes.json",
+      "size_bytes": 2701,
+      "sha256": "65c6f8a6177714af6b183b8da0686232fa3be98b4c796400fe5af44b845e36c0"
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/verification_summary.md",
+      "size_bytes": 1831,
+      "sha256": "f3db9b476bfe0b5ccb012aff7625a70c723ae7acffbba45de5a8cbe98cc16537"
+    }
+  ],
+  "excluded_evidence_artifacts": [
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_data_quality.png",
+      "size_bytes": 83663,
+      "sha256": "4b80b1939a745d66dd0fbd60523b683c9010e6d1f0517332086d76eecb774e61",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_empty_english.png",
+      "size_bytes": 125839,
+      "sha256": "ff1e74d078584d82523180e921798dd7420cb6745aa777ab258e64f532fc183e",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_forecast_unavailable.png",
+      "size_bytes": 125839,
+      "sha256": "ff1e74d078584d82523180e921798dd7420cb6745aa777ab258e64f532fc183e",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_historical_precipitation.png",
+      "size_bytes": 64567,
+      "sha256": "e5455411ced623cb7a6f2f1383f00587302cdd4e81e40f58cba15fcde49d8835",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_historical_temperature.png",
+      "size_bytes": 66523,
+      "sha256": "2b07476a186d2d5fed27b110820cec18019bfe7fb0c3e0e1fbf9c5d812ff4129",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_monthly_patterns.png",
+      "size_bytes": 60636,
+      "sha256": "c05ace04404ca17ab9e5c1a189cb2151e908572e9888e373f17233ae50ed36cf",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_offline_mode.png",
+      "size_bytes": 118855,
+      "sha256": "6e3ea0634f01884f3897bbe06e30f3ff62f2975b7282bec9c564ac480f92bd5d",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_overview_english.png",
+      "size_bytes": 306611,
+      "sha256": "25c6fac48dd62bbac90f61f0b491d0f9fa1bc45e3fbac09a50b27ab1fae552c3",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_overview_punjabi.png",
+      "size_bytes": 297949,
+      "sha256": "63eec965f2d6ab91579d3471ae09c225f2c3e4fcc4f872593947a86db3337026",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_overview_urdu.png",
+      "size_bytes": 302424,
+      "sha256": "fc25692956f7ba771af2e030df8470613e2c97d53f7a755e9f033c4809be946d",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_seasonal_kharif.png",
+      "size_bytes": 313376,
+      "sha256": "5a497a5308848f9adc6d0c7f14e2d3e980d97f0de9cae1a203af07e2af5c3b29",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/climate_seasonal_rabi.png",
+      "size_bytes": 313926,
+      "sha256": "b398bf7aaf612c239a4208bf34c81d132217e162ea52ac3d18fb30a160ecb1e9",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/crop_knowledge_english.png",
+      "size_bytes": 714071,
+      "sha256": "753b6d07ee051a9dcd7fd902b61739c6e58e980837246a2a22b5e3a2845dc4ee",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/crop_knowledge_punjabi.png",
+      "size_bytes": 662125,
+      "sha256": "d4743bc2af4e2c3e0ee8bb77cd5ee7d35a63c46a8c4229ab5f362f8365232e99",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/crop_knowledge_urdu.png",
+      "size_bytes": 678121,
+      "sha256": "4d583bda4f41867bca396c51cb5433744145b804164202e0a5f8850486ba6a4c",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/crop_source_details.png",
+      "size_bytes": 662125,
+      "sha256": "d4743bc2af4e2c3e0ee8bb77cd5ee7d35a63c46a8c4229ab5f362f8365232e99",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/diagnostic_probe_failure.png",
+      "size_bytes": 237346,
+      "sha256": "e26e258e013796764259d91e1a4d04030965d2f287bff60a12abbeb00631a1e5",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_create_english.png",
+      "size_bytes": 168488,
+      "sha256": "29ef112b3f0dca4f5bb3becd04003ca7136aa1458196afa91d0eb349bf471108",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_delete_confirmation.png",
+      "size_bytes": 203807,
+      "sha256": "9c54cb3faa17a6401eb6d33210961f32c188542f3577ab2e641dc0f74827101c",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_delete_confirmation_punjabi.png",
+      "size_bytes": 251596,
+      "sha256": "9e3dd9e782ce4b807eda57dfcd290ec7137184be9bbdbc4e28115387e19ee3c2",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_edit_english.png",
+      "size_bytes": 196325,
+      "sha256": "400a20405d548256e5717243f6fecb4b6b2a547715a7ecea319b3f8aebc1f81f",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_empty_english.png",
+      "size_bytes": 146109,
+      "sha256": "07ad1d0c1afdda15bb5e82b1e79263430f515b1a12b24183631125e49abb0ade",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_profile_punjabi.png",
+      "size_bytes": 187808,
+      "sha256": "dd3f960c56a6ae14f2693abd8af6dfaaa3fb23cb982042e2dc97e23d5a16ee0a",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_profile_urdu.png",
+      "size_bytes": 202240,
+      "sha256": "27bfaf519dc71785d22074e41fb179d52513be9d0f55cceddb771d1761c78ef4",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_restart_persistence.png",
+      "size_bytes": 161127,
+      "sha256": "4073efc4fe843eb77f4a21f7078f6f83c3ae8b96c97f630e70d6d098c96b4786",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_saved_english.png",
+      "size_bytes": 196533,
+      "sha256": "b7462fcf253e2d6c8db56b7a940da0b65fb0b059b14de63e5645a0cddab2c0b7",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_saved_punjabi.png",
+      "size_bytes": 218564,
+      "sha256": "6f9440e3b67f39dc60015607786a7e027b965db793ba4fcc6223dc32109162d1",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_saved_urdu.png",
+      "size_bytes": 214101,
+      "sha256": "1dde6571220d78f9177854ddfeff4a4030cfdfebb49a977428fd379344a510a8",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_validation_error.png",
+      "size_bytes": 228340,
+      "sha256": "e985cf89a5003f07e7eda99c4b6a49907da21a1b4d3dd1f5c73f74e67cae5925",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/farm_validation_punjabi.png",
+      "size_bytes": 232531,
+      "sha256": "45b1780a1b79db202a9160fc583cc62462ef17af07dd8a32731b11b5f94f2875",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/overview_diagnostics.png",
+      "size_bytes": 110246,
+      "sha256": "b49010a2d7e895af4a18c804ef5ad793f6e2ad77701a59e8594d922172cac896",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/overview_english.png",
+      "size_bytes": 342369,
+      "sha256": "44ee5e8d2d1e2ebc76f15c400f7c1c778fe1dc6989cc332790e33ddff0ff9553",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/overview_punjabi.png",
+      "size_bytes": 389788,
+      "sha256": "636461a2b163cf6a4960796be46c42fc30244425d78d6c5da6a167f958b62673",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/overview_punjabi_mobile.png",
+      "size_bytes": 244783,
+      "sha256": "080d5683ebae52051d399e1da6abad0d739378629ca326a6188e97944c74da5a",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/screenshots/overview_urdu.png",
+      "size_bytes": 418069,
+      "sha256": "53494dfe473a895c094a61d0d42f43a4a769eeadff36a3334fc2d9f94ac8f2c3",
+      "reason": "Supplemental screenshot omitted from the compact archive; retained in the workspace."
+    },
+    {
+      "path": "docs/evidence/M05/automated/run_20261215T221956+0500/traces/diagnostic_probe.zip",
+      "size_bytes": 733345,
+      "sha256": "a269a9e16eb76998b68de768293f2b4057d77563f07f9929f9e6c59e1926bf80",
+      "reason": "Diagnostic browser trace omitted to preserve compact size; retained in the workspace."
+    }
+  ],
+  "prior_evidence_references": [
+    {
+      "module": "M01",
+      "archive_reference": "~/Downloads/Kisan_AI_M01_R2_Review.zip",
+      "archive_size_bytes": 45622,
+      "archive_sha256": "d834ae696726bfa43d6f075c21002a113b5ee83cd35c8dbbe5c00a86f4703891",
+      "evidence_manifest_path": null,
+      "evidence_manifest_sha256": null,
+      "large_evidence_copied": false
+    },
+    {
+      "module": "M02",
+      "archive_reference": "~/Downloads/Kisan_AI_M02_QA_Review_run_20261214T223045+0500.zip",
+      "archive_size_bytes": 3257035,
+      "archive_sha256": "7c7ab848250c058315fb155441aeebf3cff2a5c9e066d19b6d3c3dd27aaa0c34",
+      "evidence_manifest_path": "docs/evidence/M02/automated/run_20261214T223045+0500/evidence_manifest.json",
+      "evidence_manifest_sha256": "715fc5b8f6dafda20339dcd035d5718304770f82a9a752e44a6f33d641edd3b2",
+      "large_evidence_copied": false
+    },
+    {
+      "module": "M03",
+      "archive_reference": "~/Downloads/Kisan_AI_M03_R1_Review_run_20261215T001229+0500.zip",
+      "archive_size_bytes": 26009751,
+      "archive_sha256": "820e5fcff37ae99e4df8e9b65f83e1e00930aa1b6ecf4025a0e1c668424c5311",
+      "evidence_manifest_path": "docs/evidence/M03/automated/run_20261215T001229+0500/evidence_manifest.json",
+      "evidence_manifest_sha256": "b30342cab7a1cd3acabb32c1be7c8d24db4ea442d32a62e769760f588e56f717",
+      "large_evidence_copied": false
+    },
+    {
+      "module": "M04-R1",
+      "archive_reference": "~/Downloads/Kisan_AI_M04_R1_Review_run_20261215T024155+0500.zip",
+      "archive_size_bytes": 3180838,
+      "archive_sha256": "a22f08c2a446a07823b8cf1cf173a08d73391ff29d15cb51e18ecb91c62f9f00",
+      "evidence_manifest_path": "docs/evidence/M04/automated/run_20261215T085651+0500/evidence_manifest.json",
+      "evidence_manifest_sha256": "0a335dfa25849c135c66f82067e5be252234bc3ac1ad0030b54e1299f5c61bbc",
+      "large_evidence_copied": false
+    },
+    {
+      "module": "M04-R2",
+      "archive_reference": "~/Downloads/Kisan_AI_M04_R2_Review_run_20261215T085651+0500.zip",
+      "archive_size_bytes": 3202494,
+      "archive_sha256": "0e51465a202a5826ce18d65ee2e8f66b05672289b602667533597ae4c33b6ae7",
+      "evidence_manifest_path": "docs/evidence/M04/automated/run_20261215T085651+0500/evidence_manifest.json",
+      "evidence_manifest_sha256": "0a335dfa25849c135c66f82067e5be252234bc3ac1ad0030b54e1299f5c61bbc",
+      "large_evidence_copied": false
+    }
+  ],
+  "self_hash_note": "This inventory does not hash itself because that would be self-referential. Verify every listed payload hash and use the detached archive .sha256 file to verify the complete ZIP."
+}

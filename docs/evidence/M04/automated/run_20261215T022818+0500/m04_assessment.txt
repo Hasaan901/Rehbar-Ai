@@ -1,0 +1,16 @@
+Duration: 0.03s
+Exit status: 1
+Traceback (most recent call last):
+  File "/Users/hasaanahmed/Desktop/lums-Hack/scripts/assess_m04.py", line 156, in <module>
+    if __name__=="__main__":raise SystemExit(main())
+                                             ~~~~^^
+  File "/Users/hasaanahmed/Desktop/lums-Hack/scripts/assess_m04.py", line 118, in main
+    "R1-AC10":(backend and all(all(key in __import__("ui.translations",fromlist=["TRANSLATIONS"]).TRANSLATIONS[lang] for key in ("climate_year_axis","climate_forecast_fresh","climate_forecast_stale","climate_forecast_expired","climate_received_dates_note","climate_refresh_degraded","climate_provider_error")) for lang in ("en","ur","pa")),"Required climate freshness, missing-data, cache and provider states are localized across English, Urdu and Punjabi."),
+                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hasaanahmed/Desktop/lums-Hack/scripts/assess_m04.py", line 118, in <genexpr>
+    "R1-AC10":(backend and all(all(key in __import__("ui.translations",fromlist=["TRANSLATIONS"]).TRANSLATIONS[lang] for key in ("climate_year_axis","climate_forecast_fresh","climate_forecast_stale","climate_forecast_expired","climate_received_dates_note","climate_refresh_degraded","climate_provider_error")) for lang in ("en","ur","pa")),"Required climate freshness, missing-data, cache and provider states are localized across English, Urdu and Punjabi."),
+                               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hasaanahmed/Desktop/lums-Hack/scripts/assess_m04.py", line 118, in <genexpr>
+    "R1-AC10":(backend and all(all(key in __import__("ui.translations",fromlist=["TRANSLATIONS"]).TRANSLATIONS[lang] for key in ("climate_year_axis","climate_forecast_fresh","climate_forecast_stale","climate_forecast_expired","climate_received_dates_note","climate_refresh_degraded","climate_provider_error")) for lang in ("en","ur","pa")),"Required climate freshness, missing-data, cache and provider states are localized across English, Urdu and Punjabi."),
+                                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'ui'

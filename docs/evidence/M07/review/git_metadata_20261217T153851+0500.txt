@@ -1,0 +1,24 @@
+M07-A-R3 Git metadata
+Captured: 2026-12-17 15:38:51 +0500
+Branch: m06-economic-analysis
+Commit: e29169ddfc659c2ce7a01ca7e4e632f4aec8cede
+Parent: 6ae08f55e15c687456be0933524683bcb3924c39
+Subject: Harden M07-A cross-module evidence contract for R3
+R2 implementation commit: 6ae08f55e15c687456be0933524683bcb3924c39
+Working tree: M07-A-R3 code, tests and documentation are committed. Unrelated M05/M06 tracked edits and untracked evidence were present before R3. Review bundle files under docs/evidence/M07 are generated untracked evidence.
+Status at capture:
+ M docs/reports/M05_IMPLEMENTATION.md
+ M docs/reports/M06_IMPLEMENTATION.md
+ M scripts/assess_m06.py
+ M scripts/run_review.py
+ M tests/e2e/test_m06_economics.py
+?? docs/evidence/M05/automated/f02b_browser_check/
+?? docs/evidence/M05/automated/run_20261215T202527+0500/
+?? docs/evidence/M05/automated/run_20261215T221805+0500/
+?? docs/evidence/M05/automated/run_20261215T221956+0500/
+?? docs/evidence/M05/automated/run_20261215T223130+0500/
+?? docs/evidence/M05/automated/run_20261216T155104+0500/
+?? docs/evidence/M05/automated/run_20261216T155254+0500/
+?? docs/evidence/M06/
+?? docs/evidence/M07/
+

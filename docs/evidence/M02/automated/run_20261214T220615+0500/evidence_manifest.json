@@ -1,0 +1,174 @@
+{
+  "module": "M02",
+  "run_id": "run_20261214T220615+0500",
+  "started_at": "2026-12-14T22:06:15.144444+05:00",
+  "finished_at": "2026-12-14T22:06:29.411573+05:00",
+  "environment": {
+    "python": "3.13.9",
+    "python_executable": ".venv/bin/python",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "browser_engine": "Chromium",
+    "packages": {
+      "pytest": "9.0.2",
+      "pytest-playwright": "0.10.0",
+      "playwright": "1.66.0",
+      "streamlit": "1.53.0"
+    },
+    "chromium_executable_available": true,
+    "chromium_executable": "Google Chrome for Testing",
+    "environment_ok": true
+  },
+  "browser_runtime": {
+    "browser": "chromium",
+    "version": "160.0.8195.19",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    }
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "screenshots": [
+    "diagnostic_probe_failure.png",
+    "farm_create_english.png",
+    "farm_empty_english.png",
+    "overview_diagnostics.png",
+    "overview_english.png",
+    "overview_urdu.png",
+    "tests_e2e_test_m01_overview.py__test_m01_overview_navigation_local_diagnostics_and_urdu[chromium]_failure.png",
+    "tests_e2e_test_m02_farm_profile.py__test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium]_failure.png"
+  ],
+  "trace_files": [
+    "diagnostic_probe.zip",
+    "tests_e2e_test_m01_overview.py__test_m01_overview_navigation_local_diagnostics_and_urdu[chromium].zip",
+    "tests_e2e_test_m02_farm_profile.py__test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium].zip"
+  ],
+  "artifacts": [
+    {
+      "path": "acceptance_results.json",
+      "size_bytes": 1508,
+      "sha256": "f0c66532fbfb5ea746391bed044f0c6890c38057bf39a8ba7cb59bc2079ea140"
+    },
+    {
+      "path": "application_stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "application_stdout.txt",
+      "size_bytes": 223,
+      "sha256": "6c99dcaea009a535b0ccfdb8de6f5b1ac84a13590dce10a3ed5f8a4674d3ff71"
+    },
+    {
+      "path": "browser_console.json",
+      "size_bytes": 77816,
+      "sha256": "ead53f78003748f5994c05c31ba55aa73ef10db8c3e26c5a178264e5d29f635f"
+    },
+    {
+      "path": "browser_runtime.json",
+      "size_bytes": 116,
+      "sha256": "effdf1c4905eac9ef80ed3aa0b96c5cf3481e9833364da048e7e51e52dc73e0c"
+    },
+    {
+      "path": "browser_test_results.txt",
+      "size_bytes": 11966,
+      "sha256": "b1e0c5a55fb8b7de55c293761543e1b69985600a9913e156911e59d8d1336474"
+    },
+    {
+      "path": "compile_check.txt",
+      "size_bytes": 153,
+      "sha256": "f8d6ef3d32f0350bc7ef31c3f876af71c0a897b5dd8a2a8ac0c66f68044f9299"
+    },
+    {
+      "path": "dependency_check.txt",
+      "size_bytes": 101,
+      "sha256": "d36ce2d96905c1d0bb306f8cb535c6b1aa353c68adfd27430b76ee8f047d4b7f"
+    },
+    {
+      "path": "environment.json",
+      "size_bytes": 492,
+      "sha256": "b8916065c382f32a9ace793f63c9535f00eb8b1e4244434ffd05ed2e8d61faad"
+    },
+    {
+      "path": "pytest_results.txt",
+      "size_bytes": 275,
+      "sha256": "42500d5b54024d2c73d3e89b0ecb0254936df106d1c892a0f9be0195e245324a"
+    },
+    {
+      "path": "review_archive.txt",
+      "size_bytes": 153,
+      "sha256": "0e2b3c606f5f18bd51b1019316dc08f2c8fee24aec00e18e80ed8648d303908a"
+    },
+    {
+      "path": "screenshots/diagnostic_probe_failure.png",
+      "size_bytes": 235602,
+      "sha256": "cf306179d5b2794f57b15f25bbbd529e6765510a250fe270e8a7f4e73ca051c3"
+    },
+    {
+      "path": "screenshots/farm_create_english.png",
+      "size_bytes": 84827,
+      "sha256": "d86911ee820b0490bd38682c82966315aff7f17226e120eb82062676315836fb"
+    },
+    {
+      "path": "screenshots/farm_empty_english.png",
+      "size_bytes": 89096,
+      "sha256": "9de66ad2f9276022182631969240ec74437db169f1e1bc4159bcc7ce5811d4a5"
+    },
+    {
+      "path": "screenshots/overview_diagnostics.png",
+      "size_bytes": 132870,
+      "sha256": "3245c88ce2517c6be8beeffde0c9686ff9dba194fffa32482484e6ac63938468"
+    },
+    {
+      "path": "screenshots/overview_english.png",
+      "size_bytes": 235602,
+      "sha256": "cf306179d5b2794f57b15f25bbbd529e6765510a250fe270e8a7f4e73ca051c3"
+    },
+    {
+      "path": "screenshots/overview_urdu.png",
+      "size_bytes": 257641,
+      "sha256": "740d48a454aeb2a26d8b10287115d457aabca6a35bd713f0764e2fe268d2ab8b"
+    },
+    {
+      "path": "screenshots/tests_e2e_test_m01_overview.py__test_m01_overview_navigation_local_diagnostics_and_urdu[chromium]_failure.png",
+      "size_bytes": 236117,
+      "sha256": "478836d9e016e0b343ac779153e637a22fc2bb8b7a65010983b3d49166061b99"
+    },
+    {
+      "path": "screenshots/tests_e2e_test_m02_farm_profile.py__test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium]_failure.png",
+      "size_bytes": 94757,
+      "sha256": "8d257c6728192811af1ae6cb1946008bbf7fa00de9dff501e2adee719bbcd471"
+    },
+    {
+      "path": "traces/diagnostic_probe.zip",
+      "size_bytes": 762763,
+      "sha256": "d941368ebc92165acdd024674b2032e5770d9da4f822b73df9c8ae0ef0664212"
+    },
+    {
+      "path": "traces/tests_e2e_test_m01_overview.py__test_m01_overview_navigation_local_diagnostics_and_urdu[chromium].zip",
+      "size_bytes": 2927279,
+      "sha256": "96f2c4543e0ddc6f045c6922975c9721cae4207f5c14acdced98d1a8ae34a565"
+    },
+    {
+      "path": "traces/tests_e2e_test_m02_farm_profile.py__test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium].zip",
+      "size_bytes": 1905369,
+      "sha256": "5c8ec4bb6e2ab685f9d5178dc2b0c5e875290a5702b120782647966da3b2f375"
+    },
+    {
+      "path": "verification_summary.md",
+      "size_bytes": 1634,
+      "sha256": "1011dad8e98eb716dbf0cd9277646be163faaac4f44a3adfd294bb0f185c3de1"
+    }
+  ],
+  "updated_implementation_report": {
+    "path": "docs/reports/M02_IMPLEMENTATION.md",
+    "sha256": "e83a3678410855d662d8604ef6b40058bdba74b283c4ba4a0cb569ded5d94eec"
+  }
+}

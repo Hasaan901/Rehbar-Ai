@@ -1,0 +1,57 @@
+[
+  {
+    "screenshot": "voice_english_desktop.png",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "language": "English",
+    "voice_enabled": true,
+    "page_errors": [],
+    "expected_text_found": true
+  },
+  {
+    "screenshot": "voice_urdu_rtl_desktop.png",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "language": "اردو",
+    "voice_enabled": true,
+    "page_errors": [],
+    "expected_text_found": true
+  },
+  {
+    "screenshot": "voice_punjabi_rtl_desktop.png",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "language": "پنجابی",
+    "voice_enabled": true,
+    "page_errors": [],
+    "expected_text_found": true
+  },
+  {
+    "screenshot": "voice_urdu_mobile.png",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "language": "اردو",
+    "voice_enabled": true,
+    "page_errors": [],
+    "expected_text_found": true
+  },
+  {
+    "screenshot": "voice_feature_disabled.png",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "language": "English",
+    "voice_enabled": false,
+    "page_errors": [],
+    "expected_text_found": true
+  }
+]

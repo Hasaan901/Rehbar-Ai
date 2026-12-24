@@ -1,0 +1,88 @@
+{
+  "total_checks": 16,
+  "passed": 16,
+  "failed": 0,
+  "diagnostics": [],
+  "results": [
+    {
+      "step": "server_startup",
+      "status": "PASS",
+      "detail": "Healthy at http://127.0.0.1:52736"
+    },
+    {
+      "step": "auth_unauthenticated_and_bad_login",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "step": "auth_registration_validation_and_success",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "step": "overview_live_ollama_ready",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "step": "farm_profile_validation_and_create",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "step": "climate_snapshot_season_and_urdu_persistence",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "step": "crop_rotation_evidence_first",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "step": "economics_calculation_and_scenarios",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "step": "assistant_live_ollama_queries_privacy_and_reset",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "step": "planning_dashboard_current_evidence",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "step": "pdf_download_en",
+      "status": "PASS",
+      "detail": "101188 bytes"
+    },
+    {
+      "step": "pdf_download_ur",
+      "status": "PASS",
+      "detail": "350886 bytes"
+    },
+    {
+      "step": "pdf_download_pa",
+      "status": "PASS",
+      "detail": "360704 bytes"
+    },
+    {
+      "step": "mobile_layout_no_overflow",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "step": "logout_and_user_b_isolation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "step": "browser_console_errors",
+      "status": "PASS",
+      "detail": "0 errors"
+    }
+  ]
+}

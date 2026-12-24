@@ -1,0 +1,2 @@
+Command: KISAN_REVIEW_NO_LIVE_WEATHER=1 .venv/bin/pytest -q tests/test_assistant.py tests/test_assistant_evidence.py tests/test_assistant_context.py tests/test_assistant_workflow.py tests/e2e/test_m07_assistant.py tests/test_economics_engine.py tests/test_economic_scenarios.py tests/test_farm_report.py tests/e2e/test_m06_economics.py
+Result: 217 passed in 21.67s

@@ -1,0 +1,50 @@
+{
+  "purpose": "Prior accepted module evidence remains available through these archive and manifest references; large prior traces/screenshots are not duplicated in this compact review archive.",
+  "references": [
+    {
+      "module": "M01",
+      "archive_reference": "~/Downloads/Kisan_AI_M01_R2_Review.zip",
+      "archive_size_bytes": 45622,
+      "archive_sha256": "d834ae696726bfa43d6f075c21002a113b5ee83cd35c8dbbe5c00a86f4703891",
+      "evidence_manifest_path": null,
+      "evidence_manifest_sha256": null,
+      "large_evidence_copied": false
+    },
+    {
+      "module": "M02",
+      "archive_reference": "~/Downloads/Kisan_AI_M02_QA_Review_run_20261214T223045+0500.zip",
+      "archive_size_bytes": 3257035,
+      "archive_sha256": "7c7ab848250c058315fb155441aeebf3cff2a5c9e066d19b6d3c3dd27aaa0c34",
+      "evidence_manifest_path": "docs/evidence/M02/automated/run_20261214T223045+0500/evidence_manifest.json",
+      "evidence_manifest_sha256": "715fc5b8f6dafda20339dcd035d5718304770f82a9a752e44a6f33d641edd3b2",
+      "large_evidence_copied": false
+    },
+    {
+      "module": "M03",
+      "archive_reference": "~/Downloads/Kisan_AI_M03_R1_Review_run_20261215T001229+0500.zip",
+      "archive_size_bytes": 26009751,
+      "archive_sha256": "820e5fcff37ae99e4df8e9b65f83e1e00930aa1b6ecf4025a0e1c668424c5311",
+      "evidence_manifest_path": "docs/evidence/M03/automated/run_20261215T001229+0500/evidence_manifest.json",
+      "evidence_manifest_sha256": "b30342cab7a1cd3acabb32c1be7c8d24db4ea442d32a62e769760f588e56f717",
+      "large_evidence_copied": false
+    },
+    {
+      "module": "M04-R1",
+      "archive_reference": "~/Downloads/Kisan_AI_M04_R1_Review_run_20261215T024155+0500.zip",
+      "archive_size_bytes": 3180838,
+      "archive_sha256": "a22f08c2a446a07823b8cf1cf173a08d73391ff29d15cb51e18ecb91c62f9f00",
+      "evidence_manifest_path": "docs/evidence/M04/automated/run_20261215T085651+0500/evidence_manifest.json",
+      "evidence_manifest_sha256": "0a335dfa25849c135c66f82067e5be252234bc3ac1ad0030b54e1299f5c61bbc",
+      "large_evidence_copied": false
+    },
+    {
+      "module": "M04-R2",
+      "archive_reference": "~/Downloads/Kisan_AI_M04_R2_Review_run_20261215T085651+0500.zip",
+      "archive_size_bytes": 3202494,
+      "archive_sha256": "0e51465a202a5826ce18d65ee2e8f66b05672289b602667533597ae4c33b6ae7",
+      "evidence_manifest_path": "docs/evidence/M04/automated/run_20261215T085651+0500/evidence_manifest.json",
+      "evidence_manifest_sha256": "0a335dfa25849c135c66f82067e5be252234bc3ac1ad0030b54e1299f5c61bbc",
+      "large_evidence_copied": false
+    }
+  ]
+}

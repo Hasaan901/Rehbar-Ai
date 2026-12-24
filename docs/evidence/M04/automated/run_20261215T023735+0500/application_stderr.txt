@@ -1,0 +1,13 @@
+ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-3561' coro=<WebSocketProtocol13.write_message.<locals>.wrapper() done, defined at <PROJECT_ROOT>/.venv/lib/python3.13/site-packages/tornado/websocket.py:1138> exception=WebSocketClosedError()>
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/tornado/websocket.py", line 1140, in wrapper
+    await fut
+tornado.iostream.StreamClosedError: Stream is closed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/tornado/websocket.py", line 1142, in wrapper
+    raise WebSocketClosedError()
+tornado.websocket.WebSocketClosedError

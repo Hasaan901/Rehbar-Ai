@@ -1,0 +1,65 @@
+M07-A-R4 final Git metadata
+Recorded: 2026-12-18 10:43:51 +0500
+Final HEAD: 2cdaf8bbc1766f02c22ffdc9fd0ecd7d936cbda8
+Final HEAD parent: 6393def75faf02cff9700a7123709c2d94e84886
+Implementation commit: fa499d8dc45e941a02871b043cbd16a94c4d15b4
+Independent-review evidence commit: 6393def75faf02cff9700a7123709c2d94e84886
+
+Working tree at recording time:
+ M docs/reports/M05_IMPLEMENTATION.md
+ M docs/reports/M06_IMPLEMENTATION.md
+ M scripts/assess_m06.py
+ M scripts/run_review.py
+ M tests/e2e/test_m06_economics.py
+?? AGENTS.md
+?? docs/evidence/M05/automated/f02b_browser_check/
+?? docs/evidence/M05/automated/run_20261215T202527+0500/
+?? docs/evidence/M05/automated/run_20261215T221805+0500/
+?? docs/evidence/M05/automated/run_20261215T221956+0500/
+?? docs/evidence/M05/automated/run_20261215T223130+0500/
+?? docs/evidence/M05/automated/run_20261216T155104+0500/
+?? docs/evidence/M05/automated/run_20261216T155254+0500/
+?? docs/evidence/M06/
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/application_stderr.txt
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/application_stdout.txt
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/browser_console.json
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/browser_runtime.json
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/browser_selection_results.json
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/climate_request_audit.json
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/forecast_browser_verification.json
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/git_metadata.txt
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/offline_backend_request_counts.json
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/privacy_request_counts.json
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/rotation_browser_verification.json
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/screenshot_state_verification.json
+?? docs/evidence/M07/implementation/run_20261218T102527+0500/screenshots/
+?? docs/evidence/M07/review/Kisan_AI_M07_A_R1_Review_run_20261217T142015+0500.zip
+?? docs/evidence/M07/review/Kisan_AI_M07_A_R1_Review_run_20261217T142015+0500.zip.sha256
+?? docs/evidence/M07/review/Kisan_AI_M07_A_R2_Review_run_20261217T145806+0500.zip
+?? docs/evidence/M07/review/Kisan_AI_M07_A_R2_Review_run_20261217T145806+0500.zip.sha256
+?? docs/evidence/M07/review/Kisan_AI_M07_A_R3_Review_run_20261217T153851+0500.zip
+?? docs/evidence/M07/review/Kisan_AI_M07_A_R3_Review_run_20261217T153851+0500.zip.sha256
+?? docs/evidence/M07/review/Kisan_AI_M07_A_Review_run_20261217T134024+0500.zip
+?? docs/evidence/M07/review/Kisan_AI_M07_A_Review_run_20261217T134024+0500.zip.sha256
+?? docs/evidence/M07/review/M07-A-R3-Final-QA.zip
+?? docs/evidence/M07/review/M07-A-R3-Final-QA.zip.sha256
+?? docs/evidence/M07/review/git_metadata_20261217T134024+0500.txt
+?? docs/evidence/M07/review/git_metadata_20261217T142015+0500.txt
+?? docs/evidence/M07/review/git_metadata_20261217T145806+0500.txt
+?? docs/evidence/M07/review/git_metadata_20261217T153851+0500.txt
+?? docs/evidence/M07/review/r4-independent/application_stderr.txt
+?? docs/evidence/M07/review/r4-independent/application_stdout.txt
+?? docs/evidence/M07/review/r4-independent/browser_console.json
+?? docs/evidence/M07/review/r4-independent/browser_runtime.json
+?? docs/evidence/M07/review/r4-independent/browser_selection_results.json
+?? docs/evidence/M07/review/r4-independent/climate.json
+?? docs/evidence/M07/review/r4-independent/forecast_browser_verification.json
+?? docs/evidence/M07/review/r4-independent/offline_backend_request_counts.json
+?? docs/evidence/M07/review/r4-independent/privacy_request_counts.json
+?? docs/evidence/M07/review/r4-independent/rotation_browser_verification.json
+?? docs/evidence/M07/review/r4-independent/screenshot_state_verification.json
+?? docs/evidence/M07/review/r4-independent/screenshots/
+?? docs/evidence/M07/review/test_results_20261217T134024+0500.txt
+?? docs/evidence/M07/review/test_results_20261217T142015+0500.txt
+?? docs/evidence/M07/review/test_results_20261217T145806+0500.txt
+?? docs/evidence/M07/review/test_results_20261217T153851+0500.txt

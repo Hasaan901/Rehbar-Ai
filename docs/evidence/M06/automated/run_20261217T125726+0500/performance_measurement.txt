@@ -1,0 +1,10 @@
+Command: /Users/hasaanahmed/Desktop/lums-Hack/.venv/bin/python scripts/benchmark_economic_engine.py
+Duration: 0.23s; harness exit: 0
+{
+  "fixture": "synthetic wheat control",
+  "iterations_per_operation": 500,
+  "scenario_total_seconds": 0.053402,
+  "scenario_average_milliseconds": 0.106805,
+  "sensitivity_total_seconds": 0.143641,
+  "sensitivity_average_milliseconds": 0.287283
+}

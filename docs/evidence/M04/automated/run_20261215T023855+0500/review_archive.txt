@@ -1,0 +1,4 @@
+Archive: ~/Downloads/Kisan_AI_M04_R1_Review_run_20261215T023855+0500.zip
+Status: READY FOR REVIEW
+ZIP integrity: validated.
+Detached SHA-256: supplied beside the archive.

@@ -1,0 +1,272 @@
+[
+  {
+    "id": "M06-AC01",
+    "requirement": "Approved M06-A/B regression tests are collected and pass.",
+    "evidence": "Passed JUnit test identifiers: test_synthetic_arithmetic_control_fixture_independent_expected_values",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC02",
+    "requirement": "Scenario arithmetic, provenance, bounds and incomplete coverage tests pass.",
+    "evidence": "Passed JUnit test identifiers: test_adverse_base_favorable_synthetic_arithmetic_independent_assertions, test_missing_values_remain_missing_and_incomplete_ranges_are_unavailable",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC03",
+    "requirement": "One-factor sensitivity and numerical validation tests pass.",
+    "evidence": "Passed JUnit test identifiers: test_sensitivity_changes_one_factor_only_and_reports_deltas, test_sensitivity_magnitude_must_be_positive",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC04",
+    "requirement": "Farm bounds, crop comparison and dependency invalidation tests pass.",
+    "evidence": "Passed JUnit test identifiers: test_farm_area_validation_and_comparable_crop_tie, test_crop_comparison_abstains_for_incomplete_or_incompatible_inputs, test_fingerprint_invalidation_excludes_language_and_export_allowlist",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC05",
+    "requirement": "Public export privacy and numerical validation tests pass.",
+    "evidence": "Passed JUnit test identifiers: test_public_export_rejects_nonfinite_numbers_and_private_nested_markers, test_public_export_uses_fixed_schema_and_validates_nested_contract_values",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC06",
+    "requirement": "Runtime network isolation test passes.",
+    "evidence": "Passed JUnit test identifiers: test_scenario_service_runtime_network_isolation",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC07",
+    "requirement": "English, Urdu and Shahmukhi Punjabi catalogs and AppTests pass.",
+    "evidence": "Passed JUnit test identifiers: test_economics_language_switch_translations_complete",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC08",
+    "requirement": "Acknowledged synthetic workflow and arithmetic AppTest passes.",
+    "evidence": "Passed JUnit test identifiers: test_economic_page_no_farm_guidance_and_full_demo_flow",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC09",
+    "requirement": "Chromium economic workflow is collected and passes.",
+    "evidence": "Passed JUnit test identifiers: test_m06_economic_workflow_and_review_screenshots",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC10",
+    "requirement": "All 15 required genuine browser screenshots exist.",
+    "evidence": "Genuine screenshot files present: 14/15",
+    "verification_result": "FAIL",
+    "status": "FAIL",
+    "blocking": true,
+    "limitations": "Required evidence is missing, skipped or failed."
+  },
+  {
+    "id": "M06-AC11",
+    "requirement": "All nine historical climate snapshot hashes match.",
+    "evidence": "All nine snapshot hashes independently match.",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC12",
+    "requirement": "Protected M05 production/snapshot paths are unchanged and network isolation passes.",
+    "evidence": "Protected path diff evidence inspected; runtime isolation test is separately mapped.",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC13",
+    "requirement": "Installed dependency integrity check passes.",
+    "evidence": "Command: <PROJECT_ROOT>/.venv/bin/python -m pip check\nDuration: 0.20s\n\nNo broken requirements found.",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC14",
+    "requirement": "Offline scenario and sensitivity measurements are recorded.",
+    "evidence": "{\"fixture\": \"synthetic wheat control\", \"iterations_per_operation\": 500, \"scenario_average_milliseconds\": 0.106671, \"scenario_total_seconds\": 0.053335, \"sensitivity_average_milliseconds\": 0.260403, \"sensitivity_total_seconds\": 0.130201}",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC15",
+    "requirement": "Review ZIP and detached SHA-256 checksum verify.",
+    "evidence": "No archive path was supplied for independent checksum verification.",
+    "verification_result": "NOT TESTED",
+    "status": "NOT TESTED",
+    "blocking": true,
+    "limitations": "Required evidence is missing, skipped or failed."
+  },
+  {
+    "id": "M06-AC16",
+    "requirement": "Branch, commit and working-tree metadata are recorded.",
+    "evidence": "Branch m06-economic-analysis; HEAD 4efb879c306e7c25d30e28f762b2ecead23a523e",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC17",
+    "requirement": "Scoped Python source compilation succeeds.",
+    "evidence": "Command: <PROJECT_ROOT>/.venv/bin/python -m compileall -q app.py config.py models services storage ui views tests scripts\nDuration: 0.04s\nExit status: 0",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R1-AC01",
+    "requirement": "Export fixes schema, nested units/values, numeric bounds and availability consistency.",
+    "evidence": "Passed JUnit test identifiers: test_public_export_uses_fixed_schema_and_validates_nested_contract_values, test_public_export_filters_uncontrolled_warning_text_and_rejects_nonfinite_scenario_values",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R1-AC02",
+    "requirement": "Export rejects stale, invalid and superseded result statuses regardless of caller current flag.",
+    "evidence": "Passed JUnit test identifiers: test_export_rejects_nonvalid_structured_status_even_if_caller_says_current",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R1-AC03",
+    "requirement": "Scenario and sensitivity outputs are isolated from external Decimal contexts.",
+    "evidence": "Passed JUnit test identifiers: test_exact_funding_calculation_is_independent_of_external_decimal_context, test_complete_scenario_and_sensitivity_results_ignore_decimal_caller_context",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R1-AC04",
+    "requirement": "Crop identities, minimum comparison coverage and provenance comparability are enforced.",
+    "evidence": "Passed JUnit test identifiers: test_crop_comparison_rejects_key_identity_and_requires_two_comparable_crops, test_crop_comparison_does_not_mix_synthetic_and_documented_provenance",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R1-AC05",
+    "requirement": "Sensitivity accepts only positive magnitudes and its directions match arithmetic.",
+    "evidence": "Passed JUnit test identifiers: test_sensitivity_magnitude_must_be_positive, test_sensitivity_labels_match_actual_negative_and_positive_directions",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R1-AC06",
+    "requirement": "Farm profile updates/switches invalidate results and current unranked M05 candidates remain analyzable.",
+    "evidence": "Passed JUnit test identifiers: test_farm_switch_and_budget_update_invalidate_and_refresh_context, test_current_unranked_m05_candidates_are_available_for_independent_economics",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R2-AC01",
+    "requirement": "Base scenario controls are fixed at zero; invalid scenario edits do not crash or retain a stale result.",
+    "evidence": "Passed JUnit test identifiers: test_economic_page_no_farm_guidance_and_full_demo_flow",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R2-AC02",
+    "requirement": "Farm override enable/edit/disable restores active profile values and source labels.",
+    "evidence": "Passed JUnit test identifiers: test_farm_overrides_restore_profile_values_when_disabled",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R2-AC03",
+    "requirement": "Complete M05 FarmContextSnapshot freshness rejects location-only profile changes.",
+    "evidence": "Passed JUnit test identifiers: test_location_only_farm_change_invalidates_imported_m05_candidates",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R3-AC01",
+    "requirement": "Invalid scenario construction after a valid acknowledged result clears stale data, blocks export and recovers.",
+    "evidence": "Passed JUnit test identifiers: test_invalid_scenario_clears_valid_result_and_blocks_export",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R3-AC02",
+    "requirement": "Canonical farm context invalidates candidates after farm name and location changes.",
+    "evidence": "Passed JUnit test identifiers: test_farm_name_only_change_invalidates_imported_m05_candidates, test_location_only_farm_change_invalidates_imported_m05_candidates",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R3-AC03",
+    "requirement": "Financial display formatting bounds precision without mutating economic values.",
+    "evidence": "Passed JUnit test identifiers: test_financial_display_formats_without_changing_machine_values",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-R4-AC01",
+    "requirement": "Genuine isolated Chromium captures show the asserted no-active-farm and incomplete-input states with distinct verified image hashes.",
+    "evidence": "Evidence validation error: FileNotFoundError",
+    "verification_result": "FAIL",
+    "status": "FAIL",
+    "blocking": true,
+    "limitations": "Required evidence is missing, skipped or failed."
+  }
+]

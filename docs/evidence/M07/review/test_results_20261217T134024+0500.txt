@@ -1,0 +1,9 @@
+M07-A focused verification
+.venv/bin/pytest -q tests/test_assistant_evidence.py tests/test_m05_runtime_scope.py
+14 passed in 0.05s
+
+Repository regression verification
+KISAN_REVIEW_EVIDENCE_DIR=/tmp/kisan-m07a-review KISAN_CLIMATE_REQUEST_AUDIT=/tmp/kisan-m07a-climate-audit .venv/bin/pytest -q
+354 collected; 353 passed; 1 failed in 92.80s
+Failure: tests/e2e/test_m02_farm_profile.py::test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium]
+The UI still displayed Demo Farm B after its delete action. Existing module behavior; not caused by M07-A evidence code.

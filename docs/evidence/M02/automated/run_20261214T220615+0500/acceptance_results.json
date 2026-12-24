@@ -1,0 +1,62 @@
+[
+  {
+    "id": "QA-AC01",
+    "status": "PASS",
+    "evidence": "Backend and Streamlit AppTest suite."
+  },
+  {
+    "id": "QA-AC02",
+    "status": "FAIL",
+    "evidence": "Headless Chromium Playwright tests."
+  },
+  {
+    "id": "QA-AC03",
+    "status": "FAIL",
+    "evidence": "Test-owned localhost process and temporary SQLite database."
+  },
+  {
+    "id": "QA-AC04",
+    "status": "FAIL",
+    "evidence": "M01 and M02 real-browser scenarios."
+  },
+  {
+    "id": "QA-AC05",
+    "status": "FAIL",
+    "evidence": "All 12 required application screenshots were generated."
+  },
+  {
+    "id": "QA-AC06",
+    "status": "FAIL",
+    "evidence": "Unsaved form values, stable IDs and translated selections across language switches."
+  },
+  {
+    "id": "QA-AC07",
+    "status": "FAIL",
+    "evidence": "Create/update/delete/active selection and same-database restart persistence."
+  },
+  {
+    "id": "QA-AC08",
+    "status": "FAIL",
+    "evidence": "Invalid browser submissions preserved the stored profile."
+  },
+  {
+    "id": "QA-AC09",
+    "status": "FAIL",
+    "evidence": "Live browser diagnostic capture probe and on-failure trace fixture."
+  },
+  {
+    "id": "QA-AC10",
+    "status": "FAIL",
+    "evidence": "Review ZIP generation failed: RuntimeError."
+  },
+  {
+    "id": "QA-AC11",
+    "status": "FAIL",
+    "evidence": "Farm writes use the test fixture's temporary database only."
+  },
+  {
+    "id": "QA-AC12",
+    "status": "PASS",
+    "evidence": "No M03 functionality introduced by QA automation."
+  }
+]

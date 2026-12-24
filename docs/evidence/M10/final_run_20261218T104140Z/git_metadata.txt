@@ -1,0 +1,12 @@
+Final reviewed source HEAD: a2b8c237d80ef26ab37537a46046a5ede141a490
+M10 documentation/review-handoff commit: a2b8c237d80ef26ab37537a46046a5ede141a490
+M10 implementation/verification commit: d8b46ffca8bed66f0a08b9e25f75513219b2070d
+M10 implementation commit parent: 79eb11166ac3d120332b1296f2851bcc64884704
+Reviewed application baseline: 58f9d96e6160ee6012c973b4591930d6bf557170
+Branch: m06-economic-analysis
+
+Before M10 work, HEAD was 58f9d and the working tree contained M05/M06 document, script and test edits plus local evidence. During work the repository advanced to 79eb111 (author hasaan901; 2026-12-18T15:41:12+05:00), a separate commit adding those pre-existing M05/M06 documents, QA scripts/tests and evidence. The M10 implementation agent did not create that commit and did not modify its files. The M10 implementation commit is the direct child of 79eb111 and contains only authorized M10 runtime dependency classification, its precise scope-test allowlist, release documentation and selected M10 QA evidence. A small M10 documentation commit records that independent review remains pending.
+
+Tracked working tree after M10 commits: clean. Remaining untracked files under docs/evidence/M10/final_run_20261218T104140Z are additional generated QA artifacts and browser captures; they are not source edits and only the curated evidence listed in the final archive is packaged.
+
+The combined M10 diff from baseline 79eb111 changes no M02-M06 calculation engine, no climate snapshot, no M07 evidence contract and no assistant generation logic. The committed path list can be reproduced with `git diff --name-only 79eb11166ac3d120332b1296f2851bcc64884704..a2b8c237d80ef26ab37537a46046a5ede141a490`.

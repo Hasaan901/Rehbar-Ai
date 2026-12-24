@@ -1,0 +1,28 @@
+M02 source created:
+models/__init__.py
+models/farm_profile.py
+storage/farm_repository.py
+views/farm_profile.py
+tests/test_farm_validation.py
+tests/test_farm_repository.py
+
+M02 source/integration modified:
+.gitignore
+README.md
+app.py
+assets/styles.css
+config.py
+docs/ARCHITECTURE.md
+docs/DEVELOPMENT_STATUS.md
+storage/database.py
+tests/test_app.py
+tests/test_database.py
+ui/translations.py
+views/overview.py
+views/placeholders.py
+
+M02 report/evidence:
+docs/reports/M02_IMPLEMENTATION.md
+docs/evidence/M02/*
+
+No files deleted. Pre-existing M01-R1/R2 worktree changes and evidence remain in place; they are not all M02 changes.

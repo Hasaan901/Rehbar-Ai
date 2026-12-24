@@ -1,0 +1,246 @@
+{
+  "module": "M03",
+  "run_id": "run_20261214T231352+0500",
+  "started_at": "2026-12-14T23:13:52.539071+05:00",
+  "finished_at": "2026-12-14T23:14:19.176588+05:00",
+  "environment": {
+    "python": "3.13.9",
+    "python_executable": ".venv/bin/python",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "browser_engine": "Chromium",
+    "packages": {
+      "pytest": "9.0.2",
+      "pytest-playwright": "0.10.0",
+      "playwright": "1.66.0",
+      "streamlit": "1.53.0"
+    },
+    "chromium_executable_available": true,
+    "chromium_executable": "Google Chrome for Testing",
+    "environment_ok": true
+  },
+  "browser_runtime": {
+    "browser": "chromium",
+    "version": "160.0.8195.19",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    }
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "screenshots": [
+    "crop_knowledge_english.png",
+    "crop_knowledge_punjabi.png",
+    "crop_knowledge_urdu.png",
+    "crop_source_details.png",
+    "diagnostic_probe_failure.png",
+    "farm_create_english.png",
+    "farm_delete_confirmation.png",
+    "farm_edit_english.png",
+    "farm_empty_english.png",
+    "farm_profile_punjabi.png",
+    "farm_profile_urdu.png",
+    "farm_restart_persistence.png",
+    "farm_saved_english.png",
+    "farm_saved_urdu.png",
+    "farm_validation_error.png",
+    "overview_diagnostics.png",
+    "overview_english.png",
+    "overview_punjabi.png",
+    "overview_punjabi_mobile.png",
+    "overview_urdu.png",
+    "tests_e2e_test_m03_knowledge_base.py__test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium]_failure.png"
+  ],
+  "trace_files": [
+    "diagnostic_probe.zip",
+    "tests_e2e_test_m03_knowledge_base.py__test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium].zip"
+  ],
+  "artifacts": [
+    {
+      "path": "acceptance_results.json",
+      "size_bytes": 1577,
+      "sha256": "b7c39d8b60b0ed40493db93a63f9e5b698ebbb06194187e467ea06953d62f8e5"
+    },
+    {
+      "path": "application_stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "application_stdout.txt",
+      "size_bytes": 446,
+      "sha256": "44f8f7cf08acdd3b3bce39737984ef1f96830c0b1eb6c1cab0b5cd11bc2233a8"
+    },
+    {
+      "path": "browser_console.json",
+      "size_bytes": 449941,
+      "sha256": "5dde016bf75c5936a77bde895105e837e29a49c069dac54448b75325b886d681"
+    },
+    {
+      "path": "browser_runtime.json",
+      "size_bytes": 116,
+      "sha256": "effdf1c4905eac9ef80ed3aa0b96c5cf3481e9833364da048e7e51e52dc73e0c"
+    },
+    {
+      "path": "browser_test_results.txt",
+      "size_bytes": 5437,
+      "sha256": "7242eb058fe5c3e6f13115da893d7d1d578365101138972a00d30497d1bbd1b0"
+    },
+    {
+      "path": "compile_check.txt",
+      "size_bytes": 153,
+      "sha256": "f8d6ef3d32f0350bc7ef31c3f876af71c0a897b5dd8a2a8ac0c66f68044f9299"
+    },
+    {
+      "path": "dependency_check.txt",
+      "size_bytes": 101,
+      "sha256": "51d276b2917cc4dc86ee6ad788c50af24bccffccef492aa19c22ddeaf9eb058f"
+    },
+    {
+      "path": "environment.json",
+      "size_bytes": 492,
+      "sha256": "b8916065c382f32a9ace793f63c9535f00eb8b1e4244434ffd05ed2e8d61faad"
+    },
+    {
+      "path": "pytest_results.txt",
+      "size_bytes": 275,
+      "sha256": "a5a25ad05e7135392d83f608c67479b5a49b93841c52728c2cb458112310b4e7"
+    },
+    {
+      "path": "review_archive.txt",
+      "size_bytes": 109,
+      "sha256": "7a2fb1eeee47d68f640cf46fe88436cc883f893f8f85dcc45af05954768da869"
+    },
+    {
+      "path": "screenshots/crop_knowledge_english.png",
+      "size_bytes": 127882,
+      "sha256": "34f7ccd606cdceb5a6aa206dd840b2bcf659dbe226f394cc3377bb690168266f"
+    },
+    {
+      "path": "screenshots/crop_knowledge_punjabi.png",
+      "size_bytes": 114108,
+      "sha256": "426425d75dd8aeae047e4d0a2d13daa0290ce0e25a01ac72e73ee0308d6924fa"
+    },
+    {
+      "path": "screenshots/crop_knowledge_urdu.png",
+      "size_bytes": 121293,
+      "sha256": "b90b7cb29dcd38057a9d29bf243fe1d58af6728ba7fb89219d6364ada986a4ea"
+    },
+    {
+      "path": "screenshots/crop_source_details.png",
+      "size_bytes": 423846,
+      "sha256": "fa5e988724e42d113c094c30914eda489bd312f041f4366bc53dbabd5cf3ed24"
+    },
+    {
+      "path": "screenshots/diagnostic_probe_failure.png",
+      "size_bytes": 237667,
+      "sha256": "a960ced83e2743e832bfc457a0ddad49d4ebc3b2a0b3d1eba7f98d3da40a9a05"
+    },
+    {
+      "path": "screenshots/farm_create_english.png",
+      "size_bytes": 144422,
+      "sha256": "58a72c72497dcfd11cb16954ceec535ab05ae2df484160349fa399fcb319dbc2"
+    },
+    {
+      "path": "screenshots/farm_delete_confirmation.png",
+      "size_bytes": 171758,
+      "sha256": "27206bb671eb8a64e3e5d63f4f39346f6bcac988b18f55f2d73a8e4132ac9fad"
+    },
+    {
+      "path": "screenshots/farm_edit_english.png",
+      "size_bytes": 163888,
+      "sha256": "0500a8483a5798437f72912116ca77e31b4af8dc777e3b9553ac7be74180a8e7"
+    },
+    {
+      "path": "screenshots/farm_empty_english.png",
+      "size_bytes": 134080,
+      "sha256": "ed05a47723622b5e1c62cbaca7a3e7d1a970e900db4c6fc2490feb8c569f5b3c"
+    },
+    {
+      "path": "screenshots/farm_profile_punjabi.png",
+      "size_bytes": 174071,
+      "sha256": "cbe9f574677326a24411b1986a82929d1c6cef75fc2b2f199ec33dd376d42782"
+    },
+    {
+      "path": "screenshots/farm_profile_urdu.png",
+      "size_bytes": 192382,
+      "sha256": "0ee55aac3a692bf649d678afd41efe09da5faf8cdacace88f643b8e21bb99416"
+    },
+    {
+      "path": "screenshots/farm_restart_persistence.png",
+      "size_bytes": 150738,
+      "sha256": "e4988e545a0c8c10575b0b905b68aa0d6ca79bbc86330dea203a5c1458589d68"
+    },
+    {
+      "path": "screenshots/farm_saved_english.png",
+      "size_bytes": 164093,
+      "sha256": "16a8e00cea8dd2f80238749561e27a60bd1f7bca9979469f5c531aeb12eb0075"
+    },
+    {
+      "path": "screenshots/farm_saved_urdu.png",
+      "size_bytes": 192091,
+      "sha256": "832c0c8c16fc701a036d364d9009254e49dc5ae99790a995ee1656d7198b2b27"
+    },
+    {
+      "path": "screenshots/farm_validation_error.png",
+      "size_bytes": 197716,
+      "sha256": "2350d14b9e8e17ba2d1fac0b1b1da37ff36f1c9fae98f708463077dfbd17001c"
+    },
+    {
+      "path": "screenshots/overview_diagnostics.png",
+      "size_bytes": 135830,
+      "sha256": "85bbab962d04a0c4104b5755c06e9dd47571408232653157d0a92655b5e74aae"
+    },
+    {
+      "path": "screenshots/overview_english.png",
+      "size_bytes": 330223,
+      "sha256": "6de5f6b2d1d5b37ba809ed26eba561f3547477c167689db4a034085c4a456fe3"
+    },
+    {
+      "path": "screenshots/overview_punjabi.png",
+      "size_bytes": 355111,
+      "sha256": "6daf2380e495ab8ab7b3baeff59e25e28c79dd70f59be8e801237071387f1cd0"
+    },
+    {
+      "path": "screenshots/overview_punjabi_mobile.png",
+      "size_bytes": 227238,
+      "sha256": "3063864722239e5c10e85ef789e47777f2c4a6a58a9ed14b62052a60008733fc"
+    },
+    {
+      "path": "screenshots/overview_urdu.png",
+      "size_bytes": 389325,
+      "sha256": "2963194f2c3e225d4794f44d4f2d7c75f80a8727f964a3d9472343349bc2d122"
+    },
+    {
+      "path": "screenshots/tests_e2e_test_m03_knowledge_base.py__test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium]_failure.png",
+      "size_bytes": 96283,
+      "sha256": "1a265959584f3a70e7e609631ea057475b34423e5e7a9c61f5add4fc4f4aa7ef"
+    },
+    {
+      "path": "traces/diagnostic_probe.zip",
+      "size_bytes": 734369,
+      "sha256": "98a59dfa5a7223bf8c84bd1cd5213ad76409fb7ae82b8b412decd2aa62d57d20"
+    },
+    {
+      "path": "traces/tests_e2e_test_m03_knowledge_base.py__test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium].zip",
+      "size_bytes": 7988421,
+      "sha256": "722094271f10589765d1d9ee04cc5ea60e7fb87bab5c92075d7d8b44143c73b6"
+    },
+    {
+      "path": "verification_summary.md",
+      "size_bytes": 1704,
+      "sha256": "427ba0daff640d8cbc116d625fc7fb33aa0db80ba4d58a2c60bd26f9bf60dddc"
+    }
+  ],
+  "updated_implementation_report": {
+    "path": "docs/reports/M03_IMPLEMENTATION.md",
+    "sha256": "c1e2f0efc24dc88bde568faed289c6147ab871003087b1e4a69eaf8bea7d2f0d"
+  }
+}

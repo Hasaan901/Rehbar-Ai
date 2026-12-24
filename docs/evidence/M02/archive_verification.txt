@@ -1,0 +1,6 @@
+Archive path: /Users/hasaanahmed/Downloads/Kisan_AI_M02_Review.zip
+File count: 77
+Size: 77484 bytes (75.7 KiB)
+Integrity: PASS (zipfile.testzip returned no corrupt member)
+Required files: PASS (source, M01 evidence, M02 tests/evidence, screenshot guide and implementation report present)
+Exclusions checked: .git, .venv, runtime databases, DB backups, credentials, model weights, Python caches, temp/log files and private farmer records.

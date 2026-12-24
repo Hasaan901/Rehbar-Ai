@@ -1,0 +1,18 @@
+{
+  "test_type": "simulated_chromium_fake_microphone",
+  "physical_device_tested": false,
+  "fixture_used": "valid_mono_16khz_16bit_1_5s.wav",
+  "checks": {
+    "user_a_voice_loaded": true,
+    "recording_validated": true,
+    "audio_playback_element_present": true,
+    "duplicate_guard_triggered": true,
+    "language_switch_ur_preserves_state": true,
+    "language_switch_pa_preserves_state": true,
+    "cancel_clears_recording": true,
+    "user_b_isolated_clean_state": true,
+    "session_reset_ok": true
+  },
+  "page_errors": [],
+  "audio_element_count_after_record": 2
+}

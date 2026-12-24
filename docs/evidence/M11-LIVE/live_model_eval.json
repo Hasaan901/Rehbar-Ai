@@ -1,0 +1,232 @@
+{
+  "hardware": "Apple MacBook Air M4 (ARM64), 16 GB RAM, Python 3.13.9",
+  "mocked_providers_used": false,
+  "rss_baseline_mb": 28.0,
+  "models": {
+    "urdu_tts": {
+      "model_id": "facebook/mms-tts-urd-script_arabic",
+      "license": "CC-BY-NC-4.0",
+      "commercial_use_allowed": false,
+      "device": "cpu",
+      "first_call_plus_load_ms": 54582.6,
+      "warm_median_ms": 90.7,
+      "warm_p95_ms": 113.3,
+      "rss_after_mb": 777.8
+    },
+    "urdu_asr": {
+      "model_id": "openai/whisper-small",
+      "license": "Apache-2.0",
+      "commercial_use_allowed": true,
+      "device": "cpu",
+      "first_batch_total_ms": 73177.5,
+      "warm_median_ms": 506.9,
+      "warm_p95_ms": 549.0,
+      "rss_after_mb": 1744.2
+    },
+    "punjabi_asr_candidate": {
+      "model_id": "Ghost3454/translynx-pakistani-punjabi-whisper-small",
+      "license": "Apache-2.0",
+      "commercial_use_allowed": true,
+      "device": "cpu",
+      "warm_median_ms": 475.1,
+      "rss_after_mb": 2610.1,
+      "limitation": "Evaluated with synthetic Urdu TTS audio proxy only; real native-speaker Pakistani Punjabi Shahmukhi recordings still required for WER/CER."
+    }
+  },
+  "tts_to_asr_roundtrip": [
+    {
+      "label": "welcome",
+      "expected_urdu": "کسان اے آئی میں خوش آمدید",
+      "wav_valid": true,
+      "wav_error": null,
+      "asr_status": "ok",
+      "transcript": "کسان آئی میں خوشان دی۔",
+      "confidence": 0.6804,
+      "is_uncertain": false,
+      "latency_ms": 68093.49,
+      "parsed_intent": "unknown",
+      "parsed_slots": {}
+    },
+    {
+      "label": "farm_name",
+      "expected_urdu": "میرا فارم",
+      "wav_valid": true,
+      "wav_error": null,
+      "asr_status": "uncertain",
+      "transcript": "مرحبا لہ",
+      "confidence": 0.3356,
+      "is_uncertain": true,
+      "latency_ms": 521.0,
+      "parsed_intent": "unknown",
+      "parsed_slots": {}
+    },
+    {
+      "label": "district",
+      "expected_urdu": "فیصل آباد",
+      "wav_valid": true,
+      "wav_error": null,
+      "asr_status": "uncertain",
+      "transcript": "فیصل لیوان",
+      "confidence": 0.4209,
+      "is_uncertain": true,
+      "latency_ms": 508.7,
+      "parsed_intent": "unknown",
+      "parsed_slots": {}
+    },
+    {
+      "label": "acreage",
+      "expected_urdu": "پانچ ایکڑ",
+      "wav_valid": true,
+      "wav_error": null,
+      "asr_status": "uncertain",
+      "transcript": "پاچ گفر",
+      "confidence": 0.4866,
+      "is_uncertain": true,
+      "latency_ms": 503.05,
+      "parsed_intent": "unknown",
+      "parsed_slots": {}
+    },
+    {
+      "label": "crop",
+      "expected_urdu": "گندم",
+      "wav_valid": true,
+      "wav_error": null,
+      "asr_status": "uncertain",
+      "transcript": "مین",
+      "confidence": 0.4416,
+      "is_uncertain": true,
+      "latency_ms": 432.14,
+      "parsed_intent": "unknown",
+      "parsed_slots": {}
+    },
+    {
+      "label": "season",
+      "expected_urdu": "خریف",
+      "wav_valid": true,
+      "wav_error": null,
+      "asr_status": "ok",
+      "transcript": "حریف",
+      "confidence": 0.5591,
+      "is_uncertain": false,
+      "latency_ms": 519.04,
+      "parsed_intent": "unknown",
+      "parsed_slots": {}
+    },
+    {
+      "label": "irrigation",
+      "expected_urdu": "پکی آبپاشی",
+      "wav_valid": true,
+      "wav_error": null,
+      "asr_status": "uncertain",
+      "transcript": "اکی پورباجی",
+      "confidence": 0.3777,
+      "is_uncertain": true,
+      "latency_ms": 549.05,
+      "parsed_intent": "confirm",
+      "parsed_slots": {}
+    },
+    {
+      "label": "soil",
+      "expected_urdu": "میرا",
+      "wav_valid": true,
+      "wav_error": null,
+      "asr_status": "ok",
+      "transcript": "مر",
+      "confidence": 0.6199,
+      "is_uncertain": false,
+      "latency_ms": 441.55,
+      "parsed_intent": "unknown",
+      "parsed_slots": {}
+    },
+    {
+      "label": "budget",
+      "expected_urdu": "دو لاکھ روپے",
+      "wav_valid": true,
+      "wav_error": null,
+      "asr_status": "uncertain",
+      "transcript": "ملہ روپے",
+      "confidence": 0.5034,
+      "is_uncertain": true,
+      "latency_ms": 505.11,
+      "parsed_intent": "query_economics",
+      "parsed_slots": {}
+    },
+    {
+      "label": "confirm",
+      "expected_urdu": "جی ہاں",
+      "wav_valid": true,
+      "wav_error": null,
+      "asr_status": "uncertain",
+      "transcript": "دیہ",
+      "confidence": 0.517,
+      "is_uncertain": true,
+      "latency_ms": 436.73,
+      "parsed_intent": "unknown",
+      "parsed_slots": {}
+    },
+    {
+      "label": "rain_query",
+      "expected_urdu": "تاریخی بارش کتنی ہے",
+      "wav_valid": true,
+      "wav_error": null,
+      "asr_status": "ok",
+      "transcript": "تاریخی باشکی کنی ہے",
+      "confidence": 0.6524,
+      "is_uncertain": false,
+      "latency_ms": 603.07,
+      "parsed_intent": "unknown",
+      "parsed_slots": {}
+    }
+  ],
+  "punjabi_candidate_eval": [
+    {
+      "label": "district",
+      "source_audio_note": "synthetic_urdu_tts_proxy_not_native_punjabi",
+      "expected_text": "فیصل آباد",
+      "asr_status": "ok",
+      "transcript": "فیس لیا واں۔",
+      "confidence": 0.9587,
+      "latency_ms": 93362.34,
+      "error_code": null
+    },
+    {
+      "label": "crop",
+      "source_audio_note": "synthetic_urdu_tts_proxy_not_native_punjabi",
+      "expected_text": "گندم",
+      "asr_status": "ok",
+      "transcript": "نین۔",
+      "confidence": 0.8861,
+      "latency_ms": 450.99,
+      "error_code": null
+    },
+    {
+      "label": "season",
+      "source_audio_note": "synthetic_urdu_tts_proxy_not_native_punjabi",
+      "expected_text": "خریف",
+      "asr_status": "ok",
+      "transcript": "خیریف۔",
+      "confidence": 0.9139,
+      "latency_ms": 475.06,
+      "error_code": null
+    },
+    {
+      "label": "rain_query",
+      "source_audio_note": "synthetic_urdu_tts_proxy_not_native_punjabi",
+      "expected_text": "تاریخی بارش کتنی ہے",
+      "asr_status": "ok",
+      "transcript": "تاریخی باش کیکنی اے؟",
+      "confidence": 0.9702,
+      "latency_ms": 606.47,
+      "error_code": null
+    }
+  ],
+  "ollama_qwen": {
+    "status": {
+      "available": true,
+      "model_available": true,
+      "message": "qwen2.5:7b is available."
+    },
+    "error": "TypeError: generate_structured() got an unexpected keyword argument 'system_prompt'"
+  },
+  "rss_final_mb": 2617.5
+}

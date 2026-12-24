@@ -1,0 +1,15 @@
+{
+  "zip_path": "/Users/hasaanahmed/Downloads/Kisan_AI_Accelerated_Final_Delivery_20261218T102543Z.zip",
+  "sha256_path": "/Users/hasaanahmed/Downloads/Kisan_AI_Accelerated_Final_Delivery_20261218T102543Z.zip.sha256",
+  "sha256": "899a12fb07850d54adf016807eba969df340c05eefcf83ba23e6962751d81959",
+  "source_commit": "58f9d96e6160ee6012c973b4591930d6bf557170",
+  "source_files": 178,
+  "historical_evidence_excluded": 1581,
+  "inventory_entries": 213,
+  "zip_entries": 214,
+  "zip_bytes": 3514614,
+  "zip_crc": "PASS",
+  "inventory_sizes_hashes": "PASS",
+  "source_git_blob_hashes": "PASS",
+  "forbidden_artifacts": "NONE"
+}

@@ -1,0 +1,36 @@
+{
+  "hardware": "Apple M4 (ARM64), 16 GB RAM, Python 3.13.9",
+  "neural_asr_tts_benchmarked": false,
+  "note": "Measures deterministic M11 pipeline overhead only; Whisper/TTS neural inference requires local model weights and native-speaker audio.",
+  "wav_validation": {
+    "1s": {
+      "bytes": 32044,
+      "median_ms": 27.56,
+      "p95_ms": 28.67,
+      "peak_py_mem_kb": 34.7
+    },
+    "5s": {
+      "bytes": 160044,
+      "median_ms": 137.1,
+      "p95_ms": 143.43,
+      "peak_py_mem_kb": 158.6
+    },
+    "15s": {
+      "bytes": 480044,
+      "median_ms": 410.14,
+      "p95_ms": 440.6,
+      "peak_py_mem_kb": 470.9
+    },
+    "60s": {
+      "bytes": 1920044,
+      "median_ms": 547.74,
+      "p95_ms": 604.46,
+      "peak_py_mem_kb": 1877.2
+    }
+  },
+  "intent_parsing": {
+    "iterations": 600,
+    "median_ms": 0.0243,
+    "p95_ms": 0.0299
+  }
+}

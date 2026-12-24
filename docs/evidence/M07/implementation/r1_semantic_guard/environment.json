@@ -1,0 +1,49 @@
+{
+  "device": "Apple MacBook Air M4",
+  "os": "macOS 26.5.2",
+  "unified_memory_gib": 16,
+  "ollama_version": "0.40.21",
+  "model": "qwen2.5:7b",
+  "model_parameters": "7.6B",
+  "quantization": "Q4_K_M",
+  "model_download_size_gb": 4.7,
+  "ollama_runner": "llamacpp",
+  "processor_observation": "100% GPU",
+  "configured_context": 2048,
+  "reported_runner_resident_size_gib": 4.6,
+  "available_disk_gib_at_observation": 181,
+  "live_requests": [
+    {
+      "language": "en",
+      "kind": "cold-start request",
+      "total_latency_ms": 4193,
+      "model_load_ms": 1305,
+      "prompt_tokens": 363,
+      "generated_tokens": 22,
+      "generation_tokens_per_second": 20.97
+    },
+    {
+      "language": "ur",
+      "kind": "warm request",
+      "total_latency_ms": 2600,
+      "model_load_ms": 1,
+      "prompt_tokens": 391,
+      "generated_tokens": 22,
+      "generation_tokens_per_second": 21.1
+    },
+    {
+      "language": "pa",
+      "kind": "warm request",
+      "total_latency_ms": 2646,
+      "model_load_ms": 1,
+      "prompt_tokens": 394,
+      "generated_tokens": 23,
+      "generation_tokens_per_second": 20.91
+    }
+  ],
+  "limitations": [
+    "One cold and two warm requests are a small sample, not a performance guarantee.",
+    "Runner resident size is the value reported by ollama ps; total system memory pressure was not attributed to the model process.",
+    "The model output consists of a constrained claim code; the application renders the deterministic statement."
+  ]
+}

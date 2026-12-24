@@ -1,0 +1,33 @@
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:60979
+
+  For better performance, install the Watchdog module:
+
+  $ xcode-select --install
+  $ pip install watchdog
+            
+  Stopping...
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:61032
+
+  For better performance, install the Watchdog module:
+
+  $ xcode-select --install
+  $ pip install watchdog
+            
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:61133
+
+  For better performance, install the Watchdog module:
+
+  $ xcode-select --install
+  $ pip install watchdog
+            
+  Stopping...
+  Stopping...

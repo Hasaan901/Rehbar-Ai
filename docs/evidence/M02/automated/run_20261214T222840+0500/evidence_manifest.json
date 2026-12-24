@@ -1,0 +1,192 @@
+{
+  "module": "M02",
+  "run_id": "run_20261214T222840+0500",
+  "started_at": "2026-12-14T22:28:40.411299+05:00",
+  "finished_at": "2026-12-14T22:28:59.734917+05:00",
+  "environment": {
+    "python": "3.13.9",
+    "python_executable": ".venv/bin/python",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "browser_engine": "Chromium",
+    "packages": {
+      "pytest": "9.0.2",
+      "pytest-playwright": "0.10.0",
+      "playwright": "1.66.0",
+      "streamlit": "1.53.0"
+    },
+    "chromium_executable_available": true,
+    "chromium_executable": "Google Chrome for Testing",
+    "environment_ok": true
+  },
+  "browser_runtime": {
+    "browser": "chromium",
+    "version": "160.0.8195.19",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    }
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "screenshots": [
+    "diagnostic_probe_failure.png",
+    "farm_create_english.png",
+    "farm_delete_confirmation.png",
+    "farm_edit_english.png",
+    "farm_empty_english.png",
+    "farm_profile_urdu.png",
+    "farm_restart_persistence.png",
+    "farm_saved_english.png",
+    "farm_saved_urdu.png",
+    "farm_validation_error.png",
+    "overview_diagnostics.png",
+    "overview_english.png",
+    "overview_urdu.png"
+  ],
+  "trace_files": [
+    "diagnostic_probe.zip"
+  ],
+  "artifacts": [
+    {
+      "path": "acceptance_results.json",
+      "size_bytes": 1523,
+      "sha256": "6ef34fdb0f7711fa43b429ef33588dc18676a15e343d323f3637cec87bb82d1c"
+    },
+    {
+      "path": "application_stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "application_stdout.txt",
+      "size_bytes": 446,
+      "sha256": "206331c726df5c8cdc1c178a756f2bf5e71470e3458942db69177d0bee4efb2c"
+    },
+    {
+      "path": "browser_console.json",
+      "size_bytes": 366644,
+      "sha256": "fbb17b4ede7cd2bd54da06a025ff8011a94e217bc59014427e85b4ca1d12d332"
+    },
+    {
+      "path": "browser_runtime.json",
+      "size_bytes": 116,
+      "sha256": "effdf1c4905eac9ef80ed3aa0b96c5cf3481e9833364da048e7e51e52dc73e0c"
+    },
+    {
+      "path": "browser_test_results.txt",
+      "size_bytes": 228,
+      "sha256": "19ca5df2bfe86a756ce5ddbcec260fed354f8f834cf1ab4637d6d5810b0f5bf3"
+    },
+    {
+      "path": "compile_check.txt",
+      "size_bytes": 153,
+      "sha256": "f8d6ef3d32f0350bc7ef31c3f876af71c0a897b5dd8a2a8ac0c66f68044f9299"
+    },
+    {
+      "path": "dependency_check.txt",
+      "size_bytes": 101,
+      "sha256": "46fa1f4d743fc9591043acd7978694fb40b19729ab4a6b66b2ef745fad609830"
+    },
+    {
+      "path": "environment.json",
+      "size_bytes": 492,
+      "sha256": "b8916065c382f32a9ace793f63c9535f00eb8b1e4244434ffd05ed2e8d61faad"
+    },
+    {
+      "path": "pytest_results.txt",
+      "size_bytes": 275,
+      "sha256": "13db31891685b1d7a15ff8ee2d290e5da659eee7a119b82befd688a3efbd33fc"
+    },
+    {
+      "path": "review_archive.txt",
+      "size_bytes": 137,
+      "sha256": "01feda72938896f11658b24ba4f3e363f760777e2db61194d1d7b895c1b39eaf"
+    },
+    {
+      "path": "screenshots/diagnostic_probe_failure.png",
+      "size_bytes": 235602,
+      "sha256": "cf306179d5b2794f57b15f25bbbd529e6765510a250fe270e8a7f4e73ca051c3"
+    },
+    {
+      "path": "screenshots/farm_create_english.png",
+      "size_bytes": 147945,
+      "sha256": "0494f220971ad437a6bc92efb58b2d1f2fd4d0fc1ff477114cf1c5079fade00f"
+    },
+    {
+      "path": "screenshots/farm_delete_confirmation.png",
+      "size_bytes": 168454,
+      "sha256": "c9043abcfb03755e831d079092572e50c95ccacb4e4bae3021974b59be02c46a"
+    },
+    {
+      "path": "screenshots/farm_edit_english.png",
+      "size_bytes": 167141,
+      "sha256": "f9ff71e9e79762c6a12a4f5c51a14eb742526481becf51dfc2caf80e90b774b3"
+    },
+    {
+      "path": "screenshots/farm_empty_english.png",
+      "size_bytes": 131578,
+      "sha256": "b77be86631aaa333eb6924c534e56ebc703d54176047f5965be722cdc0af70e9"
+    },
+    {
+      "path": "screenshots/farm_profile_urdu.png",
+      "size_bytes": 189737,
+      "sha256": "efd1fdffe10bfbd41d29e2ab5358267191dde04f60427d7cda90312e2ecd96a4"
+    },
+    {
+      "path": "screenshots/farm_restart_persistence.png",
+      "size_bytes": 148121,
+      "sha256": "926841b97ccbcb7149f8529b14e996cbd517002463b49805ce68bfdf53aa8249"
+    },
+    {
+      "path": "screenshots/farm_saved_english.png",
+      "size_bytes": 161500,
+      "sha256": "f289a6e3904759625a7df5f6f2ac8f74f03109574215c1f9283f6bec52ebc9a7"
+    },
+    {
+      "path": "screenshots/farm_saved_urdu.png",
+      "size_bytes": 189297,
+      "sha256": "df3067b6dbca14f9d31545b6bdc8d6da43e224bcdc46ed400625bb96d26d7ea3"
+    },
+    {
+      "path": "screenshots/farm_validation_error.png",
+      "size_bytes": 195201,
+      "sha256": "cf32858f6379e09ff1c73ce4a559f1ddfed320310ad38c8c29b9d6cc9bfb30b7"
+    },
+    {
+      "path": "screenshots/overview_diagnostics.png",
+      "size_bytes": 133226,
+      "sha256": "82be49620c9a7f171df9ff0ac1619c6c9b59ca36ca5f14eb1e2a8e6e531efe96"
+    },
+    {
+      "path": "screenshots/overview_english.png",
+      "size_bytes": 329693,
+      "sha256": "aceaef0cf34d4949d10c3812ce4f973e9cd332bb98a7f8d65e2cad9190be9114"
+    },
+    {
+      "path": "screenshots/overview_urdu.png",
+      "size_bytes": 392591,
+      "sha256": "01fe657219d12f95f2c6a8328c674773a6d7f5d32c97de127937492f3da1d6aa"
+    },
+    {
+      "path": "traces/diagnostic_probe.zip",
+      "size_bytes": 734679,
+      "sha256": "6e44a97ef0fe13ce49c674955731d51a1e5dc4c0637a5841833473dedcd00daf"
+    },
+    {
+      "path": "verification_summary.md",
+      "size_bytes": 1641,
+      "sha256": "5eba77477909d178f152c27b021fc01aae220c2647afd8b6df2f6491e996de00"
+    }
+  ],
+  "updated_implementation_report": {
+    "path": "docs/reports/M02_IMPLEMENTATION.md",
+    "sha256": "9cb5352626d58a32f0ad1545a17a32b73eae65caf0eb0d7cdcda53d80af8e361"
+  }
+}

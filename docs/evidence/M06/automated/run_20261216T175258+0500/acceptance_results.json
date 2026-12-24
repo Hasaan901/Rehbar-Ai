@@ -1,0 +1,77 @@
+[
+  {
+    "id": "M06-AC01",
+    "status": "PASS",
+    "evidence": "Backend and AppTest JUnit regression suite."
+  },
+  {
+    "id": "M06-AC02",
+    "status": "PASS",
+    "evidence": "Scenario arithmetic, provenance, bounds and incomplete coverage tests."
+  },
+  {
+    "id": "M06-AC03",
+    "status": "PASS",
+    "evidence": "Sensitivity, farm, crop-comparison, stale-state and privacy tests."
+  },
+  {
+    "id": "M06-AC04",
+    "status": "PASS",
+    "evidence": "Runtime network isolation tests."
+  },
+  {
+    "id": "M06-AC05",
+    "status": "PASS",
+    "evidence": "Chromium economic workflows and language switching."
+  },
+  {
+    "id": "M06-AC06",
+    "status": "PASS",
+    "evidence": "All required M06 screenshots are genuine Chromium captures."
+  },
+  {
+    "id": "M06-AC07",
+    "status": "PASS",
+    "evidence": "All nine historical snapshot hashes verify."
+  },
+  {
+    "id": "M06-AC08",
+    "status": "PASS",
+    "evidence": "pip check reports no broken requirements."
+  },
+  {
+    "id": "M06-AC09",
+    "status": "PASS",
+    "evidence": "Python compileall completes."
+  },
+  {
+    "id": "M06-AC10",
+    "status": "PASS",
+    "evidence": "Browser console and page error log."
+  },
+  {
+    "id": "M06-AC11",
+    "status": "PASS",
+    "evidence": "Approved M01–M05 regression and runtime protections."
+  },
+  {
+    "id": "M06-AC12",
+    "status": "PASS",
+    "evidence": "Protected M05 scoring and climate snapshot paths remain unchanged; runtime isolation regression passes."
+  },
+  {
+    "id": "M06-AC15",
+    "status": "FAIL",
+    "evidence": "Review ZIP generation failed: RuntimeError."
+  },
+  {
+    "id": "M06-AC14",
+    "status": "PASS",
+    "evidence": "500-run offline scenario and sensitivity timings recorded."
+  },
+  {
+    "id": "M06-AC16",
+    "status": "PASS",
+    "evidence": "Branch, commit and working-tree metadata recorded."
+  }
+]

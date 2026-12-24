@@ -1,0 +1,69 @@
+Command: <PROJECT_ROOT>/.venv/bin/python -m pytest -q tests/e2e --browser chromium --tracing retain-on-failure
+Duration: 75.80s
+
+.......FF..                                                              [100%]
+=================================== FAILURES ===================================
+______________ test_m06_no_active_farm_genuine_capture[chromium] _______________
+
+page = <Page url='about:blank'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x10b793230>
+
+    def test_m06_no_active_farm_genuine_capture(page, application):
+        from storage.farm_repository import FarmRepository
+>       assert FarmRepository(application.database_path).list_profiles() == []
+E       AssertionError: assert [FarmProfile(...:19.214080Z')] == []
+E         
+E         Left contains one more item: FarmProfile(farm_name='M05 review fixture', district_id='sheikhupura', acreage=Decimal('3.5'), previous_crop='rice', n...2adbb-14cb-4238-b8a7-192a7a24ae46', created_at='2026-12-17T08:14:17.557918Z', updated_at='2026-12-17T08:14:19.214080Z')
+E         Use -v to get more diff
+
+tests/e2e/test_m06_economics.py:23: AssertionError
+_____________ test_m06_incomplete_inputs_genuine_capture[chromium] _____________
+
+page = <Page url='http://127.0.0.1:54480/'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x10b793230>
+
+    def test_m06_incomplete_inputs_genuine_capture(page, application):
+        page.goto(application.url, wait_until="domcontentloaded")
+        nav_to(page, "Farm Economics")
+        expect(page.get_by_role("heading", name="Farm economics")).to_be_visible()
+        page.get_by_role("checkbox", name="Use synthetic demonstration fixture", exact=True).locator("xpath=..").click(force=True)
+        expect(page.get_by_test_id("stAlertContentWarning").get_by_text("SYNTHETIC DEMONSTRATION", exact=True)).to_be_visible()
+        expect(page.get_by_text("Enter all applicable inputs, including explicit zero costs, then calculate.", exact=True)).to_be_visible()
+        screenshot(page, SCREENSHOTS_DIR, "economics_incomplete_inputs.png", full_page=True)
+        no_farm = SCREENSHOTS_DIR / "economics_no_active_farm.png"
+        incomplete = SCREENSHOTS_DIR / "economics_incomplete_inputs.png"
+        (SCREENSHOTS_DIR.parent / "screenshot_state_verification.json").write_text(json.dumps({
+            "no_active_farm": {"guidance_visible": True, "active_farm_displayed": False,
+>               "sha256": sha256(no_farm.read_bytes()).hexdigest()},
+                                 ^^^^^^^^^^^^^^^^^^^^
+            "incomplete_inputs": {"guidance_visible": True,
+                "sha256": sha256(incomplete.read_bytes()).hexdigest()},
+        }, indent=2), encoding="utf-8")
+
+tests/e2e/test_m06_economics.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('<PROJECT_ROOT>/docs/evidence/M06/automated/run_20261217T131307+0500/screenshots/economics_no_active_farm.png')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>/docs/evidence/M06/automated/run_20261217T131307+0500/screenshots/economics_no_active_farm.png'
+
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_m06_economics.py::test_m06_no_active_farm_genuine_capture[chromium]
+FAILED tests/e2e/test_m06_economics.py::test_m06_incomplete_inputs_genuine_capture[chromium]
+2 failed, 9 passed in 75.61s (0:01:15)

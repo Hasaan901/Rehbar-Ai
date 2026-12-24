@@ -1,0 +1,411 @@
+Command: <PROJECT_ROOT>/.venv/bin/python -m pytest -q tests/e2e --browser chromium --tracing retain-on-failure
+Duration: 59.35s
+
+F.F....                                                                  [100%]
+=================================== FAILURES ===================================
+______ test_m01_overview_navigation_local_diagnostics_and_urdu[chromium] _______
+
+page = <Page url='http://127.0.0.1:56907/'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x109b270e0>
+
+    def test_m01_overview_navigation_local_diagnostics_and_urdu(page, application):
+        page.goto(application.url, wait_until="domcontentloaded")
+        expect(page.get_by_role("heading", name="Better crops.", exact=False)).to_be_visible(timeout=30_000)
+        expect(page.locator(".status-card")).to_have_count(4)
+        for district in ("Sheikhupura", "Faisalabad", "Bahawalpur"):
+            expect(page.get_by_text(district, exact=False).first).to_be_visible()
+        expect(page.get_by_text("Ollama is unavailable", exact=False)).to_be_visible(timeout=10_000)
+        screenshot(page, SCREENSHOTS_DIR, "overview_english.png", full_page=True)
+        readiness = page.get_by_role("heading", name="System readiness")
+        readiness.scroll_into_view_if_needed()
+        screenshot(page, SCREENSHOTS_DIR, "overview_diagnostics.png", full_page=False)
+    
+        english_pages = (
+            ("Overview", "Better crops."), ("Farm Profile", "Your farm profile"),
+            ("Climate Intelligence", "Climate intelligence"), ("Crop Rotation", "Explore resilient rotations"),
+            ("AI Farm Assistant", "Understand the numbers"), ("Planning Dashboard", "Plan with a complete picture"),
+        )
+        for nav_name, page_heading in english_pages:
+            nav_to(page, nav_name)
+>           expect(page.get_by_role("heading", name=page_heading, exact=False)).to_be_visible()
+E           AssertionError: Locator expected to be visible
+E           Actual value: None
+E           Error: element(s) not found 
+E           Call log:
+E             - Expect "to_be_visible" get_by_role("heading", name="Explore resilient rotations") with timeout 5000ms
+E             - waiting for get_by_role("heading", name="Explore resilient rotations")
+E           
+E           Aria snapshot:
+E           - button "keyboard_double_arrow_left"
+E           - text: 🌿 Kisan AI Farm planning, made clearer
+E           - paragraph: Language
+E           - radiogroup "Language":
+E             - radio "English" [checked]
+E             - paragraph: English
+E             - radio "اردو"
+E             - paragraph: اردو
+E             - radio "پنجابی"
+E             - paragraph: پنجابی
+E           - separator
+E           - radiogroup "Navigation":
+E             - radio "Overview"
+E             - paragraph: Overview
+E             - radio "Farm Profile"
+E             - paragraph: Farm Profile
+E             - radio "Climate Intelligence"
+E             - paragraph: Climate Intelligence
+E             - radio "Crop Rotation" [checked]
+E             - paragraph: Crop Rotation
+E             - radio "AI Farm Assistant"
+E             - paragraph: AI Farm Assistant
+E             - radio "Planning Dashboard"
+E             - paragraph: Planning Dashboard
+E           - separator
+E           - paragraph: M01–M05 · Local farm planning
+E           - banner:
+E             - button "Deploy"
+E             - button
+E           - text: Crop Rotation · M05
+E           - heading "Plan your next crop" [level=1]:
+E             - text: Plan your next crop
+E             - link "Link to heading":
+E               - /url: "#plan-your-next-crop"
+E           - paragraph: Compare documented crop information and historical exposure. This local decision-support prototype does not establish crop suitability.
+E           - alert:
+E             - paragraph: No active farm is selected. Your crop knowledge library is still available below.
+E           - button "Open Farm Profile":
+E             - paragraph: Open Farm Profile
+E           - paragraph: Decision-support prototype; not a substitute for local agronomic advice.
+E           - group:
+E             - text: keyboard_arrow_right
+E             - paragraph: Crop Knowledge Library
+
+tests/e2e/test_m01_overview.py:29: AssertionError
+_____ test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium] _____
+
+page = <Page url='http://127.0.0.1:56936/'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x109b270e0>
+
+    def test_m03_three_languages_catalog_and_punjabi_farm_workflow(page, application):
+        external_requests = []
+        generation_requests = []
+        page.on("request", lambda request: external_requests.append(request.url) if not request.url.startswith(("http://127.0.0.1:", "http://localhost:")) else None)
+        page.on("request", lambda request: generation_requests.append(request.url) if "/api/generate" in request.url else None)
+        page.goto(application.url, wait_until="domcontentloaded")
+        expect(page.get_by_role("heading", name="Better crops.", exact=False)).to_be_visible()
+        repo = FarmRepository(application.database_path)
+        # The session-level app fixture is shared with M02 browser regression. Clear
+        # only its test-owned temporary database so M03 starts from a known empty state.
+        for existing in repo.list_profiles():
+            repo.delete_profile(existing.id)
+        screenshot(page, SCREENSHOTS_DIR, "overview_english.png")
+        language_to(page, "اردو")
+        expect(page.get_by_role("heading", name="بہتر فصلیں۔", exact=False)).to_be_visible()
+        screenshot(page, SCREENSHOTS_DIR, "overview_urdu.png")
+        language_to(page, "پنجابی")
+        expect(page.get_by_role("heading", name="چنگیاں فصلاں،", exact=False)).to_be_visible()
+        expect(page.get_by_role("radio", name="پنجابی", exact=True)).to_be_checked()
+        expect(page.locator("main.kisan-overview")).to_have_attribute("dir", "rtl")
+        expect(page.locator("main.kisan-overview")).to_have_attribute("lang", "pa")
+        screenshot(page, SCREENSHOTS_DIR, "overview_punjabi.png")
+        page.set_viewport_size({"width": 390, "height": 844})
+        screenshot(page, SCREENSHOTS_DIR, "overview_punjabi_mobile.png")
+        page.set_viewport_size({"width": 1440, "height": 1000})
+    
+        nav_to(page, "فصلاں دی ادلا بدلی")
+        library = page.get_by_text("فصل دی معلومات", exact=True)
+        library.click()
+        for name in ("کنک", "چھولے", "سرہوں", "جھونا", "مکئی", "مونگ"):
+            expect(page.get_by_text(name, exact=False).first).to_be_visible()
+        assert page.locator('[data-testid="stExpander"] bdi[dir="ltr"]').count() > 0
+        expect(page.get_by_text("450–650", exact=False).first).to_be_visible()
+>       expect(page.get_by_text("فصل دی درجہ بندی ہنیں لاگو نئیں۔", exact=True).first).to_be_visible()
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: element(s) not found 
+E       Call log:
+E         - Expect "to_be_visible" get_by_text("فصل دی درجہ بندی ہنیں لاگو نئیں۔", exact=True).first with timeout 5000ms
+E         - waiting for get_by_text("فصل دی درجہ بندی ہنیں لاگو نئیں۔", exact=True).first
+E       
+E       Aria snapshot:
+E       - text: 🌿 Kisan AI کھیتی دی منصوبہ بندی، ہور سوکھی
+E       - paragraph: بولی
+E       - radiogroup "بولی":
+E         - radio "English"
+E         - paragraph: English
+E         - radio "اردو"
+E         - paragraph: اردو
+E         - radio "پنجابی" [checked]
+E         - paragraph: پنجابی
+E       - separator
+E       - radiogroup "صفحے":
+E         - radio "جائزہ"
+E         - paragraph: جائزہ
+E         - radio "فارم پروفائل"
+E         - paragraph: فارم پروفائل
+E         - radio "موسم دی معلومات"
+E         - paragraph: موسم دی معلومات
+E         - radio "فصلاں دی ادلا بدلی" [checked]
+E         - paragraph: فصلاں دی ادلا بدلی
+E         - radio "اے آئی کھیتی مددگار"
+E         - paragraph: اے آئی کھیتی مددگار
+E         - radio "کھیتی دی منصوبہ بندی"
+E         - paragraph: کھیتی دی منصوبہ بندی
+E       - separator
+E       - paragraph: M01–M05 · مقامی کھیتی دی منصوبہ بندی
+E       - banner:
+E         - button "Deploy"
+E         - button
+E       - text: فصلاں دی ادلا بدلی · M05
+E       - heading "اگلی فصل دا منصوبہ" [level=1]:
+E         - text: اگلی فصل دا منصوبہ
+E         - link "Link to heading":
+E           - /url: "#agly-fsl-da-mnswbh"
+E       - paragraph: دستاویزی فصل دی معلومات تے تاریخی موسم دا موازنہ کرو۔ ایہہ فیصلہ سازی دا نمونہ فصل دی موزونیت ثابت نئیں کردا۔
+E       - alert:
+E         - paragraph: کوئی فعال فارم نئیں چنیا۔ فصل دی معلومات والی لائبریری تھلے موجود اے۔
+E       - button "فارم پروفائل کھولو":
+E         - paragraph: فارم پروفائل کھولو
+E       - paragraph: فیصلہ سازی دا نمونہ اے؛ مقامی زرعی مشورے دا بدل نئیں۔
+E       - group:
+E         - text: keyboard_arrow_down
+E         - paragraph: فصل دی معلومات
+E         - paragraph: زرعی معلومات دے ماخذ تے حدواں۔ ایہہ لائبریری فصل دی درجہ بندی نئیں کردی۔
+E         - heading "کنک · wheat" [level=3]:
+E           - text: کنک ·
+E           - code: wheat
+E           - link "Link to heading":
+E             - /url: "#knk-wheat"
+E         - paragraph: "نمونے دا موسم: ربیع"
+E         - paragraph: پنجاب محکمہ زراعت دیاں سفارشاں وچ ہر قسم دا وکھرا وقت اے؛ اپنے علاقے لئی منظور شدہ قسم تے طریقہ ویکھو۔
+E         - paragraph:
+E           - strong: "درج شدہ کاشت وقت:"
+E         - text: ربیع · 01 Nov – 20 Nov
+E         - paragraph: ایہہ وقت درج علاقے/قسم لئی اے؛ مقامی تازہ ہدایت دی تصدیق کرو۔
+E         - paragraph:
+E           - strong: "درجہ حرارت دی معلومات:"
+E           - text: معتبر معلومات دستیاب نئیں
+E         - paragraph:
+E           - strong: "پانی دی معلومات:"
+E           - text: 450–650 mm/total growing period · کل فصل پانی (بارش یا آبپاشی دا اندازہ نئیں)
+E         - paragraph: FAO دا عمومی اندازہ اے؛ پنجاب لئی خاص نئیں، بارش یا آبپاشی دی مقدار نئیں۔
+E         - paragraph:
+E           - strong: "تجربے وچ ناپی گئی فصل دی تبخیر تے تعرق (ET):"
+E           - text: 421 mm/season
+E         - paragraph: Central Punjab Lahore lysimeter; source-specific season and management; not rainfall or irrigation demand
+E         - paragraph:
+E           - strong: "مٹی دی معلومات:"
+E           - text: معتبر معلومات دستیاب نئیں
+E         - paragraph: ایہہ لائبریری فصل دی درجہ بندی نئیں کردی۔
+E         - paragraph: "ماخذ:"
+E         - paragraph:
+E           - 'link "Chapter 3: Crop water needs"':
+E             - /url: https://www.fao.org/4/s2022e/s2022e07.htm
+E         - paragraph:
+E           - link "Triticum aestivum L. — Plants of the World Online":
+E             - /url: https://powo.science.kew.org/taxon/332110-2
+E         - paragraph:
+E           - link "Water Requirements of Major Crops in the Central Punjab":
+E             - /url: https://pcrwr.gov.pk/wp-content/uploads/2020/Water-Management-Reports/Major-Crops-Central-Punjab.pdf
+E         - paragraph:
+E           - link "Wheat — approved varieties, sowing time and recommended areas":
+E             - /url: https://agripunjab.gov.pk/aari-cvwheat
+E         - paragraph: "ثبوت دی قسم: نمونے دی حد, ماخذ نال ثابت, دستیاب نئیں"
+E         - heading "چھولے · chickpea" [level=3]:
+E           - text: چھولے ·
+E           - code: chickpea
+E           - link "Link to heading":
+E             - /url: "#chhwle-chickpea"
+E         - paragraph: "نمونے دا موسم: ربیع"
+E         - paragraph: پنجاب دی ہدایت علاقے، زمین دی نمی تے آبپاشی نال وقت بدل دی اے؛ 2026 دیاں تاریخاں اگلے سال لئی تازہ کرو۔
+E         - paragraph:
+E           - strong: "درج شدہ کاشت وقت:"
+E         - text: ربیع · 15 Oct – 15 Nov
+E         - paragraph: ایہہ وقت درج علاقے/قسم لئی اے؛ مقامی تازہ ہدایت دی تصدیق کرو۔ 2026-10-16
+E         - paragraph:
+E           - strong: "درجہ حرارت دی معلومات:"
+E           - text: معتبر معلومات دستیاب نئیں
+E         - paragraph:
+E           - strong: "پانی دی معلومات:"
+E           - text: معتبر معلومات دستیاب نئیں
+E         - paragraph:
+E           - strong: "مٹی دی معلومات:"
+E           - text: معتبر معلومات دستیاب نئیں
+E         - paragraph: ایہہ لائبریری فصل دی درجہ بندی نئیں کردی۔
+E         - paragraph: "ماخذ:"
+E         - paragraph:
+E           - link "Cicer arietinum L. — Plants of the World Online":
+E             - /url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:486336-1/general-information
+E         - paragraph:
+E           - link "Punjab Agriculture Department chickpea sowing recommendations press release":
+E             - /url: https://www.agripunjab.gov.pk/system/files?file=PR+16102026.pdf#page=1
+E         - paragraph:
+E           - link "Pulses Research Institute achievements":
+E             - /url: https://agripunjab.gov.pk/pulses-achievements
+E         - paragraph: "ثبوت دی قسم: نمونے دی حد, ماخذ نال ثابت, دستیاب نئیں"
+E         - heading "سرہوں · mustard" [level=3]:
+E           - text: سرہوں ·
+E           - code: mustard
+E           - link "Link to heading":
+E             - /url: "#srhwn-mustard"
+E         - paragraph: "نمونے دا موسم: ربیع"
+E         - paragraph: "Application category: Punjab rapeseed-mustard oilseed group. Not a single taxonomic species. Canola cultivars are not assumed interchangeable with mustard cultivars."
+E         - paragraph: ایوب ادارہ رائی تے سرہوں نوں اکٹھا لکھدا اے تے قسم دے حساب نال وقت دیندا اے؛ ایہہ اک قسم یا ہر تھان دا شیڈول نئیں۔
+E         - paragraph:
+E           - strong: "درج شدہ کاشت وقت:"
+E         - text: ربیع · 21 Sep – 15 Oct
+E         - paragraph: ایہہ وقت درج علاقے/قسم لئی اے؛ مقامی تازہ ہدایت دی تصدیق کرو۔
+E         - paragraph:
+E           - strong: "درجہ حرارت دی معلومات:"
+E           - text: معتبر معلومات دستیاب نئیں
+E         - paragraph:
+E           - strong: "پانی دی معلومات:"
+E           - text: معتبر معلومات دستیاب نئیں
+E         - paragraph:
+E           - strong: "مٹی دی معلومات:"
+E           - text: معتبر معلومات دستیاب نئیں
+E         - paragraph: ایہہ لائبریری فصل دی درجہ بندی نئیں کردی۔
+E         - paragraph: "ماخذ:"
+E         - paragraph:
+E           - link "× Brassarda juncea — Plants of the World Online taxonomic record":
+E             - /url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77354001-1/general-information
+E         - paragraph:
+E           - link "Rapeseed & Mustard — approved varieties, sowing time and recommended areas":
+E             - /url: https://agripunjab.gov.pk/aari-cvorirm
+E         - paragraph: "ثبوت دی قسم: نمونے دی حد, ماخذ نال ثابت, دستیاب نئیں"
+E         - heading "جھونا · rice" [level=3]:
+E           - text: جھونا ·
+E           - code: rice
+E           - link "Link to heading":
+E             - /url: "#jhwna-rice"
+E         - paragraph: "نمونے دا موسم: خریف"
+E         - paragraph: پنجاب دی سفارش وچ نرسری تے پنیری دی لَوائی وکھرے مرحلے نیں تے وقت قسم نال بدلدا اے۔
+E         - paragraph:
+E           - strong: "درج شدہ کاشت وقت:"
+E         - text: خریف · 20 May – 07 Jun
+E         - paragraph: ایہہ وقت درج علاقے/قسم لئی اے؛ مقامی تازہ ہدایت دی تصدیق کرو۔ 2025
+E         - paragraph:
+E           - strong: "درجہ حرارت دی معلومات:"
+E           - text: معتبر معلومات دستیاب نئیں
+E         - paragraph:
+E           - strong: "پانی دی معلومات:"
+E           - text: 450–700 mm/total growing period · کل فصل پانی (بارش یا آبپاشی دا اندازہ نئیں)
+E         - paragraph: FAO دا عمومی اندازہ اے؛ پنجاب لئی خاص نئیں، بارش یا آبپاشی دی مقدار نئیں۔
+E         - paragraph:
+E           - strong: "تجربے وچ ناپی گئی فصل دی تبخیر تے تعرق (ET):"
+E           - text: 500 mm/season
+E         - paragraph: Central Punjab Lahore lysimeter; source-specific season and management; not rainfall or irrigation demand
+E         - paragraph:
+E           - strong: "مٹی دی معلومات:"
+E           - text: معتبر معلومات دستیاب نئیں
+E         - paragraph: ایہہ لائبریری فصل دی درجہ بندی نئیں کردی۔
+E         - paragraph: "ماخذ:"
+E         - paragraph:
+E           - 'link "Chapter 3: Crop water needs"':
+E             - /url: https://www.fao.org/4/s2022e/s2022e07.htm
+E         - paragraph:
+E           - link "Oryza sativa L. — Plants of the World Online":
+E             - /url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:316812-2
+E         - paragraph:
+E           - link "Water Requirements of Major Crops in the Central Punjab":
+E             - /url: https://pcrwr.gov.pk/wp-content/uploads/2020/Water-Management-Reports/Major-Crops-Central-Punjab.pdf
+E         - paragraph:
+E           - link "Pulses Research Institute achievements":
+E             - /url: https://agripunjab.gov.pk/pulses-achievements
+E         - paragraph:
+E           - link "Rice — approved varieties, sowing time and recommended areas":
+E             - /url: https://agripunjab.gov.pk/aari-cvrice
+E         - paragraph:
+E           - link "Rice Production Plan 2025":
+E             - /url: https://agripunjab.gov.pk/system/files/Prod%20Plan%20Rice%202025.pdf#page=3
+E         - paragraph: "ثبوت دی قسم: نمونے دی حد, ماخذ نال ثابت, دستیاب نئیں"
+E         - heading "مکئی · maize" [level=3]:
+E           - text: مکئی ·
+E           - code: maize
+E           - link "Link to heading":
+E             - /url: "#mkyy-maize"
+E         - paragraph: "نمونے دا موسم: خریف"
+E         - paragraph: پنجاب وچ مکئی بہار تے خریف دونویں وچ ہُندی اے؛ ایس نمونے وچ صرف خریف امیدوار اے۔ ایہہ بہاری کاشت نوں رد نئیں کردا۔
+E         - paragraph:
+E           - strong: "درج شدہ کاشت وقت:"
+E         - text: خریف · 10 Jul – 10 Aug
+E         - paragraph: ایہہ وقت درج علاقے/قسم لئی اے؛ مقامی تازہ ہدایت دی تصدیق کرو۔
+E         - text: بہار · 15 Jan – 28 Feb
+E         - paragraph: ایہہ وقت درج علاقے/قسم لئی اے؛ مقامی تازہ ہدایت دی تصدیق کرو۔
+E         - paragraph:
+E           - strong: "درجہ حرارت دی معلومات:"
+E           - text: پنجاب دے دستی وچ بیج اُگن دا مناسب درجہ 18–20 °C، دن دے ویلے 25–35 °C تے رات 17–23 °C درج اے۔ 35 °C توں اُتے والی گل عام پیش گوئی حد نئیں۔
+E         - paragraph:
+E           - strong: "پانی دی معلومات:"
+E           - text: 500–800 mm/total growing period · کل فصل پانی (بارش یا آبپاشی دا اندازہ نئیں)
+E         - paragraph: FAO دا عمومی اندازہ اے؛ پنجاب لئی خاص نئیں، بارش یا آبپاشی دی مقدار نئیں۔
+E         - paragraph:
+E           - strong: "تجربے وچ ناپی گئی فصل دی تبخیر تے تعرق (ET):"
+E           - text: 427 local / 486 hybrid mm/season
+E         - paragraph: Local variety studied in 1985; hybrid studied 2015–17; Lahore; not rainfall or irrigation demand
+E         - paragraph:
+E           - strong: "مٹی دی معلومات:"
+E           - text: good internal drainage preferred; poor root-zone drainage is adverse
+E         - paragraph: "pH: 6.0–7.0"
+E         - paragraph: ایہہ لائبریری فصل دی درجہ بندی نئیں کردی۔
+E         - paragraph: "ماخذ:"
+E         - paragraph:
+E           - 'link "Chapter 3: Crop water needs"':
+E             - /url: https://www.fao.org/4/s2022e/s2022e07.htm
+E         - paragraph:
+E           - link "Zea mays L. — Plants of the World Online":
+E             - /url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:426810-1
+E         - paragraph:
+E           - link "Water Requirements of Major Crops in the Central Punjab":
+E             - /url: https://pcrwr.gov.pk/wp-content/uploads/2020/Water-Management-Reports/Major-Crops-Central-Punjab.pdf
+E         - paragraph:
+E           - link "Manual of Maize Cultivation with High Efficiency Irrigation System (HEIS)":
+E             - /url: https://agripunjab.gov.pk/system/files/Maize-Cultivation-with-HEIS.pdf
+E         - paragraph: "ثبوت دی قسم: نمونے دی حد, ماخذ نال ثابت, دستیاب نئیں"
+E         - heading "مونگ · mung_bean" [level=3]:
+E           - text: مونگ ·
+E           - code: mung_bean
+E           - link "Link to heading":
+E             - /url: "#mwng-mung-bean"
+E         - paragraph: "نمونے دا موسم: خریف"
+E         - paragraph: UAF، PARC تے ورلڈ ویجی دے 2018 دستور وچ وسطی تے جنوبی پنجاب لئی وکھرے وقت دتے نیں۔ ایہہ زون پائلٹ ضلعیاں نال پکے طور تے نئیں جوڑے؛ قسم تے تازہ مقامی ہدایت چیک کرو۔
+E         - paragraph:
+E           - strong: "درج شدہ کاشت وقت:"
+E         - text: بہار · 01 Mar – 31 Mar
+E         - paragraph: ایہہ وقت درج علاقے/قسم لئی اے؛ مقامی تازہ ہدایت دی تصدیق کرو۔ Central Punjab · 2018
+E         - text: خریف · 15 May – 15 Jun
+E         - paragraph: ایہہ وقت درج علاقے/قسم لئی اے؛ مقامی تازہ ہدایت دی تصدیق کرو۔ Central Punjab · 2018
+E         - text: بہار · 21 Feb – 15 Mar
+E         - paragraph: ایہہ وقت درج علاقے/قسم لئی اے؛ مقامی تازہ ہدایت دی تصدیق کرو۔ Southern Punjab · 2018
+E         - text: خریف · 15 May – 15 Jun
+E         - paragraph: ایہہ وقت درج علاقے/قسم لئی اے؛ مقامی تازہ ہدایت دی تصدیق کرو۔ Southern Punjab · 2018
+E         - paragraph:
+E           - strong: "درجہ حرارت دی معلومات:"
+E           - text: 25–35 °C
+E         - paragraph:
+E           - strong: "پانی دی معلومات:"
+E           - text: معتبر معلومات دستیاب نئیں
+E         - paragraph:
+E           - strong: "مٹی دی معلومات:"
+E           - text: well-drained loamy to sandy loam preferred
+E         - paragraph: ایہہ لائبریری فصل دی درجہ بندی نئیں کردی۔
+E         - paragraph: "ماخذ:"
+E         - paragraph:
+E           - link "Vigna radiata (L.) R.Wilczek — Plants of the World Online":
+E             - /url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:525492-1
+E         - paragraph:
+E           - link "Mung — approved variety information":
+E             - /url: https://agripunjab.gov.pk/Mung
+E         - paragraph:
+E           - link "Pulses Research Institute achievements":
+E             - /url: https://agripunjab.gov.pk/pulses-achievements
+E         - paragraph:
+E           - link "Mungbean Production Manual":
+E             - /url: https://worldveg.tind.io/record/66217/files/English_mungbean%20production%20manual.pdf
+E         - paragraph: "ثبوت دی قسم: نمونے دی حد, ماخذ نال ثابت, دستیاب نئیں"
+
+tests/e2e/test_m03_knowledge_base.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_m01_overview.py::test_m01_overview_navigation_local_diagnostics_and_urdu[chromium]
+FAILED tests/e2e/test_m03_knowledge_base.py::test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium]
+2 failed, 5 passed in 59.18s

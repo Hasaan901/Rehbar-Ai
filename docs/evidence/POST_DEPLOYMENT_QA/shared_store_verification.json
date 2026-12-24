@@ -1,0 +1,6 @@
+{
+  "isolated_synthetic_database": true,
+  "distinct_browser_contexts": true,
+  "second_session_can_view": true,
+  "second_session_can_delete": true
+}

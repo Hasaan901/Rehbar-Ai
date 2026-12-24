@@ -1,0 +1,6 @@
+Command: <PROJECT_ROOT>/.venv/bin/python -m pytest -q tests --ignore=tests/e2e
+Duration: 0.82s
+
+........................................................................ [ 78%]
+....................                                                     [100%]
+92 passed in 0.60s

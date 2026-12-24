@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "engine_version": "1.0.0",
+  "comparison_id": "rotation_4e2539954622eb91",
+  "input_fingerprint": "4e2539954622eb91385a1e8c0e012d34e7d538a2ec2abf2b9f74a3769ec7a412",
+  "analysis_mode": "hypothetical_scenario",
+  "farm_context": {
+    "district_id": "sheikhupura",
+    "location_mode": "district_default",
+    "acreage": "2",
+    "previous_crop_id": "rice",
+    "previous_crop_other": null,
+    "next_season": "rabi",
+    "irrigation_access": "limited",
+    "soil_texture": "loamy",
+    "soil_ph": null,
+    "seasonal_budget_pkr": 40000
+  },
+  "baseline_crop_id": "wheat",
+  "baseline_status": "in_mvp_scope",
+  "previous_crop_id": "rice",
+  "next_season": "rabi",
+  "climate_context": {
+    "available": true,
+    "dataset_identity": "nasa-power-daily-sheikhupura-2006-2025-2026-12-14",
+    "dataset_checksum": "5560b0a839d9ffa224ab0ea0497e7845e757cd92ee83a877d62e3257946270f8",
+    "selected_location": "sheikhupura",
+    "district_id": "sheikhupura",
+    "location_type": "district_reference",
+    "location_substitution": {
+      "used": false,
+      "from": null,
+      "to": null,
+      "explicitly_selected": false,
+      "limitation_code": null
+    },
+    "period_start": "2006-01-01",
+    "period_end": "2025-12-31",
+    "retrieved_at": "2026-12-14T20:11:44.603504+00:00",
+    "data_source": "NASA POWER",
+    "cache_status": "verified_genuine_snapshot",
+    "historical_coverage_pct": 100.0,
+    "valid_required_days": 7305,
+    "expected_days": 7305,
+    "season_id": "rabi_reporting",
+    "reporting_window": {
+      "season_id": "rabi_reporting",
+      "label": "Rabi reporting window",
+      "start_month": 11,
+      "start_day": 1,
+      "end_month": 4,
+      "end_day": 30,
+      "crosses_year": true,
+      "evidence_status": "prototype_assumption",
+      "applicability_notes": "Descriptive regional reporting period only; not a sourced crop growing period or crop eligibility rule."
+    },
+    "complete_period_count": 19,
+    "historical_precipitation_mean_mm": 121.3063,
+    "historical_temperature_mean_c": 18.7812,
+    "seasonal_summary": {
+      "complete_period_count": 19,
+      "precipitation_total_values_mm": [
+        180.8,
+        88.92,
+        96.83,
+        29.56,
+        62.8,
+        65.73,
+        113.63,
+        99.3,
+        190.17,
+        73.48,
+        97.37,
+        71.78,
+        133.34,
+        303.8,
+        234.18,
+        129.02,
+        127.68,
+        139.76,
+        66.67
+      ],
+      "temperature_mean_values_c": [
+        18.4676,
+        18.8368,
+        19.5849,
+        20.5273,
+        18.5894,
+        18.2903,
+        18.1231,
+        18.1877,
+        17.92,
+        19.6214,
+        20.0878,
+        19.5856,
+        18.0449,
+        17.0601,
+        17.871,
+        19.1882,
+        18.8312,
+        18.1085,
+        19.9167
+      ]
+    },
+    "limitations": [
+      "Descriptive regional reporting window, not crop-specific suitability.",
+      "Gridded climate exposure is not a measurement at every field.",
+      "Historical precipitation and temperature do not generate factor scores."
+    ]
+  },
+  "knowledge_catalog_version": "0b4b73338fc2d8adda54263f21afcf5e654fdaf717f3f0bc5c8deecebce45675",
+  "comparison_policy_version": "1.0.0",
+  "scenario_id": "rotation_demo",
+  "scenario_version": "1.0.0",
+  "candidate_results": [
+    {
+      "crop_id": "wheat",
+      "scope_status": "included_in_mvp_seasonal_scope",
+      "transition": {
+        "previous_crop_id": "rice",
+        "next_crop_id": "wheat",
+        "role": "baseline",
+        "description_code": "PREVIOUS_TO_BASELINE"
+      },
+      "intended_crop_status": "in_mvp_scope",
+      "crop_family": "Poaceae",
+      "crop_scope": null,
+      "cultivation_notes": {
+        "en": "Punjab AARI lists variety-specific sowing periods; choose the current locally recommended variety and production system.",
+        "ur": "محکمہ زراعت پنجاب کی اقسام کی سفارشات مختلف کاشت اوقات بیان کرتی ہیں؛ مقامی طور پر منظور شدہ قسم اور طریقۂ کاشت دیکھیں۔",
+        "pa": "پنجاب محکمہ زراعت دیاں سفارشاں وچ ہر قسم دا وکھرا وقت اے؛ اپنے علاقے لئی منظور شدہ قسم تے طریقہ ویکھو۔"
+      },
+      "growing_windows": [
+        {
+          "window_id": "wheat_aari_variety_example",
+          "season": "rabi",
+          "mvp_eligible": true,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              11,
+              1
+            ],
+            "end": [
+              11,
+              20
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": null,
+          "cross_calendar_year": true,
+          "variety_assumption": "Example windows on the AARI page for Falak 2024 and Arooj 2022; not universal. Harvest period is not asserted.",
+          "source_ids": [
+            "punjab_wheat_aari"
+          ]
+        }
+      ],
+      "documented_evidence": {
+        "identity": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_wheat"
+          ],
+          "support": "Kew accepts Triticum aestivum and classifies it in Poaceae."
+        },
+        "crop_family": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_wheat"
+          ],
+          "support": "Kew classification lists Poaceae."
+        },
+        "mvp_supported_seasons": {
+          "status": "prototype_assumption",
+          "source_ids": [
+            "punjab_wheat_aari"
+          ],
+          "support": "Rabi is this application's restricted candidate season, not a claim of exclusive agronomic season."
+        },
+        "growing_windows": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_wheat_aari"
+          ],
+          "support": "Falak 2024 and Arooj 2022 are listed for 1–20 November; recommendation is variety-specific."
+        },
+        "temperature": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No source-backed crop-stage temperature threshold was established for the local candidate set."
+        },
+        "water": {
+          "status": "sourced",
+          "source_ids": [
+            "fao_water_needs",
+            "pcrwr_central_punjab_water_2018"
+          ],
+          "support": "FAO Chapter 3 Table 14 indicates 450–650 mm per total growing period for Barley/Oats/Wheat. FAO labels the table values rough estimates. This is not effective rainfall or irrigation requirement; global guidance is not Punjab-calibrated. PCRWR 2018 also reports 421 mm measured total ET in its Lahore lysimeter study; it is not effective rainfall or irrigation requirement and is kept as a separate experimental reference."
+        },
+        "soil": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No verified soil preference or hard restriction encoded."
+        },
+        "rotation": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No applicable pairwise rule identified."
+        }
+      },
+      "factor_assessments": {
+        "climate": {
+          "factor_id": "climate",
+          "original_weight": 30.0,
+          "score": 68.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "support": "No source-backed crop-stage temperature threshold was established for the local candidate set.",
+          "computational_use_allowed": false,
+          "computational_use": "none; descriptive source display only",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_wheat_climate"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "water": {
+          "factor_id": "water",
+          "original_weight": 25.0,
+          "score": 64.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "sourced",
+          "source_ids": [
+            "fao_water_needs",
+            "pcrwr_central_punjab_water_2018"
+          ],
+          "support": "FAO Chapter 3 Table 14 indicates 450–650 mm per total growing period for Barley/Oats/Wheat. FAO labels the table values rough estimates. This is not effective rainfall or irrigation requirement; global guidance is not Punjab-calibrated. PCRWR 2018 also reports 421 mm measured total ET in its Lahore lysimeter study; it is not effective rainfall or irrigation requirement and is kept as a separate experimental reference.",
+          "computational_use_allowed": false,
+          "computational_use": "none for candidate scoring; global/source numbers may be shown descriptively",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_wheat_water"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "soil": {
+          "factor_id": "soil",
+          "original_weight": 20.0,
+          "score": 70.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "support": "No verified soil preference or hard restriction encoded.",
+          "computational_use_allowed": false,
+          "computational_use": "preference display only; no exclusion/scoring",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_wheat_soil"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "rotation": {
+          "factor_id": "rotation",
+          "original_weight": 10.0,
+          "score": 65.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "support": "No applicable pairwise rule identified.",
+          "computational_use_allowed": false,
+          "computational_use": "descriptive considerations only",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_wheat_rotation"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "profitability": {
+          "factor_id": "profitability",
+          "original_weight": 15.0,
+          "score": null,
+          "score_status": "unavailable",
+          "provenance_type": "unavailable",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "reason_codes": [
+            "ECONOMIC_ASSESSMENT_PENDING"
+          ],
+          "limitations": [
+            "Crop costs, revenue and profits belong to M06 and are not estimated in M05."
+          ]
+        }
+      },
+      "rotation_considerations": [],
+      "warnings": [],
+      "limitations": [
+        "Seasonal inclusion describes application scope only, not agronomic suitability.",
+        "Descriptive source statements are not converted into numerical scores."
+      ],
+      "scenario_index": 66.94117647058823,
+      "weighted_contributions": {
+        "climate": 20.4,
+        "water": 16.0,
+        "soil": 14.0,
+        "rotation": 6.5
+      }
+    },
+    {
+      "crop_id": "chickpea",
+      "scope_status": "included_in_mvp_seasonal_scope",
+      "transition": {
+        "previous_crop_id": "rice",
+        "next_crop_id": "chickpea",
+        "role": "alternative",
+        "description_code": "PREVIOUS_TO_ALTERNATIVE"
+      },
+      "intended_crop_status": "in_mvp_scope",
+      "crop_family": "Fabaceae",
+      "crop_scope": null,
+      "cultivation_notes": {
+        "en": "The Punjab advisory gives different sowing windows by region and soil/irrigation context; its 2026 dates should be refreshed for later seasons.",
+        "ur": "پنجاب کی ہدایت میں علاقے، زمین کی نمی اور آبپاشی کے مطابق وقت مختلف ہے؛ 2026 کی تاریخیں اگلے برس کے لیے تازہ کی جائیں۔",
+        "pa": "پنجاب دی ہدایت علاقے، زمین دی نمی تے آبپاشی نال وقت بدل دی اے؛ 2026 دیاں تاریخاں اگلے سال لئی تازہ کرو۔"
+      },
+      "growing_windows": [
+        {
+          "window_id": "chickpea_punjab_2026_faisalabad_bahawalpur",
+          "season": "rabi",
+          "mvp_eligible": true,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              10,
+              15
+            ],
+            "end": [
+              11,
+              15
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": null,
+          "cross_calendar_year": true,
+          "variety_assumption": "Regional advisory for Faisalabad, Bahawalpur and other named central/southern Punjab districts; not verified for Sheikhupura. Advisory dated 2026-10-16.",
+          "source_ids": [
+            "punjab_chickpea_advisory_2026"
+          ]
+        }
+      ],
+      "documented_evidence": {
+        "identity": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_chickpea"
+          ],
+          "support": "Kew accepts Cicer arietinum."
+        },
+        "crop_family": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_chickpea"
+          ],
+          "support": "Kew classification lists Fabaceae."
+        },
+        "mvp_supported_seasons": {
+          "status": "prototype_assumption",
+          "source_ids": [
+            "punjab_chickpea_advisory_2026"
+          ],
+          "support": "Rabi is the restricted MVP season; it is not a universal season claim."
+        },
+        "growing_windows": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_chickpea_advisory_2026"
+          ],
+          "support": "The 2026 Punjab release gives 15 October–15 November for Faisalabad, Bahawalpur and named central/southern districts."
+        },
+        "temperature": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No local crop-stage threshold encoded."
+        },
+        "water": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No Punjab-specific water quantity encoded."
+        },
+        "soil": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No verified soil suitability range encoded."
+        },
+        "rotation": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_pulses_achievements"
+          ],
+          "support": "The institute mentions chickpea intercropping with September-sown sugarcane; that does not establish a rule for candidate crop sequences."
+        }
+      },
+      "factor_assessments": {
+        "climate": {
+          "factor_id": "climate",
+          "original_weight": 30.0,
+          "score": 70.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "support": "No local crop-stage threshold encoded.",
+          "computational_use_allowed": false,
+          "computational_use": "none; descriptive source display only",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_chickpea_climate"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "water": {
+          "factor_id": "water",
+          "original_weight": 25.0,
+          "score": 72.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "support": "No Punjab-specific water quantity encoded.",
+          "computational_use_allowed": false,
+          "computational_use": "none for candidate scoring; global/source numbers may be shown descriptively",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_chickpea_water"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "soil": {
+          "factor_id": "soil",
+          "original_weight": 20.0,
+          "score": 65.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "support": "No verified soil suitability range encoded.",
+          "computational_use_allowed": false,
+          "computational_use": "preference display only; no exclusion/scoring",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_chickpea_soil"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "rotation": {
+          "factor_id": "rotation",
+          "original_weight": 10.0,
+          "score": 70.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "sourced",
+          "source_ids": [
+            "punjab_pulses_achievements"
+          ],
+          "support": "The institute mentions chickpea intercropping with September-sown sugarcane; that does not establish a rule for candidate crop sequences.",
+          "computational_use_allowed": false,
+          "computational_use": "descriptive considerations only",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_chickpea_rotation"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "profitability": {
+          "factor_id": "profitability",
+          "original_weight": 15.0,
+          "score": null,
+          "score_status": "unavailable",
+          "provenance_type": "unavailable",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "reason_codes": [
+            "ECONOMIC_ASSESSMENT_PENDING"
+          ],
+          "limitations": [
+            "Crop costs, revenue and profits belong to M06 and are not estimated in M05."
+          ]
+        }
+      },
+      "rotation_considerations": [],
+      "warnings": [],
+      "limitations": [
+        "Seasonal inclusion describes application scope only, not agronomic suitability.",
+        "Descriptive source statements are not converted into numerical scores."
+      ],
+      "scenario_index": 69.41176470588235,
+      "weighted_contributions": {
+        "climate": 21.0,
+        "water": 18.0,
+        "soil": 13.0,
+        "rotation": 7.0
+      }
+    },
+    {
+      "crop_id": "mustard",
+      "scope_status": "included_in_mvp_seasonal_scope",
+      "transition": {
+        "previous_crop_id": "rice",
+        "next_crop_id": "mustard",
+        "role": "alternative",
+        "description_code": "PREVIOUS_TO_ALTERNATIVE"
+      },
+      "intended_crop_status": "in_mvp_scope",
+      "crop_family": "Brassicaceae",
+      "crop_scope": "Application category: Punjab rapeseed-mustard oilseed group. Not a single taxonomic species. Canola cultivars are not assumed interchangeable with mustard cultivars.",
+      "cultivation_notes": {
+        "en": "Punjab's AARI groups rapeseed and mustard and lists cultivar-specific windows; this application label does not imply one species or universal schedule.",
+        "ur": "ایوب زرعی تحقیقی ادارہ رائی اور سرسوں کو اکٹھا درج کرتا ہے اور قسم کے مطابق وقت دیتا ہے؛ یہ ایک ہی قسم یا عمومی شیڈول کی ضمانت نہیں۔",
+        "pa": "ایوب ادارہ رائی تے سرہوں نوں اکٹھا لکھدا اے تے قسم دے حساب نال وقت دیندا اے؛ ایہہ اک قسم یا ہر تھان دا شیڈول نئیں۔"
+      },
+      "growing_windows": [
+        {
+          "window_id": "mustard_faisalabad_mustard_aari_example",
+          "season": "rabi",
+          "mvp_eligible": true,
+          "activity": "sowing",
+          "sowing": {
+            "start": [
+              9,
+              21
+            ],
+            "end": [
+              10,
+              15
+            ]
+          },
+          "harvest": null,
+          "typical_duration_days": null,
+          "cross_calendar_year": true,
+          "variety_assumption": "AARI table separately names Faisalabad mustard, 2021, 21 September–15 October, irrigated and rainfed Punjab. Scientific species is not specified in the page; this record remains within grouped rapeseed-mustard scope. No harvest date inferred.",
+          "source_ids": [
+            "punjab_mustard_aari"
+          ]
+        }
+      ],
+      "documented_evidence": {
+        "identity": {
+          "status": "unavailable",
+          "source_ids": [
+            "kew_taxonomy_mustard"
+          ],
+          "support": "The Punjab crop category groups rapeseed and mustard cultivars; Kew treats the historically used Brassica juncea name as a synonym under a 2024 taxonomic treatment. A single exact species identity for the grouped crop record is therefore not asserted."
+        },
+        "crop_family": {
+          "status": "sourced",
+          "source_ids": [
+            "kew_taxonomy_mustard"
+          ],
+          "support": "Kew places the accepted Brassarda juncea hybrid record in Brassicaceae; Punjab cultivar grouping may encompass more than one species."
+        },
+        "mvp_supported_seasons": {
+          "status": "prototype_assumption",
+          "source_ids": [
+            "punjab_mustard_aari"
+          ],
+          "support": "Rabi is the application's restricted candidate season."
+        },
+        "growing_windows": {
+          "status": "sourced",
+          "source_ids": [
+            "punjab_mustard_aari"
+          ],
+          "support": "AARI grouped rapeseed/mustard table has a distinct Faisalabad mustard row dated 2021, with 21 September–15 October; species-level identity is not supplied. TM canola values are not used as generic mustard values."
+        },
+        "temperature": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No suitable locally applicable stage-specific range selected; cluster report qualitative observations are not thresholds."
+        },
+        "water": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No Punjab-specific water amount encoded."
+        },
+        "soil": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No verified soil suitability range encoded."
+        },
+        "rotation": {
+          "status": "unavailable",
+          "source_ids": [],
+          "support": "No candidate-pair evidence established."
+        }
+      },
+      "factor_assessments": {
+        "climate": {
+          "factor_id": "climate",
+          "original_weight": 30.0,
+          "score": 60.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "support": "No suitable locally applicable stage-specific range selected; cluster report qualitative observations are not thresholds.",
+          "computational_use_allowed": false,
+          "computational_use": "none; descriptive source display only",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_mustard_climate"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "water": {
+          "factor_id": "water",
+          "original_weight": 25.0,
+          "score": 62.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "support": "No Punjab-specific water amount encoded.",
+          "computational_use_allowed": false,
+          "computational_use": "none for candidate scoring; global/source numbers may be shown descriptively",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_mustard_water"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "soil": {
+          "factor_id": "soil",
+          "original_weight": 20.0,
+          "score": 68.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "support": "No verified soil suitability range encoded.",
+          "computational_use_allowed": false,
+          "computational_use": "preference display only; no exclusion/scoring",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_mustard_soil"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "rotation": {
+          "factor_id": "rotation",
+          "original_weight": 10.0,
+          "score": 58.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "support": "No candidate-pair evidence established.",
+          "computational_use_allowed": false,
+          "computational_use": "descriptive considerations only",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ],
+          "limitations": [
+            "Synthetic values do not represent validated crop performance or suitability.",
+            "The preferences are not derived from the agricultural catalog or historical climate data.",
+            "Profitability is not included and remains pending M06.",
+            "The numerical leader, if any, is conditional on these assumptions only."
+          ],
+          "assumption_ids": [
+            "demo_mustard_rotation"
+          ],
+          "scenario_id": "rotation_demo",
+          "scenario_version": "1.0.0",
+          "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values."
+        },
+        "profitability": {
+          "factor_id": "profitability",
+          "original_weight": 15.0,
+          "score": null,
+          "score_status": "unavailable",
+          "provenance_type": "unavailable",
+          "evidence_status": "unavailable",
+          "source_ids": [],
+          "reason_codes": [
+            "ECONOMIC_ASSESSMENT_PENDING"
+          ],
+          "limitations": [
+            "Crop costs, revenue and profits belong to M06 and are not estimated in M05."
+          ]
+        }
+      },
+      "rotation_considerations": [],
+      "warnings": [],
+      "limitations": [
+        "Seasonal inclusion describes application scope only, not agronomic suitability.",
+        "Descriptive source statements are not converted into numerical scores."
+      ],
+      "scenario_index": 62.23529411764706,
+      "weighted_contributions": {
+        "climate": 18.0,
+        "water": 15.5,
+        "soil": 13.6,
+        "rotation": 5.8
+      }
+    }
+  ],
+  "scope_exclusions": [
+    {
+      "crop_id": "rice",
+      "scope_status": "outside_current_mvp_seasonal_scope",
+      "reason_code": "APPLICATION_SCOPE_ONLY",
+      "agronomic_unsuitability": false
+    },
+    {
+      "crop_id": "maize",
+      "scope_status": "outside_current_mvp_seasonal_scope",
+      "reason_code": "APPLICATION_SCOPE_ONLY",
+      "agronomic_unsuitability": false
+    },
+    {
+      "crop_id": "mung_bean",
+      "scope_status": "outside_current_mvp_seasonal_scope",
+      "reason_code": "APPLICATION_SCOPE_ONLY",
+      "agronomic_unsuitability": false
+    }
+  ],
+  "comparable_factor_ids": [
+    "climate",
+    "water",
+    "soil",
+    "rotation"
+  ],
+  "weights": {
+    "climate": 30.0,
+    "water": 25.0,
+    "soil": 20.0,
+    "profitability": 15.0,
+    "rotation": 10.0
+  },
+  "evaluated_weight_coverage": 85.0,
+  "sourced_computational_coverage": 0,
+  "hypothetical_coverage": 85.0,
+  "ranking_status": "no_clear_scenario_leader",
+  "ordered_candidates": [
+    "chickpea",
+    "wheat",
+    "mustard"
+  ],
+  "scenario_leader": null,
+  "tied_candidates": [
+    "chickpea",
+    "wheat"
+  ],
+  "sensitivity_report": {
+    "evaluated_perturbation_count": 24,
+    "perturbation_points": 10.0,
+    "leader_stable_under_tested_perturbations": false,
+    "sensitive": true,
+    "rank_changes": [
+      {
+        "crop_id": "chickpea",
+        "factor_id": "climate",
+        "delta": 10.0,
+        "leader_after_perturbation": "chickpea"
+      },
+      {
+        "crop_id": "chickpea",
+        "factor_id": "water",
+        "delta": 10.0,
+        "leader_after_perturbation": "chickpea"
+      },
+      {
+        "crop_id": "wheat",
+        "factor_id": "climate",
+        "delta": -10.0,
+        "leader_after_perturbation": "chickpea"
+      },
+      {
+        "crop_id": "wheat",
+        "factor_id": "water",
+        "delta": -10.0,
+        "leader_after_perturbation": "chickpea"
+      }
+    ],
+    "limitations": "One-at-a-time bounded tests only; no probabilistic or exhaustive joint uncertainty analysis.",
+    "near_tie_margin_index_points": 5.0
+  },
+  "blocking_reason_codes": [],
+  "warning_codes": [
+    "ECONOMIC_ASSESSMENT_PENDING",
+    "HIGH_SCENARIO_SENSITIVITY",
+    "NO_CLEAR_SCENARIO_LEADER"
+  ],
+  "evidence_references": [
+    "fao_water_needs",
+    "pcrwr_central_punjab_water_2018",
+    "punjab_pulses_achievements"
+  ],
+  "assumption_references": [
+    "demo_chickpea_climate",
+    "demo_chickpea_rotation",
+    "demo_chickpea_soil",
+    "demo_chickpea_water",
+    "demo_mustard_climate",
+    "demo_mustard_rotation",
+    "demo_mustard_soil",
+    "demo_mustard_water",
+    "demo_wheat_climate",
+    "demo_wheat_rotation",
+    "demo_wheat_soil",
+    "demo_wheat_water"
+  ],
+  "limitations": [
+    "MVP seasonal inclusion is not a crop suitability determination.",
+    "Historical climate is descriptive exposure and is not used as a crop-fit score.",
+    "Hypothetical scores are preferences for arithmetic demonstration, not agronomic evidence.",
+    "Profitability remains unavailable pending M06."
+  ]
+}

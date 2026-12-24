@@ -1,0 +1,19 @@
+{
+  "standalone_exploration": true,
+  "districts": [
+    {
+      "district_id": "faisalabad",
+      "coordinates": "31.41808, 73.07757",
+      "mean_complete_year_precipitation_mm": 505.2
+    },
+    {
+      "district_id": "bahawalpur",
+      "coordinates": "29.39780, 71.67520",
+      "mean_complete_year_precipitation_mm": 232.1
+    }
+  ],
+  "rabi_complete_seasons": 19,
+  "kharif_complete_seasons": 20,
+  "offline_and_language_state_preserved": true,
+  "provider_requests_during_offline_chart_season_and_language_actions": 0
+}

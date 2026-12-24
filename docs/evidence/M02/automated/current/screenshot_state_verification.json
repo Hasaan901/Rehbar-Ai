@@ -1,0 +1,11 @@
+{
+  "no_active_farm": {
+    "guidance_visible": true,
+    "active_farm_displayed": false,
+    "sha256": "7ea5d7bb686701f6ea0e8a1c71adb5fcd734f53a4399a4b261b8a8f802317641"
+  },
+  "incomplete_inputs": {
+    "guidance_visible": true,
+    "sha256": "86f29a5e97f94653d32c5f78620630696331ad48cab35d9ae80b707f28f4538f"
+  }
+}

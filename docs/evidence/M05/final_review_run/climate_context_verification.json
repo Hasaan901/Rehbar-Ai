@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "cache_status": "verified_genuine_snapshot",
+  "dataset_identity": "nasa-power-daily-sheikhupura-2006-2025-2026-12-14",
+  "dataset_checksum": "5560b0a839d9ffa224ab0ea0497e7845e757cd92ee83a877d62e3257946270f8",
+  "coverage_pct": 100.0,
+  "complete_reporting_periods": 19,
+  "network_requests": 0,
+  "climate_score_generated": false,
+  "period_is_descriptive_only": true
+}

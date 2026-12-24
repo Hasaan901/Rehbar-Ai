@@ -1,0 +1,13 @@
+{
+  "archive": "/Users/hasaanahmed/Downloads/Kisan_AI_M10_Final_Release_20261218T104140Z.zip",
+  "size_bytes": 3057138,
+  "entries": 213,
+  "payload_inventory_entries": 212,
+  "sha256": "ed4bf9d96bef550a634016a476cdcb739b7c48fc269b3f45c1249916978fe006",
+  "detached_checksum_matches": true,
+  "crc": "PASS",
+  "inventory": "PASS",
+  "source_blob_count": 179,
+  "forbidden_paths": [],
+  "credential_or_machine_path_scan": []
+}

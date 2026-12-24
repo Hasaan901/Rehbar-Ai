@@ -1,0 +1,23 @@
+[
+  {
+    "district": "sheikhupura",
+    "verified": true,
+    "records": 7305,
+    "first": "2006-01-01",
+    "last": "2025-12-31"
+  },
+  {
+    "district": "faisalabad",
+    "verified": true,
+    "records": 7305,
+    "first": "2006-01-01",
+    "last": "2025-12-31"
+  },
+  {
+    "district": "bahawalpur",
+    "verified": true,
+    "records": 7305,
+    "first": "2006-01-01",
+    "last": "2025-12-31"
+  }
+]

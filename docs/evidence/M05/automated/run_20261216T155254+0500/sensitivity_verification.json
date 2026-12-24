@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "sensitivity": {
+    "evaluated_perturbation_count": 24,
+    "perturbation_points": 10.0,
+    "leader_stable_under_tested_perturbations": false,
+    "sensitive": true,
+    "rank_changes": [
+      {
+        "crop_id": "chickpea",
+        "factor_id": "climate",
+        "delta": 10.0,
+        "leader_after_perturbation": "chickpea"
+      },
+      {
+        "crop_id": "chickpea",
+        "factor_id": "water",
+        "delta": 10.0,
+        "leader_after_perturbation": "chickpea"
+      },
+      {
+        "crop_id": "wheat",
+        "factor_id": "climate",
+        "delta": -10.0,
+        "leader_after_perturbation": "chickpea"
+      },
+      {
+        "crop_id": "wheat",
+        "factor_id": "water",
+        "delta": -10.0,
+        "leader_after_perturbation": "chickpea"
+      }
+    ],
+    "limitations": "One-at-a-time bounded tests only; no probabilistic or exhaustive joint uncertainty analysis.",
+    "near_tie_margin_index_points": 5.0
+  },
+  "leader_is_not_definitive_advice": true
+}

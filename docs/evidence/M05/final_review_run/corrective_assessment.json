@@ -1,0 +1,116 @@
+[
+  {
+    "id": "R1-AC01",
+    "criterion": "Zero complete periods block ranking.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_rotation_engine.py::test_engine_rejects_insufficient_climate_context"
+  },
+  {
+    "id": "R1-AC02",
+    "criterion": "Climate sufficiency policy enforced.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_rotation_engine.py::test_engine_rejects_insufficient_climate_context; tests/test_rotation_service.py::test_climate_validator_blocks_insufficient_wrong_season_and_identity"
+  },
+  {
+    "id": "R1-AC03",
+    "criterion": "Reporting-window mismatches rejected.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_rotation_engine.py::test_engine_rejects_insufficient_climate_context; tests/test_m05_r2_verification.py::test_valid_control_ranks; tests/test_m05_r2_verification.py::test_wrong_reporting_dates_block_ranking; tests/test_m05_r2_verification.py::test_nonhex_checksum_blocks_ranking"
+  },
+  {
+    "id": "R1-AC04",
+    "criterion": "Location identity and explicit substitution validated.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_rotation_engine.py::test_direct_engine_custom_location_identity; tests/test_rotation_service.py::test_custom_coordinates_never_silently_substitute_district_and_opt_in_is_explicit"
+  },
+  {
+    "id": "R1-AC05",
+    "criterion": "Joint valid observation coverage calculated.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_rotation_service.py::test_joint_coverage_value_not_individual_minimum"
+  },
+  {
+    "id": "R1-AC06",
+    "criterion": "Changed climate invalidates results.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_app.py::test_climate_cache_change_invalidates_comparison"
+  },
+  {
+    "id": "R1-AC07",
+    "criterion": "Changed knowledge and policy invalidate results.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_app.py::test_knowledge_change_invalidates_comparison; tests/test_app.py::test_policy_change_invalidates_comparison"
+  },
+  {
+    "id": "R1-AC08",
+    "criterion": "Effective policy parameters included in fingerprint.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_app.py::test_engine_ui_dependency_fingerprint_consistency; tests/test_app.py::test_policy_change_invalidates_comparison"
+  },
+  {
+    "id": "R1-AC09",
+    "criterion": "Sensitive, tied, near-tied and stale results have no accepted leader.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_rotation_engine.py::test_near_tie_is_not_presented_as_a_clear_winner; tests/test_rotation_engine.py::test_sensitivity_clears_accepted_leader; tests/test_app.py::test_stale_comparison_does_not_expose_leader"
+  },
+  {
+    "id": "R1-AC10",
+    "criterion": "Invalid assumptions and policies rejected.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_rotation_engine.py::test_invalid_policy_rejected_at_file_and_engine_boundaries; tests/test_rotation_engine.py::test_invalid_scenario_scores_are_rejected; tests/test_rotation_engine.py::test_malformed_assumption_metadata_rejected; tests/test_rotation_engine.py::test_duplicate_assignment_outside_season_rejected; tests/test_rotation_engine.py::test_zero_weight_denominator_abstains_even_with_zero_minimum"
+  },
+  {
+    "id": "R1-AC11",
+    "criterion": "Evidence-first facts and next actions shown.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_app.py::test_completed_evidence_first_shows_candidate_facts_and_next_actions"
+  },
+  {
+    "id": "R1-AC12",
+    "criterion": "Corrective warnings localized.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_translation_completeness.py::test_m05_localized_decision_messages_are_distinct_and_complete; tests/test_app.py::test_m05_localized_evidence_and_location_labels"
+  },
+  {
+    "id": "R1-AC13",
+    "criterion": "Public export protects private information.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_rotation_service.py::test_public_export_rejects_nested_and_free_text_identity; tests/test_rotation_service.py::test_public_export_rejects_invalid_numeric_values; tests/test_rotation_service.py::test_public_export_does_not_revive_stale_leader; tests/test_m05_r2_verification.py::test_legacy_public_export_cannot_leak"
+  },
+  {
+    "id": "R1-AC14",
+    "criterion": "Required browser captures demonstrate tested states.",
+    "result": "PASS",
+    "evidence": "browser_junit.xml: both M05 browser tests; required screenshot inventory; independent visual review remains necessary."
+  },
+  {
+    "id": "R1-AC15",
+    "criterion": "Original weights and arithmetic preserved.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_rotation_engine.py::test_central_weights_are_exact_and_policy_limits_are_explicit; tests/test_rotation_engine.py::test_mixed_hypothetical_provenance_preserves_common_denominator_and_export"
+  },
+  {
+    "id": "R1-AC16",
+    "criterion": "Nine historical files unchanged.",
+    "result": "PASS",
+    "evidence": "snapshot_preservation_hashes.json (nine pinned hashes)"
+  },
+  {
+    "id": "R1-AC17",
+    "criterion": "Complete target-device regression passes.",
+    "result": "FAIL",
+    "evidence": "pytest_results.txt, browser_test_results.txt, environment.json"
+  },
+  {
+    "id": "R1-AC18",
+    "criterion": "No external climate or Ollama requests during comparison.",
+    "result": "PASS",
+    "evidence": "backend_junit.xml: tests/test_rotation_service.py::test_comparison_offline_network_and_ollama_audit"
+  },
+  {
+    "id": "R1-AC19",
+    "criterion": "No later module introduced.",
+    "result": "FAIL",
+    "evidence": "backend_junit.xml: tests/test_m05_runtime_scope.py::test_m05_runtime_scope_against_m04"
+  }
+]

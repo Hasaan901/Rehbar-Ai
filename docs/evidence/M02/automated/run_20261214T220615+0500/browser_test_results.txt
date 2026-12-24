@@ -1,0 +1,220 @@
+Command: <PROJECT_ROOT>/.venv/bin/python -m pytest -q tests/e2e --browser chromium --tracing retain-on-failure
+Duration: 13.08s
+
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+______ test_m01_overview_navigation_local_diagnostics_and_urdu[chromium] _______
+
+page = <Page url='http://127.0.0.1:59027/'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x10afef380>
+
+    def test_m01_overview_navigation_local_diagnostics_and_urdu(page, application):
+        page.goto(application.url, wait_until="domcontentloaded")
+        expect(page.get_by_role("heading", name="Better crops.", exact=False)).to_be_visible(timeout=30_000)
+        expect(page.locator(".status-card")).to_have_count(4)
+        for district in ("Sheikhupura", "Faisalabad", "Bahawalpur"):
+            expect(page.get_by_text(district, exact=False).first).to_be_visible()
+        expect(page.get_by_text("Ollama is unavailable", exact=False)).to_be_visible(timeout=10_000)
+        screenshot(page, SCREENSHOTS_DIR, "overview_english.png", full_page=True)
+        readiness = page.get_by_role("heading", name="System readiness")
+        readiness.scroll_into_view_if_needed()
+        screenshot(page, SCREENSHOTS_DIR, "overview_diagnostics.png", full_page=False)
+    
+        english_pages = (
+            ("Overview", "Better crops."), ("Farm Profile", "Your farm profile"),
+            ("Climate Intelligence", "Climate, with context"), ("Crop Rotation", "Explore resilient rotations"),
+            ("AI Farm Assistant", "Understand the numbers"), ("Planning Dashboard", "Plan with a complete picture"),
+        )
+        for nav_name, page_heading in english_pages:
+            nav_to(page, nav_name)
+            expect(page.get_by_role("heading", name=page_heading, exact=False)).to_be_visible()
+    
+        # A genuine language toggle while Farm Profile is selected must retain the page ID.
+        nav_to(page, "Farm Profile")
+        language_to(page, "اردو")
+        nav_to(page, "فارم پروفائل")
+        expect(page.get_by_role("heading", name="آپ کا فارم پروفائل", exact=False)).to_be_visible()
+    
+        nav_to(page, "جائزہ")
+        overview = page.locator("main.kisan-overview")
+        expect(overview).to_have_attribute("dir", "rtl")
+        expect(overview.get_by_text("شیخوپورہ", exact=False)).to_be_visible()
+        screenshot(page, SCREENSHOTS_DIR, "overview_urdu.png", full_page=True)
+        expect_no_horizontal_overflow(page)
+        heading_box = overview.get_by_role("heading", name="بہتر فصلیں۔", exact=False).bounding_box()
+        assert heading_box and heading_box["x"] + heading_box["width"] <= page.locator("body").evaluate("el => el.clientWidth") + 1
+        assert overview.get_by_role("heading", name="بہتر فصلیں۔", exact=False).evaluate(
+            "el => getComputedStyle(el).textAlign"
+        ) == "right"
+    
+        language_to(page, "English")
+        nav_to(page, "Overview")
+        # Inspect all six stable destinations after switching back too.
+        for nav_name, _ in english_pages:
+>           expect(page.get_by_role("radio", name=nav_name, exact=True)).to_be_visible()
+E           AssertionError: Locator expected to be visible
+E           Actual value: hidden 
+E           Call log:
+E             - Expect "to_be_visible" get_by_role("radio", name="Overview", exact=True) with timeout 5000ms
+E             - waiting for get_by_role("radio", name="Overview", exact=True)
+E               14 × locator resolved to <input name="" checked value="0" tabindex="0" type="radio" class="st-be st-bf st-an st-b2 st-ap st-b4 st-bg st-bh st-bi st-aq st-bj st-bk"/>
+E                  - unexpected value "hidden"
+E           
+E           Aria snapshot:
+E           - button "keyboard_double_arrow_left"
+E           - text: 🌿 Kisan AI Farm planning, made clearer
+E           - paragraph: Language
+E           - radiogroup "Language":
+E             - radio "English" [checked]
+E             - paragraph: English
+E             - radio "اردو"
+E             - paragraph: اردو
+E           - separator
+E           - radiogroup "Navigation":
+E             - radio "Overview" [checked]
+E             - paragraph: Overview
+E             - radio "Farm Profile"
+E             - paragraph: Farm Profile
+E             - radio "Climate Intelligence"
+E             - paragraph: Climate Intelligence
+E             - radio "Crop Rotation"
+E             - paragraph: Crop Rotation
+E             - radio "AI Farm Assistant"
+E             - paragraph: AI Farm Assistant
+E             - radio "Planning Dashboard"
+E             - paragraph: Planning Dashboard
+E           - separator
+E           - paragraph: M02 · Farm profiles
+E           - banner:
+E             - button "Deploy"
+E             - button
+E           - main:
+E             - region:
+E               - text: CLIMATE INFORMED FARMING
+E               - heading "Better crops. Better decisions." [level=1]:
+E                 - text: Better crops. Better decisions.
+E                 - link "Link to heading":
+E                   - /url: "#bhtr-fslyn-bhtr-fysle"
+E               - paragraph: A farmer-first decision-support prototype for exploring resilient crop planning across Punjab.
+E               - text: Hackathon prototype · In active development
+E             - region:
+E               - heading "Planned project coverage" [level=2]:
+E                 - text: Planned project coverage
+E                 - link "Link to heading":
+E                   - /url: "#mnswbe-ka-mjwzh-dayr-kar"
+E               - article: Pilot districts 3
+E               - article: Historical climate years 20
+E               - article: Planned crops 6
+E               - paragraph: "Pilot districts: Sheikhupura · Faisalabad · Bahawalpur · 2006–2025 · Planned module"
+E             - region:
+E               - heading "A clearer view of what comes next" [level=2]:
+E                 - text: A clearer view of what comes next
+E                 - link "Link to heading":
+E                   - /url: "#agle-mrahl-ky-wadh-jhlk"
+E               - paragraph: One connected workspace for climate context, farm conditions and practical planning.
+E               - article:
+E                 - heading "Climate intelligence" [level=3]:
+E                   - text: Climate intelligence
+E                   - link "Link to heading":
+E                     - /url: "#mwsmyaty-melwmat"
+E                 - paragraph: Explore validated historical climate patterns for pilot districts.
+E               - article:
+E                 - heading "Crop rotation planning" [level=3]:
+E                   - text: Crop rotation planning
+E                   - link "Link to heading":
+E                     - /url: "#fslwn-ky-grdsh-ky-mnswbh-bndy"
+E                 - paragraph: Compare feasible rotation options using transparent constraints.
+E               - article:
+E                 - heading "Local AI explanations" [level=3]:
+E                   - text: Local AI explanations
+E                   - link "Link to heading":
+E                     - /url: "#mqamy-ae-ayy-wdaht"
+E                 - paragraph: A locally hosted model will explain calculated results in English or Urdu.
+E             - region:
+E               - heading "System readiness" [level=2]:
+E                 - text: System readiness
+E                 - link "Link to heading":
+E                   - /url: "#sstm-ky-tyary"
+E               - paragraph: Live checks from this device. No climate data or farm records are shown here.
+E               - article:
+E                 - heading "Local database" [level=3]:
+E                   - text: Local database
+E                   - link "Link to heading":
+E                     - /url: "#mqamy-dytabys"
+E                 - text: Available
+E                 - paragraph: SQLite is ready (schema 2).
+E               - article:
+E                 - heading "Ollama service" [level=3]:
+E                   - text: Ollama service
+E                   - link "Link to heading":
+E                     - /url: "#awyama-srws"
+E                 - text: Unavailable
+E                 - paragraph: Ollama is unavailable. Start the local Ollama service.
+E               - article:
+E                 - heading "Selected model" [level=3]:
+E                   - text: Selected model
+E                   - link "Link to heading":
+E                     - /url: "#mntkhb-madl"
+E                 - text: Unavailable
+E                 - paragraph: Start Ollama to check whether qwen2.5:7b is installed.
+E               - article:
+E                 - heading "Python runtime" [level=3]:
+E                   - text: Python runtime
+E                   - link "Link to heading":
+E                     - /url: "#paythn-mahwl"
+E                 - text: Available
+E                 - paragraph: "Supported native Python runtime: CPython 3.13.9 · ARM64 native."
+E             - region "Your farm profile":
+E               - heading "Farm Profile" [level=2]:
+E                 - text: Farm Profile
+E                 - link "Link to heading":
+E                   - /url: "#farm-prwfayl"
+E               - paragraph: No active farm selected yet. This is normal until you create a farm profile.
+E             - paragraph: 🌱 This is a hackathon prototype. Recommendations, climate data and economic estimates are not available yet.
+
+tests/e2e/test_m01_overview.py:53: AssertionError
+_ test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium] _
+
+page = <Page url='http://127.0.0.1:59027/'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x10afef380>
+request = <FixtureRequest for <Function test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium]>>
+
+    def test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart(page, application, request):
+        page.goto(application.url, wait_until="domcontentloaded")
+        nav_to(page, "Farm Profile")
+        expect(page.get_by_text("No farm profiles yet", exact=False)).to_be_visible()
+        assert _repository(application).list_profiles() == []
+        screenshot(page, SCREENSHOTS_DIR, "farm_empty_english.png", full_page=True)
+    
+        repo = _repository(application)
+>       original = _create_demo_a(page, repo)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/test_m02_farm_profile.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+page = <Page url='http://127.0.0.1:59027/'>
+repo = <storage.farm_repository.FarmRepository object at 0x10b2dd810>
+
+    def _create_demo_a(page, repo):
+        input_value(page, "Farm name", "Demo Farm A")
+        choose(page, "Pilot district", "Sheikhupura")
+        input_value(page, "Farm acreage (acres)", "5")
+        choose(page, "Previous crop", "Rice")
+        choose(page, "Upcoming season", "Rabi (winter season)")
+        choose(page, "Irrigation access", "Limited: irrigation available but constrained")
+        choose(page, "Soil texture", "Loamy")
+        input_value(page, "Total seasonal farm budget (PKR)", "150000")
+        expect(page.get_by_label("Soil-test pH (optional)", exact=True)).to_have_value("")
+        screenshot(page, SCREENSHOTS_DIR, "farm_create_english.png", full_page=True)
+        page.get_by_role("button", name="Save farm profile", exact=True).click()
+        profile = repo.list_profiles()
+>       assert len(profile) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/e2e/test_m02_farm_profile.py:34: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_m01_overview.py::test_m01_overview_navigation_local_diagnostics_and_urdu[chromium]
+FAILED tests/e2e/test_m02_farm_profile.py::test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium]
+2 failed, 1 passed in 12.91s

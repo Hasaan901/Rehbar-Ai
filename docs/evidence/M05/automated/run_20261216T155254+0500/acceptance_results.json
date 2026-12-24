@@ -1,0 +1,67 @@
+[
+  {
+    "id": "QA-AC01",
+    "status": "PASS",
+    "evidence": "Backend and Streamlit AppTest suite."
+  },
+  {
+    "id": "QA-AC02",
+    "status": "PASS",
+    "evidence": "Headless Chromium Playwright tests."
+  },
+  {
+    "id": "QA-AC03",
+    "status": "PASS",
+    "evidence": "Test-owned localhost process and temporary SQLite database."
+  },
+  {
+    "id": "QA-AC04",
+    "status": "PASS",
+    "evidence": "M01/M02 regression plus this module's real-browser scenarios."
+  },
+  {
+    "id": "QA-AC05",
+    "status": "PASS",
+    "evidence": "All 15 required application screenshots were generated."
+  },
+  {
+    "id": "QA-AC06",
+    "status": "PASS",
+    "evidence": "Unsaved form values, stable IDs and translated selections across language switches."
+  },
+  {
+    "id": "QA-AC07",
+    "status": "PASS",
+    "evidence": "Create/update/delete/active selection and same-database restart persistence."
+  },
+  {
+    "id": "QA-AC08",
+    "status": "PASS",
+    "evidence": "Invalid browser submissions preserved the stored profile."
+  },
+  {
+    "id": "QA-AC09",
+    "status": "PASS",
+    "evidence": "Chromium regressions completed; traces are captured on failure and retained in workspace evidence."
+  },
+  {
+    "id": "QA-AC10",
+    "status": "PASS",
+    "evidence": "One-command runner generated and validated the review ZIP."
+  },
+  {
+    "id": "QA-AC11",
+    "status": "PASS",
+    "evidence": "Farm writes use the test fixture's temporary database only."
+  },
+  {
+    "id": "QA-AC12",
+    "status": "PASS",
+    "evidence": "No functionality beyond the requested module was introduced by QA automation."
+  },
+  {
+    "id": "M05-ACCEPTANCE",
+    "status": "PASS",
+    "evidence": "65 M05 criteria recorded; any failed or untested criterion blocks readiness."
+  }
+]

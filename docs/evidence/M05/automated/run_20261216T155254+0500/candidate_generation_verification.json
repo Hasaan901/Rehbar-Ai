@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "candidate_ids_rabi": [
+    "wheat",
+    "chickpea",
+    "mustard"
+  ],
+  "candidate_ids_kharif": [
+    "rice",
+    "maize",
+    "mung_bean"
+  ],
+  "exclusions_are_application_scope_only": true,
+  "excluded_items_mislabeled_unsuitable": false
+}

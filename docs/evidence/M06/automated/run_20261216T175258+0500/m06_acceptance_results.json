@@ -1,0 +1,155 @@
+[
+  {
+    "id": "M06-AC01",
+    "requirement": "The approved M06-A/B engine remains covered by regression tests.",
+    "evidence": "backend_junit.xml",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC02",
+    "requirement": "Adverse, base and favorable arithmetic and incomplete coverage are verified.",
+    "evidence": "tests/test_economic_scenarios.py",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC03",
+    "requirement": "One-factor sensitivity, numeric validation and deterministic outputs are verified.",
+    "evidence": "tests/test_economic_scenarios.py",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC04",
+    "requirement": "Farm area checks, crop comparison, tie abstention and dependency invalidation are covered.",
+    "evidence": "tests/test_economic_scenarios.py",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC05",
+    "requirement": "Privacy export uses an allowlist, rejects stale results and validates numeric values.",
+    "evidence": "tests/test_economic_scenarios.py",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC06",
+    "requirement": "Runtime network isolation covers scenario and sensitivity calculations.",
+    "evidence": "tests/test_economic_scenarios.py",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC07",
+    "requirement": "English, Urdu and Shahmukhi Punjabi economic UI catalogs render in AppTest.",
+    "evidence": "tests/test_economics_app.py",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC08",
+    "requirement": "A synthetic demonstration requires explicit acknowledgement and calculates the control result.",
+    "evidence": "tests/test_economics_app.py",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC09",
+    "requirement": "Chromium exercises the economic workflow, language switches and export.",
+    "evidence": "browser_junit.xml",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC10",
+    "requirement": "All mandatory genuine review screenshots are present.",
+    "evidence": "screenshots/",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC11",
+    "requirement": "Historical climate snapshots remain unchanged.",
+    "evidence": "snapshot_preservation_hashes.json",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC12",
+    "requirement": "Protected M05 scoring and snapshot paths remain unchanged; offline runtime isolation passes.",
+    "evidence": "scope_preservation_check.txt",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC13",
+    "requirement": "Installed dependencies pass pip check.",
+    "evidence": "dependency_check.txt",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC14",
+    "requirement": "Offline scenario and sensitivity performance measurements are recorded.",
+    "evidence": "performance_measurement.json",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC15",
+    "requirement": "The review archive and its detached checksum validate.",
+    "evidence": "review_archive.txt and verified detached checksum",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": "Evidence absent or not verified."
+  },
+  {
+    "id": "M06-AC16",
+    "requirement": "Branch, commit and working-tree metadata are recorded.",
+    "evidence": "git_metadata.json",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  },
+  {
+    "id": "M06-AC17",
+    "requirement": "Scoped Python source compilation succeeds.",
+    "evidence": "compile_check.txt",
+    "verification_result": "PASS",
+    "status": "PASS",
+    "blocking": false,
+    "limitations": ""
+  }
+]

@@ -1,0 +1,166 @@
+{
+  "module": "M06",
+  "run_id": "run_20261216T204332+0500",
+  "started_at": "2026-12-16T20:43:32.523891+05:00",
+  "finished_at": "2026-12-16T20:43:42.730651+05:00",
+  "environment": {
+    "python": "3.13.9",
+    "python_executable": ".venv/bin/python",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "browser_engine": "Chromium",
+    "packages": {
+      "pytest": "9.0.2",
+      "pytest-playwright": "0.10.0",
+      "playwright": "1.66.0",
+      "streamlit": "1.53.0"
+    },
+    "chromium_executable_available": true,
+    "chromium_executable": "Google Chrome for Testing",
+    "environment_ok": true
+  },
+  "browser_runtime": {
+    "capture_status": "not_available",
+    "browser": "Chromium",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    }
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "screenshots": [],
+  "trace_files": [],
+  "artifacts": [
+    {
+      "path": "acceptance_results.json",
+      "size_bytes": 1861,
+      "sha256": "d34bbbb72871173861b7420f866227361196e04d95303130c04c534e6197596f"
+    },
+    {
+      "path": "application_stderr.txt",
+      "size_bytes": 47,
+      "sha256": "1648a022b797921e8d5e2600f1eb8bdc0763ded216627347df1b3109cf978b02"
+    },
+    {
+      "path": "application_stdout.txt",
+      "size_bytes": 47,
+      "sha256": "1648a022b797921e8d5e2600f1eb8bdc0763ded216627347df1b3109cf978b02"
+    },
+    {
+      "path": "backend_junit.xml",
+      "size_bytes": 43531,
+      "sha256": "1c8b81f92b089af942edc6e15a2a4d6b1369ac29fc4bff08f835270519b13ed0"
+    },
+    {
+      "path": "browser_console.json",
+      "size_bytes": 106,
+      "sha256": "1862c96cc573fe550183cec00ad31a4db75bf582f4dc068f35acae725e02d46b"
+    },
+    {
+      "path": "browser_junit.xml",
+      "size_bytes": 10041,
+      "sha256": "94d7a26dff3f49b4cd828a1443ea4ce15912aa4de2a40265adad020ddbe9a5a7"
+    },
+    {
+      "path": "browser_runtime.json",
+      "size_bytes": 123,
+      "sha256": "b1a8aec29d74ae99b3dc053c25ba3aee9544b1b0facb49171221f4fa07a8d258"
+    },
+    {
+      "path": "browser_test_results.txt",
+      "size_bytes": 9512,
+      "sha256": "8a73c225954eb883ebdefcf27e95a920bcd9d158f22a5201f1441b6a31aa5f6b"
+    },
+    {
+      "path": "climate_backend_requests.jsonl",
+      "size_bytes": 760,
+      "sha256": "d803924df75cfc5b5cf37953bc2ab11b98f53ee281c38dbdccb572f504775097"
+    },
+    {
+      "path": "compile_check.txt",
+      "size_bytes": 153,
+      "sha256": "f8d6ef3d32f0350bc7ef31c3f876af71c0a897b5dd8a2a8ac0c66f68044f9299"
+    },
+    {
+      "path": "dependency_check.txt",
+      "size_bytes": 368,
+      "sha256": "153231125be237f2792bd999abfef2b71f54ff57bb72817083815989a6f14e67"
+    },
+    {
+      "path": "environment.json",
+      "size_bytes": 492,
+      "sha256": "b8916065c382f32a9ace793f63c9535f00eb8b1e4244434ffd05ed2e8d61faad"
+    },
+    {
+      "path": "git_metadata.json",
+      "size_bytes": 574,
+      "sha256": "09696fbedd44909ea43d6ba653be2ecd074bfc81bbd796e1b5230fc3a6e79447"
+    },
+    {
+      "path": "m06_acceptance_assessment.json",
+      "size_bytes": 8911,
+      "sha256": "9105bd510aeaed743ec2730d857c6287285555cec4ba56b49db4623222e71f70"
+    },
+    {
+      "path": "m06_acceptance_results.json",
+      "size_bytes": 8911,
+      "sha256": "9105bd510aeaed743ec2730d857c6287285555cec4ba56b49db4623222e71f70"
+    },
+    {
+      "path": "performance_measurement.json",
+      "size_bytes": 249,
+      "sha256": "e8d4f9a4971787d1234007a054a0d1707a18f4441b9d25fb67fe563de517a5c9"
+    },
+    {
+      "path": "performance_measurement.txt",
+      "size_bytes": 382,
+      "sha256": "143b2f4ca65a9a6129dd25115ac48cd3a5da45e1a70f780935152256bae01e4e"
+    },
+    {
+      "path": "prior_review_references.json",
+      "size_bytes": 3501,
+      "sha256": "d0d2ecd06911ef28e495f897562c281df228cd41f85d9df7d7d8939091172c4c"
+    },
+    {
+      "path": "pytest_results.txt",
+      "size_bytes": 516,
+      "sha256": "6531ce77e623751eab2cd98c131188a57cce5445b972d05a06fbf97ff28e8e82"
+    },
+    {
+      "path": "review_archive.txt",
+      "size_bytes": 59,
+      "sha256": "cc500bc67a7fd652772388abd673446873978f06ed9daa327a42ed07cd3e96b5"
+    },
+    {
+      "path": "scope_preservation_check.txt",
+      "size_bytes": 209,
+      "sha256": "ccebf23c7748801abb70fc64a6bc9891cf7ee58dd07d6e5ad4f7c8780bc144ac"
+    },
+    {
+      "path": "snapshot_immutability_check.txt",
+      "size_bytes": 2732,
+      "sha256": "0e814b1e2475098967eb06c7d398cf005c5afd0e50469f8b1b9fba772bc11e95"
+    },
+    {
+      "path": "snapshot_preservation_hashes.json",
+      "size_bytes": 2701,
+      "sha256": "65c6f8a6177714af6b183b8da0686232fa3be98b4c796400fe5af44b845e36c0"
+    },
+    {
+      "path": "verification_summary.md",
+      "size_bytes": 1839,
+      "sha256": "84f9d21999768cf983e0d19411affd1c217febf11b1c0cc5fbf8234e0e726f7a"
+    }
+  ],
+  "updated_implementation_report": {
+    "path": "docs/reports/M06_IMPLEMENTATION.md",
+    "sha256": "6bb92955b3c38c335a5cda2af2b826aaf9790a2483287d21663fad43902e0452"
+  }
+}

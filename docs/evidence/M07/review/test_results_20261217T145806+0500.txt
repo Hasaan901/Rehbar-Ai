@@ -1,0 +1,9 @@
+M07-A-R2 verification evidence
+Run timestamp: 2026-12-17 14:58:06 +0500
+Full regression suite: KISAN_REVIEW_EVIDENCE_DIR=/tmp/kisan-m07a-r2-verified KISAN_CLIMATE_REQUEST_AUDIT=/tmp/kisan-m07a-r2-verified-climate .venv/bin/pytest -q
+Final result after M02 widget-state fix: 382 passed, 0 failed (86.48 seconds). An earlier full-suite run reproduced the M02 deletion regression (381 passed, 1 failed); no existing test was changed or weakened.
+Focused M07 evidence suite: .venv/bin/pytest -q tests/test_assistant_evidence.py
+Result: 41 passed (0.17 seconds).
+M02 lifecycle Chromium regression: .venv/bin/pytest -q tests/e2e/test_m02_farm_profile.py --browser chromium
+Result after fix: 1 passed in each of two consecutive isolated runs (21.62 and 21.11 seconds); also passed in final full suite.
+Automated verification is evidence only; M07-A-R2 is not formally approved.

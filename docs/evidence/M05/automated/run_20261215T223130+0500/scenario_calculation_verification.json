@@ -1,0 +1,55 @@
+{
+  "result": "PASS",
+  "scenario_id": "rotation_demo",
+  "scenario_version": "1.0.0",
+  "enabled_by_default": false,
+  "rationale": "Illustrative values exercise transparent scenario arithmetic only. They are not measurements or validated Punjab crop suitability values.",
+  "limitations": [
+    "Synthetic values do not represent validated crop performance or suitability.",
+    "The preferences are not derived from the agricultural catalog or historical climate data.",
+    "Profitability is not included and remains pending M06.",
+    "The numerical leader, if any, is conditional on these assumptions only."
+  ],
+  "common_factor_ids": [
+    "climate",
+    "water",
+    "soil",
+    "rotation"
+  ],
+  "coverage_pct": 85.0,
+  "hypothetical_coverage_pct": 85.0,
+  "sourced_computational_coverage_pct": 0,
+  "ranking_status": "no_clear_scenario_leader",
+  "conditional_leader": null,
+  "indices_and_weighted_contributions": {
+    "wheat": {
+      "index": 66.94117647058823,
+      "contributions": {
+        "climate": 20.4,
+        "water": 16.0,
+        "soil": 14.0,
+        "rotation": 6.5
+      }
+    },
+    "chickpea": {
+      "index": 69.41176470588235,
+      "contributions": {
+        "climate": 21.0,
+        "water": 18.0,
+        "soil": 13.0,
+        "rotation": 7.0
+      }
+    },
+    "mustard": {
+      "index": 62.23529411764706,
+      "contributions": {
+        "climate": 18.0,
+        "water": 15.5,
+        "soil": 13.6,
+        "rotation": 5.8
+      }
+    }
+  },
+  "all_assumptions_synthetic": true,
+  "profitability_scored": false
+}

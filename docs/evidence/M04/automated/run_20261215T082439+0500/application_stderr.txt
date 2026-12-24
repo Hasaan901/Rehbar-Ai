@@ -1,0 +1,1 @@
+2026-12-19 21:09:28.033 An update to the [server] config option section was detected. To have these changes be reflected, please restart streamlit.

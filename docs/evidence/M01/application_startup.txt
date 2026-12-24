@@ -1,0 +1,11 @@
+Command: .venv/bin/python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8502
+
+Observed Streamlit output:
+You can now view your Streamlit app in your browser.
+URL: http://127.0.0.1:8502
+
+Health request: GET http://127.0.0.1:8502/_stcore/health
+Observed HTTP status: 200
+Observed response body: ok
+
+AppTest exercises Overview, all five planned destinations, English/Urdu language switching, navigation persistence, and an Ollama-unavailable endpoint. Previous M01 browser interaction also verified the rendered pages. The R1 CUA helper did not start, so new screenshot files could not be captured in this pass.

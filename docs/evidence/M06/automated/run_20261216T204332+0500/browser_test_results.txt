@@ -1,0 +1,232 @@
+Command: <PROJECT_ROOT>/.venv/bin/python -m pytest -q tests/e2e --browser chromium --tracing retain-on-failure
+Duration: 0.27s
+
+EEEEEEEEE                                                                [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_m01_overview_navigation_local_diagnostics_and_urdu[chromium] _
+
+    @pytest.fixture(scope="session")
+    def application() -> IsolatedApplication:
+>       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.e2e.conftest.IsolatedApplication object at 0x109367230>
+
+    def _available_port(self) -> int:
+        with socket.socket() as listener:
+>           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError
+_ ERROR at setup of test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium] _
+
+    @pytest.fixture(scope="session")
+    def application() -> IsolatedApplication:
+>       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.e2e.conftest.IsolatedApplication object at 0x109367230>
+
+    def _available_port(self) -> int:
+        with socket.socket() as listener:
+>           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError
+_ ERROR at setup of test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium] _
+
+    @pytest.fixture(scope="session")
+    def application() -> IsolatedApplication:
+>       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.e2e.conftest.IsolatedApplication object at 0x109367230>
+
+    def _available_port(self) -> int:
+        with socket.socket() as listener:
+>           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError
+_ ERROR at setup of test_m04_offline_climate_dashboard_localization_and_evidence[chromium] _
+
+    @pytest.fixture(scope="session")
+    def application() -> IsolatedApplication:
+>       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.e2e.conftest.IsolatedApplication object at 0x109367230>
+
+    def _available_port(self) -> int:
+        with socket.socket() as listener:
+>           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError
+_ ERROR at setup of test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium] _
+
+    @pytest.fixture(scope="session")
+    def application() -> IsolatedApplication:
+>       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.e2e.conftest.IsolatedApplication object at 0x109367230>
+
+    def _available_port(self) -> int:
+        with socket.socket() as listener:
+>           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError
+_ ERROR at setup of test_m05_rotation_evidence_first_scenario_locales_and_privacy[chromium] _
+
+    @pytest.fixture(scope="session")
+    def application() -> IsolatedApplication:
+>       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.e2e.conftest.IsolatedApplication object at 0x109367230>
+
+    def _available_port(self) -> int:
+        with socket.socket() as listener:
+>           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError
+________ ERROR at setup of test_m05_corrective_browser_states[chromium] ________
+
+    @pytest.fixture(scope="session")
+    def application() -> IsolatedApplication:
+>       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.e2e.conftest.IsolatedApplication object at 0x109367230>
+
+    def _available_port(self) -> int:
+        with socket.socket() as listener:
+>           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError
+_ ERROR at setup of test_m06_economic_workflow_and_review_screenshots[chromium] _
+
+    @pytest.fixture(scope="session")
+    def application() -> IsolatedApplication:
+>       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.e2e.conftest.IsolatedApplication object at 0x109367230>
+
+    def _available_port(self) -> int:
+        with socket.socket() as listener:
+>           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError
+______ ERROR at setup of test_browser_diagnostic_capture_probe[chromium] _______
+
+    @pytest.fixture(scope="session")
+    def application() -> IsolatedApplication:
+>       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.e2e.conftest.IsolatedApplication object at 0x109367230>
+
+    def _available_port(self) -> int:
+        with socket.socket() as listener:
+>           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError
+=========================== short test summary info ============================
+ERROR tests/e2e/test_m01_overview.py::test_m01_overview_navigation_local_diagnostics_and_urdu[chromium]
+ERROR tests/e2e/test_m02_farm_profile.py::test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium]
+ERROR tests/e2e/test_m03_knowledge_base.py::test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium]
+ERROR tests/e2e/test_m04_climate.py::test_m04_offline_climate_dashboard_localization_and_evidence[chromium]
+ERROR tests/e2e/test_m04_climate.py::test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium]
+ERROR tests/e2e/test_m05_rotation.py::test_m05_rotation_evidence_first_scenario_locales_and_privacy[chromium]
+ERROR tests/e2e/test_m05_rotation.py::test_m05_corrective_browser_states[chromium]
+ERROR tests/e2e/test_m06_economics.py::test_m06_economic_workflow_and_review_screenshots[chromium]
+ERROR tests/e2e/test_m99_diagnostics.py::test_browser_diagnostic_capture_probe[chromium]
+9 errors in 0.09s

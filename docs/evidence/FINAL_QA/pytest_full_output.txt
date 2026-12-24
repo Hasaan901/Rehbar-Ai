@@ -1,0 +1,416 @@
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+....................................................................F..F [ 31%]
+........................................................................ [ 42%]
+.........................................F...F..F....................... [ 52%]
+........................................................................ [ 63%]
+........................................................................ [ 73%]
+........................................................................ [ 84%]
+........................................................................ [ 94%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+________ test_three_verified_genuine_snapshots_have_verified_checksums _________
+
+    def test_three_verified_genuine_snapshots_have_verified_checksums():
+        for district_id in ("sheikhupura","faisalabad","bahawalpur"):
+            location=resolve_climate_location(district_id)
+            result=get_historical_dataset(location,offline=True)
+>           assert result["cache_status"]=="verified_genuine_snapshot"
+E           AssertionError: assert 'cached_historical_data' == 'verified_genuine_snapshot'
+E             
+E             - verified_genuine_snapshot
+E             + cached_historical_data
+
+tests/test_climate_app.py:14: AssertionError
+______________ test_climate_offline_dashboard_uses_real_snapshot _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11092d400>
+tmp_path = PosixPath('/private/var/folders/v3/6p0tf7sn6f1bjmm6tqj759hw0000gn/T/pytest-of-hasaanahmed/pytest-503/test_climate_offline_dashboard0')
+
+    def test_climate_offline_dashboard_uses_real_snapshot(monkeypatch,tmp_path):
+        from tests.auth_helpers import provision_and_authenticate_apptest
+        db=tmp_path/"app.sqlite3"
+        monkeypatch.setattr(app.config,"DATABASE_PATH",db)
+        test=AppTest.from_file(str(Path(app.__file__)))
+        provision_and_authenticate_apptest(test,db)
+        test.run()
+        test.radio(key="navigation_page").set_value("climate").run()
+        test.toggle(key="climate_offline_mode").set_value(True).run()
+        test.button(key="climate_load_button").click().run(timeout=30)
+        assert not test.exception
+>       assert "Offline verified snapshot" in " ".join(x.value for x in test.success)
+E       AssertionError: assert 'Offline verified snapshot' in 'Cached historical data'
+E        +  where 'Cached historical data' = <built-in method join of str object at 0x10220a830>(<generator object test_climate_offline_dashboard_uses_real_snapshot.<locals>.<genexpr> at 0x1111458a0>)
+E        +    where <built-in method join of str object at 0x10220a830> = ' '.join
+
+tests/test_climate_app.py:59: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-23 17:58:35.845 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-23 17:58:35.867 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-23 17:58:35.867 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-23 17:58:36.013 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+WARNING  streamlit.deprecation_util:deprecation_util.py:81 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+__ test_pdf_report_is_a_valid_read_only_artifact_and_keeps_units_and_sources ___
+
+contract = AssistantEvidence(contract_version='1.4', created_at='2026-12-17T00:00:00+00:00', farm_fingerprint='606c2650d1b3739db9... 'classification': 'synthetic'}), warnings=('SYNTHETIC_INPUTS_PRESENT',), limitations=(), uncertainty=())), omitted=())
+language = 'en'
+
+    def build_farm_report(contract: AssistantEvidence, language: str = "en") -> bytes:
+        """Render a read-only PDF from a current, validated privacy-reduced contract."""
+        if type(contract) is not AssistantEvidence:
+            raise ReportError("A validated AssistantEvidence contract is required")
+        _canonical_or_report_error(language)
+        if not contract.evidence:
+            raise ReportError("No validated evidence is available")
+        html = _build_html(contract, language)
+    
+        def render_with_chromium() -> bytes:
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch()
+                page = browser.new_page()
+                page.set_content(html, wait_until="load")
+                page.evaluate("document.fonts.ready")
+                if canonical_language(language) in {"ur", "pa"}:
+                    font_ready = page.evaluate("document.fonts.check('12px KisanNastaliq')")
+                    if not font_ready:
+                        browser.close()
+                        raise ReportError("Bundled RTL font did not load; report was not generated")
+                pdf = page.pdf(format="A4", print_background=True, prefer_css_page_size=True)
+                browser.close()
+                return pdf
+    
+        try:
+            with ThreadPoolExecutor(max_workers=1, thread_name_prefix="kisan-pdf") as pool:
+>               pdf = pool.submit(render_with_chromium).result()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+services/farm_report.py:417: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py:454: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py:396: in __get_result
+    raise self._exception
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py:86: in run
+    result = ctx.run(self.task)
+             ^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py:73: in run
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+services/farm_report.py:402: in render_with_chromium
+    browser = playwright.chromium.launch()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/sync_api/_generated.py:4113: in launch
+    self._sync(
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = <Future finished exception=Error("Executable doesn't exist at /Users/hasaanahmed/Library/Caches/ms-playwright/chromium...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x155fcada0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /Users/hasaanahmed/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ <3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/channel_owner.py:398: Error
+
+The above exception was the direct cause of the following exception:
+
+    def test_pdf_report_is_a_valid_read_only_artifact_and_keeps_units_and_sources():
+        contract=make_contract()
+>       pdf=build_farm_report(contract,"en")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_farm_report.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+contract = AssistantEvidence(contract_version='1.4', created_at='2026-12-17T00:00:00+00:00', farm_fingerprint='606c2650d1b3739db9... 'classification': 'synthetic'}), warnings=('SYNTHETIC_INPUTS_PRESENT',), limitations=(), uncertainty=())), omitted=())
+language = 'en'
+
+    def build_farm_report(contract: AssistantEvidence, language: str = "en") -> bytes:
+        """Render a read-only PDF from a current, validated privacy-reduced contract."""
+        if type(contract) is not AssistantEvidence:
+            raise ReportError("A validated AssistantEvidence contract is required")
+        _canonical_or_report_error(language)
+        if not contract.evidence:
+            raise ReportError("No validated evidence is available")
+        html = _build_html(contract, language)
+    
+        def render_with_chromium() -> bytes:
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch()
+                page = browser.new_page()
+                page.set_content(html, wait_until="load")
+                page.evaluate("document.fonts.ready")
+                if canonical_language(language) in {"ur", "pa"}:
+                    font_ready = page.evaluate("document.fonts.check('12px KisanNastaliq')")
+                    if not font_ready:
+                        browser.close()
+                        raise ReportError("Bundled RTL font did not load; report was not generated")
+                pdf = page.pdf(format="A4", print_background=True, prefer_css_page_size=True)
+                browser.close()
+                return pdf
+    
+        try:
+            with ThreadPoolExecutor(max_workers=1, thread_name_prefix="kisan-pdf") as pool:
+                pdf = pool.submit(render_with_chromium).result()
+        except ReportError:
+            raise
+        except Exception as exc:
+>           raise ReportError(f"Local Chromium PDF rendering failed: {type(exc).__name__}") from exc
+E           services.farm_report.ReportError: Local Chromium PDF rendering failed: Error
+
+services/farm_report.py:421: ReportError
+________ test_report_generates_english_urdu_and_shahmukhi_punjabi_pdfs _________
+
+contract = AssistantEvidence(contract_version='1.4', created_at='2026-12-17T00:00:00+00:00', farm_fingerprint='606c2650d1b3739db9... 'classification': 'synthetic'}), warnings=('SYNTHETIC_INPUTS_PRESENT',), limitations=(), uncertainty=())), omitted=())
+language = 'en'
+
+    def build_farm_report(contract: AssistantEvidence, language: str = "en") -> bytes:
+        """Render a read-only PDF from a current, validated privacy-reduced contract."""
+        if type(contract) is not AssistantEvidence:
+            raise ReportError("A validated AssistantEvidence contract is required")
+        _canonical_or_report_error(language)
+        if not contract.evidence:
+            raise ReportError("No validated evidence is available")
+        html = _build_html(contract, language)
+    
+        def render_with_chromium() -> bytes:
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch()
+                page = browser.new_page()
+                page.set_content(html, wait_until="load")
+                page.evaluate("document.fonts.ready")
+                if canonical_language(language) in {"ur", "pa"}:
+                    font_ready = page.evaluate("document.fonts.check('12px KisanNastaliq')")
+                    if not font_ready:
+                        browser.close()
+                        raise ReportError("Bundled RTL font did not load; report was not generated")
+                pdf = page.pdf(format="A4", print_background=True, prefer_css_page_size=True)
+                browser.close()
+                return pdf
+    
+        try:
+            with ThreadPoolExecutor(max_workers=1, thread_name_prefix="kisan-pdf") as pool:
+>               pdf = pool.submit(render_with_chromium).result()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+services/farm_report.py:417: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py:454: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py:396: in __get_result
+    raise self._exception
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py:86: in run
+    result = ctx.run(self.task)
+             ^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py:73: in run
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+services/farm_report.py:402: in render_with_chromium
+    browser = playwright.chromium.launch()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/sync_api/_generated.py:4113: in launch
+    self._sync(
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = <Future finished exception=Error("Executable doesn't exist at /Users/hasaanahmed/Library/Caches/ms-playwright/chromium...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x1560f1fe0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /Users/hasaanahmed/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ <3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/channel_owner.py:398: Error
+
+The above exception was the direct cause of the following exception:
+
+    def test_report_generates_english_urdu_and_shahmukhi_punjabi_pdfs():
+        contract=make_contract()
+        for language in ("en","ur","pa"):
+>           pdf=build_farm_report(contract,language)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_farm_report.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+contract = AssistantEvidence(contract_version='1.4', created_at='2026-12-17T00:00:00+00:00', farm_fingerprint='606c2650d1b3739db9... 'classification': 'synthetic'}), warnings=('SYNTHETIC_INPUTS_PRESENT',), limitations=(), uncertainty=())), omitted=())
+language = 'en'
+
+    def build_farm_report(contract: AssistantEvidence, language: str = "en") -> bytes:
+        """Render a read-only PDF from a current, validated privacy-reduced contract."""
+        if type(contract) is not AssistantEvidence:
+            raise ReportError("A validated AssistantEvidence contract is required")
+        _canonical_or_report_error(language)
+        if not contract.evidence:
+            raise ReportError("No validated evidence is available")
+        html = _build_html(contract, language)
+    
+        def render_with_chromium() -> bytes:
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch()
+                page = browser.new_page()
+                page.set_content(html, wait_until="load")
+                page.evaluate("document.fonts.ready")
+                if canonical_language(language) in {"ur", "pa"}:
+                    font_ready = page.evaluate("document.fonts.check('12px KisanNastaliq')")
+                    if not font_ready:
+                        browser.close()
+                        raise ReportError("Bundled RTL font did not load; report was not generated")
+                pdf = page.pdf(format="A4", print_background=True, prefer_css_page_size=True)
+                browser.close()
+                return pdf
+    
+        try:
+            with ThreadPoolExecutor(max_workers=1, thread_name_prefix="kisan-pdf") as pool:
+                pdf = pool.submit(render_with_chromium).result()
+        except ReportError:
+            raise
+        except Exception as exc:
+>           raise ReportError(f"Local Chromium PDF rendering failed: {type(exc).__name__}") from exc
+E           services.farm_report.ReportError: Local Chromium PDF rendering failed: Error
+
+services/farm_report.py:421: ReportError
+______ test_rtl_html_uses_shaped_font_direction_isolation_and_safe_layout ______
+
+    def test_rtl_html_uses_shaped_font_direction_isolation_and_safe_layout():
+        from playwright.sync_api import sync_playwright
+        html=_build_html(make_contract(),"pa",prepared="2026-12-18T00:00:00+00:00")
+        assert "dir='rtl'" in html and "unicode-bidi:isolate" in html and "KisanNastaliq" in html
+        assert "\ufffd" not in html
+        def inspect_render():
+            with sync_playwright() as playwright:
+                browser=playwright.chromium.launch()
+                page=browser.new_page(viewport={"width":900,"height":1000})
+                page.set_content(html,wait_until="load")
+                page.evaluate("document.fonts.ready")
+                result=page.evaluate("""() => {
+              const fontReady=document.fonts.check('14px KisanNastaliq');
+              const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
+              ctx.font='18px KisanNastaliq';
+              const joined=ctx.measureText('لا').width;
+              const separate=ctx.measureText('ل').width+ctx.measureText('ا').width;
+              const body=document.body, bounds=[...document.querySelectorAll('h1,h2,td,th,p')].map(e=>{
+                const r=e.getBoundingClientRect(); return r.left>=0 && r.right<=innerWidth && e.scrollWidth<=e.clientWidth+1;
+              });
+              return {fontReady,joined,separate,dir:document.documentElement.dir,allWithinBounds:bounds.every(Boolean),count:bounds.length};
+                }""")
+                browser.close()
+                return result
+        # The full suite may already have Playwright's event loop on this thread.
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=1) as pool:
+>           result=pool.submit(inspect_render).result()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_farm_report.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py:454: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py:396: in __get_result
+    raise self._exception
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py:86: in run
+    result = ctx.run(self.task)
+             ^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py:73: in run
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_farm_report.py:89: in inspect_render
+    browser=playwright.chromium.launch()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/sync_api/_generated.py:4113: in launch
+    self._sync(
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = <Future finished exception=Error("Executable doesn't exist at /Users/hasaanahmed/Library/Caches/ms-playwright/chromium...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x156289fe0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /Users/hasaanahmed/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ <3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/channel_owner.py:398: Error
+=========================== short test summary info ============================
+FAILED tests/test_climate_app.py::test_three_verified_genuine_snapshots_have_verified_checksums
+FAILED tests/test_climate_app.py::test_climate_offline_dashboard_uses_real_snapshot
+FAILED tests/test_farm_report.py::test_pdf_report_is_a_valid_read_only_artifact_and_keeps_units_and_sources
+FAILED tests/test_farm_report.py::test_report_generates_english_urdu_and_shahmukhi_punjabi_pdfs
+FAILED tests/test_farm_report.py::test_rtl_html_uses_shaped_font_direction_isolation_and_safe_layout
+5 failed, 678 passed in 28.33s

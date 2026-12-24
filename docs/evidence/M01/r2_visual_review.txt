@@ -1,0 +1,5 @@
+Browser-helper attempt: `cua.getState()` failed to start the helper with “No such file or directory”. No R2 browser screenshot was captured or fabricated.
+
+Non-pixel checks completed: AppTest confirmed a single Overview root with lang="ur" and dir="rtl", Urdu translated descriptions, correct district labels, and an isolated <bdi dir="ltr">2006–2025</bdi> span. Styles specify the local Nastaliq/Geeza font stack, normal Urdu letter spacing, heading line-height 1.8, and section spacing. The referenced local font files were found and listed in r2_local_fonts.txt.
+
+Pixel-level inspection for heading overlap is NOT TESTED. See README.txt in this directory for exact manual capture instructions and requested screenshot filenames.

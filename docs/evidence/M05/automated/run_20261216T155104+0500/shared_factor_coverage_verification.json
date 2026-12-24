@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "factor_ids": [
+    "climate",
+    "water",
+    "soil",
+    "rotation"
+  ],
+  "coverage_pct": 85.0,
+  "one_common_set_for_all_candidates": true,
+  "no_candidate_specific_renormalization": true,
+  "missing_factor_is_not_zero": true,
+  "below_60_case_expected_abstention": "tests/test_rotation_engine.py::test_common_factor_set_prevents_per_candidate_normalization_and_abstains_below_60"
+}

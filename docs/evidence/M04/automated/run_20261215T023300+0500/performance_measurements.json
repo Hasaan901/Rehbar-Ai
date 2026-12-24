@@ -1,0 +1,26 @@
+[
+  {
+    "district_id": "sheikhupura",
+    "snapshot_load_seconds": 0.0069,
+    "normalization_seconds": 0.0717,
+    "analytics_seconds": 0.0534,
+    "snapshot_bytes": 1532658,
+    "process_max_rss_platform_units": 56049664
+  },
+  {
+    "district_id": "faisalabad",
+    "snapshot_load_seconds": 0.0067,
+    "normalization_seconds": 0.0692,
+    "analytics_seconds": 0.0532,
+    "snapshot_bytes": 1532474,
+    "process_max_rss_platform_units": 64667648
+  },
+  {
+    "district_id": "bahawalpur",
+    "snapshot_load_seconds": 0.0067,
+    "normalization_seconds": 0.075,
+    "analytics_seconds": 0.0547,
+    "snapshot_bytes": 1531209,
+    "process_max_rss_platform_units": 64733184
+  }
+]

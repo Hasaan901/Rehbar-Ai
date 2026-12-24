@@ -1,0 +1,5 @@
+Command: ollama ps
+Observed output before the new benchmark:
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL
+
+No Ollama model was resident. No ollama stop was issued because the selected model was already unloaded; unrelated services were left alone. The first benchmark request therefore measured model-load cold start from Ollama's non-resident state. The macOS filesystem/page cache was not reset or measured, so this is not an operating-system cold-cache benchmark.

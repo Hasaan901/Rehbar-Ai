@@ -1,0 +1,13 @@
+arm64
+26.5.2
+Mac16,13
+17179869184
+ollama version is 0.40.21
+NAME                             ID              SIZE      MODIFIED     
+qwen2.5:7b                       845dbda0ea48    4.7 GB    4 days ago      
+gemma2:9b-instruct-q4_K_M        c20bec88025f    5.8 GB    11 days ago     
+gemma3:12b-it-q4_K_M             b92b218582c5    8.2 GB    11 days ago     
+qwen3:8b-q4_K_M                  500a1f067a9f    5.2 GB    11 days ago     
+gemma3:4b                        a2af6cc3eb7f    3.3 GB    3 months ago    
+qwen3:4b-instruct-2507-q4_K_M    0edcdef34593    2.5 GB    3 months ago    
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL 

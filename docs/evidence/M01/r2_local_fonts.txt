@@ -1,0 +1,2 @@
+/System/Library/Fonts/NotoNastaliq.ttc
+/System/Library/Fonts/GeezaPro.ttc

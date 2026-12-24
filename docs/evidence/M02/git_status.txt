@@ -1,0 +1,48 @@
+## day-1...origin/day-1
+ M .gitignore
+ M README.md
+ M app.py
+ M assets/styles.css
+ M config.py
+ M docs/ARCHITECTURE.md
+ M docs/DEVELOPMENT_STATUS.md
+ M docs/evidence/M01/README.txt
+ M docs/evidence/M01/application_startup.txt
+ M docs/evidence/M01/dependency_check.txt
+ M docs/evidence/M01/environment.txt
+ M docs/evidence/M01/git_status.txt
+ M docs/evidence/M01/model_benchmark.json
+ M docs/evidence/M01/ollama_unavailable.txt
+ M docs/evidence/M01/pytest_results.txt
+ M docs/reports/M01_IMPLEMENTATION.md
+ M scripts/benchmark_model.py
+ M storage/database.py
+ M tests/test_app.py
+ M tests/test_config.py
+ M tests/test_database.py
+ M ui/translations.py
+ M views/overview.py
+ M views/placeholders.py
+?? .env.example
+?? docs/evidence/M01/cold_start_precheck.txt
+?? docs/evidence/M01/compilation_check.txt
+?? docs/evidence/M01/model_benchmark_prior_run.json
+?? docs/evidence/M01/r2_application_health.txt
+?? docs/evidence/M01/r2_benchmark_preservation.txt
+?? docs/evidence/M01/r2_compilation_check.txt
+?? docs/evidence/M01/r2_dependency_check.txt
+?? docs/evidence/M01/r2_local_fonts.txt
+?? docs/evidence/M01/r2_pytest_results.txt
+?? docs/evidence/M01/r2_stale_reference_scan.txt
+?? docs/evidence/M01/r2_visual_review.txt
+?? docs/evidence/M01/semantic_grounding_review.md
+?? docs/evidence/M02/
+?? docs/reports/M02_IMPLEMENTATION.md
+?? models/
+?? services/diagnostics.py
+?? storage/farm_repository.py
+?? tests/test_benchmark.py
+?? tests/test_diagnostics.py
+?? tests/test_farm_repository.py
+?? tests/test_farm_validation.py
+?? views/farm_profile.py

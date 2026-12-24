@@ -1,0 +1,3 @@
+Pre-M05 baseline run: .venv/bin/python -m pytest -q tests --ignore=tests/e2e
+Result: 149 passed in 1.60s; no failures.
+The approved M04-R2 full review archive and evidence are referenced in prior_review_references.json.

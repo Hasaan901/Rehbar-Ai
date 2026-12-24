@@ -1,0 +1,50 @@
+{
+  "valid_mono_16khz_16bit_1_5s.wav": {
+    "bytes": 48044,
+    "is_valid": true,
+    "error_code": null,
+    "warnings": [],
+    "duration_seconds": 1.5,
+    "rms_amplitude": 0.247478
+  },
+  "valid_stereo_44khz_16bit_1_2s.wav": {
+    "bytes": 211724,
+    "is_valid": true,
+    "error_code": null,
+    "warnings": [],
+    "duration_seconds": 1.2,
+    "rms_amplitude": 0.212138
+  },
+  "invalid_silent_1_0s.wav": {
+    "bytes": 32044,
+    "is_valid": false,
+    "error_code": "silent_audio",
+    "warnings": [],
+    "duration_seconds": 1.0,
+    "rms_amplitude": 0.0
+  },
+  "invalid_too_short_0_15s.wav": {
+    "bytes": 4844,
+    "is_valid": false,
+    "error_code": "too_short",
+    "warnings": [],
+    "duration_seconds": 0.15,
+    "rms_amplitude": 0.247478
+  },
+  "invalid_non_wav_header.bin": {
+    "bytes": 35,
+    "is_valid": false,
+    "error_code": "invalid_format",
+    "warnings": [],
+    "duration_seconds": null,
+    "rms_amplitude": null
+  },
+  "invalid_corrupt_truncated.wav": {
+    "bytes": 29,
+    "is_valid": false,
+    "error_code": "corrupt_audio",
+    "warnings": [],
+    "duration_seconds": null,
+    "rms_amplitude": null
+  }
+}

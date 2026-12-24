@@ -1,0 +1,93 @@
+Command: <PROJECT_ROOT>/.venv/bin/python -m pytest -q tests/e2e --browser chromium --tracing retain-on-failure
+Duration: 41.52s
+
+F....                                                                    [100%]
+=================================== FAILURES ===================================
+______ test_m01_overview_navigation_local_diagnostics_and_urdu[chromium] _______
+
+page = <Page url='http://127.0.0.1:51824/'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x107433230>
+
+    def test_m01_overview_navigation_local_diagnostics_and_urdu(page, application):
+        page.goto(application.url, wait_until="domcontentloaded")
+        expect(page.get_by_role("heading", name="Better crops.", exact=False)).to_be_visible(timeout=30_000)
+        expect(page.locator(".status-card")).to_have_count(4)
+        for district in ("Sheikhupura", "Faisalabad", "Bahawalpur"):
+            expect(page.get_by_text(district, exact=False).first).to_be_visible()
+        expect(page.get_by_text("Ollama is unavailable", exact=False)).to_be_visible(timeout=10_000)
+        screenshot(page, SCREENSHOTS_DIR, "overview_english.png", full_page=True)
+        readiness = page.get_by_role("heading", name="System readiness")
+        readiness.scroll_into_view_if_needed()
+        screenshot(page, SCREENSHOTS_DIR, "overview_diagnostics.png", full_page=False)
+    
+        english_pages = (
+            ("Overview", "Better crops."), ("Farm Profile", "Your farm profile"),
+            ("Climate Intelligence", "Climate, with context"), ("Crop Rotation", "Explore resilient rotations"),
+            ("AI Farm Assistant", "Understand the numbers"), ("Planning Dashboard", "Plan with a complete picture"),
+        )
+        for nav_name, page_heading in english_pages:
+            nav_to(page, nav_name)
+>           expect(page.get_by_role("heading", name=page_heading, exact=False)).to_be_visible()
+E           AssertionError: Locator expected to be visible
+E           Actual value: None
+E           Error: element(s) not found 
+E           Call log:
+E             - Expect "to_be_visible" get_by_role("heading", name="Climate, with context") with timeout 5000ms
+E             - waiting for get_by_role("heading", name="Climate, with context")
+E           
+E           Aria snapshot:
+E           - button "keyboard_double_arrow_left"
+E           - text: 🌿 Kisan AI Farm planning, made clearer
+E           - paragraph: Language
+E           - radiogroup "Language":
+E             - radio "English" [checked]
+E             - paragraph: English
+E             - radio "اردو"
+E             - paragraph: اردو
+E             - radio "پنجابی"
+E             - paragraph: پنجابی
+E           - separator
+E           - radiogroup "Navigation":
+E             - radio "Overview"
+E             - paragraph: Overview
+E             - radio "Farm Profile"
+E             - paragraph: Farm Profile
+E             - radio "Climate Intelligence" [checked]
+E             - paragraph: Climate Intelligence
+E             - radio "Crop Rotation"
+E             - paragraph: Crop Rotation
+E             - radio "AI Farm Assistant"
+E             - paragraph: AI Farm Assistant
+E             - radio "Planning Dashboard"
+E             - paragraph: Planning Dashboard
+E           - separator
+E           - paragraph: M04 · Climate intelligence
+E           - banner:
+E             - button "Deploy"
+E             - button
+E           - text: Historical observations
+E           - heading "Climate intelligence" [level=1]:
+E             - text: Climate intelligence
+E             - link "Link to heading":
+E               - /url: "#climate-intelligence"
+E           - paragraph: Explore historical climate exposure and a short-term forecast. These descriptions are not crop suitability assessments.
+E           - text: Sheikhupura
+E           - combobox "Selected Sheikhupura. Pilot district"
+E           - img "open"
+E           - paragraph: If you request external weather data, only coordinates and weather query parameters are sent to NASA POWER or Open-Meteo. Farm name, ID, budget and soil details are not sent.
+E           - paragraph: "Location type: District reference point · Sheikhupura city reference point"
+E           - paragraph: "Coordinates: 31.71306, 73.97806"
+E           - paragraph: This point is a district or farm reference, not a guarantee of conditions at every field. District membership of custom coordinates has not been independently verified.
+E           - checkbox "Offline / cached-data-only mode"
+E           - paragraph: Offline / cached-data-only mode
+E           - button "Load historical data":
+E             - paragraph: Load historical data
+E           - button "Refresh historical data":
+E             - paragraph: Refresh historical data
+E           - alert:
+E             - paragraph: Historical data have not been loaded. Choose a location and explicitly load data, or enable offline mode to use a verified district snapshot.
+
+tests/e2e/test_m01_overview.py:29: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_m01_overview.py::test_m01_overview_navigation_local_diagnostics_and_urdu[chromium]
+1 failed, 4 passed in 41.37s

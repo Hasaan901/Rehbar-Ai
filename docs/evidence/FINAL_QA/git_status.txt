@@ -1,0 +1,46 @@
+## main...origin/main
+ M README.md
+ M app.py
+ M config.py
+ M docs/evidence/M02/automated/current/application_stdout.txt
+ M docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m01_overview.py__test_m01_overview_navigation_local_diagnostics_and_urdu[chromium]_failure.png
+ M docs/evidence/M02/automated/current/traces/tests_e2e_test_m01_overview.py__test_m01_overview_navigation_local_diagnostics_and_urdu[chromium].zip
+ M engine/rotation.py
+ M services/farm_report.py
+ M services/voice/__init__.py
+ M services/voice/dialogue.py
+ M services/voice/localization.py
+ M tests/auth_helpers.py
+ M tests/e2e/helpers.py
+ M tests/e2e/test_d01_browser_isolation.py
+ M tests/test_assistant_context.py
+ M tests/test_config.py
+ M tests/test_m05_runtime_scope.py
+ M tests/test_voice_foundation.py
+ M ui/layout.py
+ M ui/translations.py
+ M ui/voice_input.py
+ M ui/voice_translations.py
+ M views/auth.py
+?? data/regions.yaml
+?? docs/evidence/AGENTIC_UPGRADES/
+?? docs/evidence/FINAL_QA/
+?? docs/reports/REHBAR_QA_REPORT.md
+?? docs/reports/Rehbar_Presentation.pptx
+?? scripts/alert_worker.py
+?? services/alert_engine.py
+?? services/batai.py
+?? services/call_agent.py
+?? services/copilot_orchestrator.py
+?? services/global_units.py
+?? services/govt_bridge.py
+?? services/regions.py
+?? services/season_planner.py
+?? services/watchdog_agent.py
+?? storage/extension_tables.py
+?? tests/test_agentic_upgrades.py
+?? tests/test_rehbar_agents.py
+?? views/call_session.py
+?? views/copilot_home.py
+?? views/govt_portal.py
+?? views/season_planner.py

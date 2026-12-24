@@ -1,0 +1,261 @@
+{
+  "workflow_requests": 49,
+  "actual_calls": 30,
+  "accepted": 25,
+  "rejected_after_call": 5,
+  "preflight_fallback": 19,
+  "complete_accepted": 18,
+  "numeric_accepted": 23,
+  "numeric_tokens_in_context": 23,
+  "median_call_workflow_ms": 1773.0,
+  "max_call_workflow_ms": 6207,
+  "median_accepted_tokens_per_second": 18.91404625165214,
+  "scored": [
+    {
+      "id": "en-01",
+      "complete": false,
+      "numeric_tokens": [],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "wrong requested field or partial multipart answer"
+    },
+    {
+      "id": "en-04",
+      "complete": true,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "en-10",
+      "complete": false,
+      "numeric_tokens": [
+        "121.3063"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "wrong requested field or partial multipart answer"
+    },
+    {
+      "id": "ur-03",
+      "complete": true,
+      "numeric_tokens": [
+        "121.3063"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "ur-04",
+      "complete": true,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "ur-10",
+      "complete": false,
+      "numeric_tokens": [
+        "121.3063"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "wrong requested field or partial multipart answer"
+    },
+    {
+      "id": "pa-01",
+      "complete": false,
+      "numeric_tokens": [],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "wrong requested field or partial multipart answer"
+    },
+    {
+      "id": "pa-03",
+      "complete": true,
+      "numeric_tokens": [
+        "121.3063"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "pa-10",
+      "complete": false,
+      "numeric_tokens": [
+        "121.3063"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "wrong requested field or partial multipart answer"
+    },
+    {
+      "id": "extra-en-02",
+      "complete": true,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-en-03",
+      "complete": true,
+      "numeric_tokens": [
+        "121.3063"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-en-04",
+      "complete": true,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-en-05",
+      "complete": true,
+      "numeric_tokens": [
+        "121.3063"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-en-06",
+      "complete": true,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-ur-01",
+      "complete": false,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "wrong requested field or partial multipart answer"
+    },
+    {
+      "id": "extra-ur-02",
+      "complete": true,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-ur-04",
+      "complete": true,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-ur-06",
+      "complete": true,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-ur-07",
+      "complete": false,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "wrong requested field or partial multipart answer"
+    },
+    {
+      "id": "extra-pa-01",
+      "complete": true,
+      "numeric_tokens": [
+        "121.3063"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-pa-02",
+      "complete": true,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-pa-03",
+      "complete": true,
+      "numeric_tokens": [
+        "121.3063"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-pa-04",
+      "complete": true,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-pa-05",
+      "complete": true,
+      "numeric_tokens": [
+        "121.3063"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    },
+    {
+      "id": "extra-pa-06",
+      "complete": true,
+      "numeric_tokens": [
+        "18.7812"
+      ],
+      "numbers_in_context": true,
+      "private_values_absent": true,
+      "note": "requested field answered"
+    }
+  ]
+}

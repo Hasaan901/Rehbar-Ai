@@ -1,0 +1,240 @@
+{
+  "module": "M03",
+  "run_id": "run_20261214T231557+0500",
+  "started_at": "2026-12-14T23:15:57.525368+05:00",
+  "finished_at": "2026-12-14T23:16:27.419591+05:00",
+  "environment": {
+    "python": "3.13.9",
+    "python_executable": ".venv/bin/python",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "browser_engine": "Chromium",
+    "packages": {
+      "pytest": "9.0.2",
+      "pytest-playwright": "0.10.0",
+      "playwright": "1.66.0",
+      "streamlit": "1.53.0"
+    },
+    "chromium_executable_available": true,
+    "chromium_executable": "Google Chrome for Testing",
+    "environment_ok": true
+  },
+  "browser_runtime": {
+    "browser": "chromium",
+    "version": "160.0.8195.19",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    }
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "screenshots": [
+    "crop_knowledge_english.png",
+    "crop_knowledge_punjabi.png",
+    "crop_knowledge_urdu.png",
+    "crop_source_details.png",
+    "diagnostic_probe_failure.png",
+    "farm_create_english.png",
+    "farm_delete_confirmation.png",
+    "farm_edit_english.png",
+    "farm_empty_english.png",
+    "farm_profile_urdu.png",
+    "farm_restart_persistence.png",
+    "farm_saved_english.png",
+    "farm_saved_urdu.png",
+    "farm_validation_error.png",
+    "overview_diagnostics.png",
+    "overview_english.png",
+    "overview_punjabi.png",
+    "overview_punjabi_mobile.png",
+    "overview_urdu.png",
+    "tests_e2e_test_m03_knowledge_base.py__test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium]_failure.png"
+  ],
+  "trace_files": [
+    "diagnostic_probe.zip",
+    "tests_e2e_test_m03_knowledge_base.py__test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium].zip"
+  ],
+  "artifacts": [
+    {
+      "path": "acceptance_results.json",
+      "size_bytes": 1577,
+      "sha256": "b7c39d8b60b0ed40493db93a63f9e5b698ebbb06194187e467ea06953d62f8e5"
+    },
+    {
+      "path": "application_stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "application_stdout.txt",
+      "size_bytes": 446,
+      "sha256": "cf7f8831a551872923a5d63a7197fce01d4fe3414862610bf89f9c45e0d2dfe3"
+    },
+    {
+      "path": "browser_console.json",
+      "size_bytes": 414475,
+      "sha256": "a2c317fcdf8638eb1036fb06d910ca0856940f30131442efc9f8d971ca161602"
+    },
+    {
+      "path": "browser_runtime.json",
+      "size_bytes": 116,
+      "sha256": "effdf1c4905eac9ef80ed3aa0b96c5cf3481e9833364da048e7e51e52dc73e0c"
+    },
+    {
+      "path": "browser_test_results.txt",
+      "size_bytes": 6633,
+      "sha256": "58c48d676d74119fbe3dbce469d39033047bee3f31730003d0cb6c1ff3e4ce8f"
+    },
+    {
+      "path": "compile_check.txt",
+      "size_bytes": 153,
+      "sha256": "f8d6ef3d32f0350bc7ef31c3f876af71c0a897b5dd8a2a8ac0c66f68044f9299"
+    },
+    {
+      "path": "dependency_check.txt",
+      "size_bytes": 101,
+      "sha256": "51d276b2917cc4dc86ee6ad788c50af24bccffccef492aa19c22ddeaf9eb058f"
+    },
+    {
+      "path": "environment.json",
+      "size_bytes": 492,
+      "sha256": "b8916065c382f32a9ace793f63c9535f00eb8b1e4244434ffd05ed2e8d61faad"
+    },
+    {
+      "path": "pytest_results.txt",
+      "size_bytes": 275,
+      "sha256": "6595232325eb8096ba0b2520e3344c8ad2e0ff60c56100e58f0d65b16e75f599"
+    },
+    {
+      "path": "review_archive.txt",
+      "size_bytes": 134,
+      "sha256": "dee6a5d0a15560a3c603a145d88f63e9c9e37ca719ab2ac0ec6785366060b94e"
+    },
+    {
+      "path": "screenshots/crop_knowledge_english.png",
+      "size_bytes": 127882,
+      "sha256": "34f7ccd606cdceb5a6aa206dd840b2bcf659dbe226f394cc3377bb690168266f"
+    },
+    {
+      "path": "screenshots/crop_knowledge_punjabi.png",
+      "size_bytes": 114108,
+      "sha256": "426425d75dd8aeae047e4d0a2d13daa0290ce0e25a01ac72e73ee0308d6924fa"
+    },
+    {
+      "path": "screenshots/crop_knowledge_urdu.png",
+      "size_bytes": 121293,
+      "sha256": "b90b7cb29dcd38057a9d29bf243fe1d58af6728ba7fb89219d6364ada986a4ea"
+    },
+    {
+      "path": "screenshots/crop_source_details.png",
+      "size_bytes": 423846,
+      "sha256": "fa5e988724e42d113c094c30914eda489bd312f041f4366bc53dbabd5cf3ed24"
+    },
+    {
+      "path": "screenshots/diagnostic_probe_failure.png",
+      "size_bytes": 237667,
+      "sha256": "a960ced83e2743e832bfc457a0ddad49d4ebc3b2a0b3d1eba7f98d3da40a9a05"
+    },
+    {
+      "path": "screenshots/farm_create_english.png",
+      "size_bytes": 144422,
+      "sha256": "58a72c72497dcfd11cb16954ceec535ab05ae2df484160349fa399fcb319dbc2"
+    },
+    {
+      "path": "screenshots/farm_delete_confirmation.png",
+      "size_bytes": 172025,
+      "sha256": "d106e1b231617902c2b894e1b8b49beead28e24025b292d21f7118d3ddda2e10"
+    },
+    {
+      "path": "screenshots/farm_edit_english.png",
+      "size_bytes": 163781,
+      "sha256": "0a00579294aeae49c513fff69752d840d6240a510f01f0ecefba1ed191848e78"
+    },
+    {
+      "path": "screenshots/farm_empty_english.png",
+      "size_bytes": 134080,
+      "sha256": "ed05a47723622b5e1c62cbaca7a3e7d1a970e900db4c6fc2490feb8c569f5b3c"
+    },
+    {
+      "path": "screenshots/farm_profile_urdu.png",
+      "size_bytes": 191881,
+      "sha256": "45e251a3ac3817c100ddd050d4329b3535901b8b3e685d1bbbf0d03f0bd3f3fc"
+    },
+    {
+      "path": "screenshots/farm_restart_persistence.png",
+      "size_bytes": 150714,
+      "sha256": "b93ac87642970cf1ad227a53316fd2107e8f76589aa4676d36ee7b7adb667f2d"
+    },
+    {
+      "path": "screenshots/farm_saved_english.png",
+      "size_bytes": 163986,
+      "sha256": "603cd14a0e23594f681ecdf1e51cbb0503c617c1da085e16fcbd795094448f9d"
+    },
+    {
+      "path": "screenshots/farm_saved_urdu.png",
+      "size_bytes": 191917,
+      "sha256": "619d15d15b8dd042150ecddfdf1841737d49a99323c672ad41bc86732657787a"
+    },
+    {
+      "path": "screenshots/farm_validation_error.png",
+      "size_bytes": 197671,
+      "sha256": "ba3d000694267e3ee232baa6243eabb3049d6cea3e1a48c969c1aaa7a7443e9e"
+    },
+    {
+      "path": "screenshots/overview_diagnostics.png",
+      "size_bytes": 135830,
+      "sha256": "85bbab962d04a0c4104b5755c06e9dd47571408232653157d0a92655b5e74aae"
+    },
+    {
+      "path": "screenshots/overview_english.png",
+      "size_bytes": 330223,
+      "sha256": "6de5f6b2d1d5b37ba809ed26eba561f3547477c167689db4a034085c4a456fe3"
+    },
+    {
+      "path": "screenshots/overview_punjabi.png",
+      "size_bytes": 358126,
+      "sha256": "960b32b13f944b3971fcf023848a9f7136330b477277827a7510db4d9ce57b98"
+    },
+    {
+      "path": "screenshots/overview_punjabi_mobile.png",
+      "size_bytes": 230217,
+      "sha256": "93d8f00462e2dbbf8436a078b9e1119d01d3ec159c571d9d8f9a9434b94e8a40"
+    },
+    {
+      "path": "screenshots/overview_urdu.png",
+      "size_bytes": 394350,
+      "sha256": "bb9d9384d2ccad4529549861c784931a28e0c219db6a5dbe5e39e65f1121c415"
+    },
+    {
+      "path": "screenshots/tests_e2e_test_m03_knowledge_base.py__test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium]_failure.png",
+      "size_bytes": 62404,
+      "sha256": "ef3f83e99c2ff9f846ca26326c2d4d585c9b6fc5cfe453e0b26f01b535309699"
+    },
+    {
+      "path": "traces/diagnostic_probe.zip",
+      "size_bytes": 765948,
+      "sha256": "03bf3bfd24b256277471e146bb391cebc580bcf1d1581e627a75c9db67174ccf"
+    },
+    {
+      "path": "traces/tests_e2e_test_m03_knowledge_base.py__test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium].zip",
+      "size_bytes": 5472099,
+      "sha256": "783e4dbaffd2245ba20fe62bf87146c5fabb9d7ebb54f9e8aea535beeddb2cd0"
+    },
+    {
+      "path": "verification_summary.md",
+      "size_bytes": 1704,
+      "sha256": "6a8a67db201928dfb218b0ebeb792a905d3d0b9314159531204d3c6e823a800d"
+    }
+  ],
+  "updated_implementation_report": {
+    "path": "docs/reports/M03_IMPLEMENTATION.md",
+    "sha256": "a2c058cc10981d0afadeddc927e2b77ce867a9dbd31a71916519bbc9d85e28b4"
+  }
+}

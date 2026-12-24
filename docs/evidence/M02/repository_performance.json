@@ -1,0 +1,35 @@
+{
+  "conditions": {
+    "python": "3.13.9",
+    "database": "temporary local SQLite file",
+    "iterations_per_operation": 30,
+    "profile_record": "synthetic; no user records",
+    "timing": "perf_counter_ns; includes short-lived SQLite connection open/close; write operations include validation"
+  },
+  "operations": {
+    "create": {
+      "samples": 30,
+      "median_ms": 0.3335,
+      "mean_ms": 0.3479,
+      "max_ms": 0.5912
+    },
+    "read": {
+      "samples": 30,
+      "median_ms": 0.0991,
+      "mean_ms": 0.1407,
+      "max_ms": 1.2033
+    },
+    "update": {
+      "samples": 30,
+      "median_ms": 0.3073,
+      "mean_ms": 0.3104,
+      "max_ms": 0.4032
+    },
+    "delete": {
+      "samples": 30,
+      "median_ms": 0.2863,
+      "mean_ms": 0.2884,
+      "max_ms": 0.3558
+    }
+  }
+}

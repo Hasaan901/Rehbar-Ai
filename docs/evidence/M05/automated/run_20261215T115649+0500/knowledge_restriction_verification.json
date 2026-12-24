@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "catalog_computational_use_allows_scoring": false,
+  "candidate_factor_scores_from_catalog": null,
+  "profitability_in_m05": false,
+  "climate_exposure_converted_to_scores": false,
+  "water_rainfall_irrigation_conflated": false,
+  "soil_evidence_used_as_exclusion": false,
+  "catalog_version": "0b4b73338fc2d8adda54263f21afcf5e654fdaf717f3f0bc5c8deecebce45675"
+}

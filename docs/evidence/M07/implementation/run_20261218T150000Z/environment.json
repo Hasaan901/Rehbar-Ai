@@ -1,0 +1,13 @@
+{
+  "ollama_version": "0.40.21",
+  "model_id": "qwen2.5:7b",
+  "reported_model_size": "4.7 GB",
+  "host_observation": "Apple M4 MacBook Air, 16 GB unified memory",
+  "live_model_cases": 3,
+  "latency_ms": {
+    "en": 5065,
+    "ur": 4279,
+    "pa": 3697
+  },
+  "note": "Single request per language. Host observations and this small sample do not imply broad device compatibility or performance."
+}

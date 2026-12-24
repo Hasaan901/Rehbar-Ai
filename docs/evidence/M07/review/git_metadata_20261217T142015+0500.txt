@@ -1,0 +1,5 @@
+Commit: b2d3d5f64ab85b133c069b23f0197a3eefffa6fb
+Branch: m06-economic-analysis
+Subject: Correct M07-A evidence contract after review
+Committed M07-A-R1 implementation, tests and documentation.
+The shared checkout retains unrelated uncommitted M05/M06 reports, assessor/review scripts, one M06 test, and prior M05/M06 review evidence. These changes are excluded from this archive.

@@ -1,0 +1,4 @@
+docs/evidence/M10/final_run_20261218T104140Z/full_regression.log:46: trailing whitespace.
++E         
+docs/evidence/M10/final_run_20261218T104140Z/startup_streamlit.log:12: trailing whitespace.
++            

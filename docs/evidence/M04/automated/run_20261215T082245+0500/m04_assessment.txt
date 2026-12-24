@@ -1,0 +1,3 @@
+Duration: 0.03s
+Exit status: 0
+{"status": "READY FOR REVIEW", "criteria": 58, "failed": []}

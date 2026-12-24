@@ -1,0 +1,15 @@
+Final focused M07 suite:
+KISAN_REVIEW_EVIDENCE_DIR="$PWD/docs/evidence/M07/implementation/run_20261218T150000Z" KISAN_CLIMATE_REQUEST_AUDIT="$PWD/docs/evidence/M07/implementation/run_20261218T150000Z/climate_request_audit.json" KISAN_REVIEW_NO_LIVE_WEATHER=1 .venv/bin/pytest -q tests/test_assistant.py tests/test_assistant_evidence.py tests/test_assistant_workflow.py tests/test_assistant_context.py tests/test_app.py tests/e2e/test_m07_assistant.py
+Result: 159 passed in 13.54s.
+
+Final complete suite:
+KISAN_REVIEW_EVIDENCE_DIR="$PWD/docs/evidence/M07/implementation/run_20261218T150000Z" KISAN_CLIMATE_REQUEST_AUDIT="$PWD/docs/evidence/M07/implementation/run_20261218T150000Z/climate_request_audit.json" KISAN_REVIEW_NO_LIVE_WEATHER=1 .venv/bin/pytest -q
+Result: 460 passed in 85.91s.
+
+Initial diagnostic run (before configured harness and M07 scope guard update):
+KISAN_REVIEW_EVIDENCE_DIR="$PWD/docs/evidence/M07/implementation/run_20261218T150000Z" .venv/bin/pytest -q
+Result: 450 passed, 4 failed in 81.69s. Failures: one M01 Chromium navigation assertion still expecting the former assistant placeholder, two M04 Chromium tests had missing KISAN_CLIMATE_REQUEST_AUDIT, and the M05 runtime scope test still required assistant placeholder routing. Exact failure log is `full_pytest.log`; this is not the final acceptance result.
+
+Live evaluation:
+.venv/bin/python docs/evidence/M07/implementation/run_20261218T150000Z/evaluate_live.py
+Result: 24 cases; three genuine local model calls (one per language), 15 deterministic mock cases, and six adversarial probes. See `evaluation_24_cases.json` and `live_evaluation_execution.log`.

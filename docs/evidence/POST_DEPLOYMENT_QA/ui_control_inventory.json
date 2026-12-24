@@ -1,0 +1,447 @@
+[
+  {
+    "path": "app.py",
+    "line": 55,
+    "control": "radio"
+  },
+  {
+    "path": "app.py",
+    "line": 65,
+    "control": "radio"
+  },
+  {
+    "path": "views/assistant.py",
+    "line": 50,
+    "control": "expander"
+  },
+  {
+    "path": "views/assistant.py",
+    "line": 100,
+    "control": "button"
+  },
+  {
+    "path": "views/assistant.py",
+    "line": 102,
+    "control": "text_area"
+  },
+  {
+    "path": "views/assistant.py",
+    "line": 103,
+    "control": "button"
+  },
+  {
+    "path": "views/climate.py",
+    "line": 51,
+    "control": "button"
+  },
+  {
+    "path": "views/climate.py",
+    "line": 98,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/climate.py",
+    "line": 102,
+    "control": "checkbox"
+  },
+  {
+    "path": "views/climate.py",
+    "line": 111,
+    "control": "radio"
+  },
+  {
+    "path": "views/climate.py",
+    "line": 124,
+    "control": "toggle"
+  },
+  {
+    "path": "views/climate.py",
+    "line": 135,
+    "control": "checkbox"
+  },
+  {
+    "path": "views/climate.py",
+    "line": 138,
+    "control": "button"
+  },
+  {
+    "path": "views/climate.py",
+    "line": 140,
+    "control": "button"
+  },
+  {
+    "path": "views/climate.py",
+    "line": 235,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/climate.py",
+    "line": 250,
+    "control": "expander"
+  },
+  {
+    "path": "views/dashboard.py",
+    "line": 140,
+    "control": "expander"
+  },
+  {
+    "path": "views/dashboard.py",
+    "line": 169,
+    "control": "button"
+  },
+  {
+    "path": "views/dashboard.py",
+    "line": 195,
+    "control": "button"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 57,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 60,
+    "control": "text_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 61,
+    "control": "date_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 69,
+    "control": "text_area"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 70,
+    "control": "text_area"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 76,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 82,
+    "control": "checkbox"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 85,
+    "control": "number_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 94,
+    "control": "number_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 96,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 97,
+    "control": "number_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 102,
+    "control": "checkbox"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 105,
+    "control": "number_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 115,
+    "control": "number_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 139,
+    "control": "checkbox"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 143,
+    "control": "checkbox"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 166,
+    "control": "checkbox"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 176,
+    "control": "number_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 179,
+    "control": "number_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 182,
+    "control": "number_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 200,
+    "control": "multiselect"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 202,
+    "control": "multiselect"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 209,
+    "control": "expander"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 210,
+    "control": "number_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 212,
+    "control": "number_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 216,
+    "control": "number_input"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 283,
+    "control": "button"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 424,
+    "control": "button"
+  },
+  {
+    "path": "views/economics.py",
+    "line": 427,
+    "control": "download_button"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 171,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 180,
+    "control": "button"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 188,
+    "control": "button"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 194,
+    "control": "button"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 200,
+    "control": "button"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 206,
+    "control": "button"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 228,
+    "control": "button"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 238,
+    "control": "button"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 242,
+    "control": "button"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 247,
+    "control": "button"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 269,
+    "control": "text_input"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 270,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 274,
+    "control": "text_input"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 275,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 282,
+    "control": "text_input"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 283,
+    "control": "text_input"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 286,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 291,
+    "control": "text_input"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 293,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 296,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 299,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 308,
+    "control": "text_input"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 309,
+    "control": "text_input"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 311,
+    "control": "button"
+  },
+  {
+    "path": "views/farm_profile.py",
+    "line": 312,
+    "control": "button"
+  },
+  {
+    "path": "views/knowledge_library.py",
+    "line": 28,
+    "control": "expander"
+  },
+  {
+    "path": "views/overview.py",
+    "line": 172,
+    "control": "button"
+  },
+  {
+    "path": "views/report.py",
+    "line": 36,
+    "control": "button"
+  },
+  {
+    "path": "views/report.py",
+    "line": 56,
+    "control": "download_button"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 125,
+    "control": "checkbox"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 134,
+    "control": "expander"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 143,
+    "control": "checkbox"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 150,
+    "control": "slider"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 171,
+    "control": "checkbox"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 182,
+    "control": "expander"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 391,
+    "control": "download_button"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 428,
+    "control": "button"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 447,
+    "control": "selectbox"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 458,
+    "control": "radio"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 466,
+    "control": "checkbox"
+  },
+  {
+    "path": "views/rotation.py",
+    "line": 494,
+    "control": "button"
+  }
+]

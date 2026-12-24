@@ -1,0 +1,25 @@
+ .gitignore                                |   2 +-
+ README.md                                 |  26 ++-
+ app.py                                    |  62 ++++--
+ assets/styles.css                         |  41 +++-
+ config.py                                 |  19 +-
+ docs/ARCHITECTURE.md                      |  14 +-
+ docs/DEVELOPMENT_STATUS.md                |   8 +-
+ docs/evidence/M01/README.txt              |  12 +-
+ docs/evidence/M01/application_startup.txt |   8 +-
+ docs/evidence/M01/dependency_check.txt    |   2 +-
+ docs/evidence/M01/environment.txt         |  19 +-
+ docs/evidence/M01/git_status.txt          |  72 ++++---
+ docs/evidence/M01/model_benchmark.json    |  73 +++++--
+ docs/evidence/M01/ollama_unavailable.txt  |  11 +-
+ docs/evidence/M01/pytest_results.txt      |   2 +-
+ docs/reports/M01_IMPLEMENTATION.md        |  76 ++++++--
+ scripts/benchmark_model.py                |  25 ++-
+ storage/database.py                       | 140 ++++++++++++--
+ tests/test_app.py                         | 303 +++++++++++++++++++++++++++---
+ tests/test_config.py                      |   6 +-
+ tests/test_database.py                    | 109 ++++++++++-
+ ui/translations.py                        | 152 ++++++++++++++-
+ views/overview.py                         | 166 ++++++++++++++--
+ views/placeholders.py                     |   2 +-
+ 24 files changed, 1160 insertions(+), 190 deletions(-)

@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "ranking_status": "unranked_evidence_first",
+  "blocking_reason_codes": [
+    "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+  ],
+  "candidate_count": 3,
+  "all_catalog_scores_unavailable": true,
+  "useful_unranked_information": [
+    "candidate scope",
+    "baseline and transition role",
+    "descriptive crop facts",
+    "factor source IDs",
+    "matching climate context"
+  ]
+}

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="9" failures="0" skipped="0" tests="9" time="0.092" timestamp="2026-12-16T20:43:42.116237+05:00" hostname="Hasaans-MacBook-Air.local"><testcase classname="tests.e2e.test_m01_overview" name="test_m01_overview_navigation_local_diagnostics_and_urdu[chromium]" time="0.000"><error message="failed on setup with &quot;PermissionError: [Errno 1] Operation not permitted&quot;">@pytest.fixture(scope="session")
+    def application() -&gt; IsolatedApplication:
+&gt;       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;tests.e2e.conftest.IsolatedApplication object at 0x109367230&gt;
+
+    def _available_port(self) -&gt; int:
+        with socket.socket() as listener:
+&gt;           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError</error></testcase><testcase classname="tests.e2e.test_m02_farm_profile" name="test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium]" time="0.000"><error message="failed on setup with &quot;PermissionError: [Errno 1] Operation not permitted&quot;">@pytest.fixture(scope="session")
+    def application() -&gt; IsolatedApplication:
+&gt;       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;tests.e2e.conftest.IsolatedApplication object at 0x109367230&gt;
+
+    def _available_port(self) -&gt; int:
+        with socket.socket() as listener:
+&gt;           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError</error></testcase><testcase classname="tests.e2e.test_m03_knowledge_base" name="test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium]" time="0.000"><error message="failed on setup with &quot;PermissionError: [Errno 1] Operation not permitted&quot;">@pytest.fixture(scope="session")
+    def application() -&gt; IsolatedApplication:
+&gt;       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;tests.e2e.conftest.IsolatedApplication object at 0x109367230&gt;
+
+    def _available_port(self) -&gt; int:
+        with socket.socket() as listener:
+&gt;           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError</error></testcase><testcase classname="tests.e2e.test_m04_climate" name="test_m04_offline_climate_dashboard_localization_and_evidence[chromium]" time="0.000"><error message="failed on setup with &quot;PermissionError: [Errno 1] Operation not permitted&quot;">@pytest.fixture(scope="session")
+    def application() -&gt; IsolatedApplication:
+&gt;       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;tests.e2e.conftest.IsolatedApplication object at 0x109367230&gt;
+
+    def _available_port(self) -&gt; int:
+        with socket.socket() as listener:
+&gt;           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError</error></testcase><testcase classname="tests.e2e.test_m04_climate" name="test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium]" time="0.000"><error message="failed on setup with &quot;PermissionError: [Errno 1] Operation not permitted&quot;">@pytest.fixture(scope="session")
+    def application() -&gt; IsolatedApplication:
+&gt;       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;tests.e2e.conftest.IsolatedApplication object at 0x109367230&gt;
+
+    def _available_port(self) -&gt; int:
+        with socket.socket() as listener:
+&gt;           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError</error></testcase><testcase classname="tests.e2e.test_m05_rotation" name="test_m05_rotation_evidence_first_scenario_locales_and_privacy[chromium]" time="0.000"><error message="failed on setup with &quot;PermissionError: [Errno 1] Operation not permitted&quot;">@pytest.fixture(scope="session")
+    def application() -&gt; IsolatedApplication:
+&gt;       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;tests.e2e.conftest.IsolatedApplication object at 0x109367230&gt;
+
+    def _available_port(self) -&gt; int:
+        with socket.socket() as listener:
+&gt;           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError</error></testcase><testcase classname="tests.e2e.test_m05_rotation" name="test_m05_corrective_browser_states[chromium]" time="0.000"><error message="failed on setup with &quot;PermissionError: [Errno 1] Operation not permitted&quot;">@pytest.fixture(scope="session")
+    def application() -&gt; IsolatedApplication:
+&gt;       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;tests.e2e.conftest.IsolatedApplication object at 0x109367230&gt;
+
+    def _available_port(self) -&gt; int:
+        with socket.socket() as listener:
+&gt;           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError</error></testcase><testcase classname="tests.e2e.test_m06_economics" name="test_m06_economic_workflow_and_review_screenshots[chromium]" time="0.000"><error message="failed on setup with &quot;PermissionError: [Errno 1] Operation not permitted&quot;">@pytest.fixture(scope="session")
+    def application() -&gt; IsolatedApplication:
+&gt;       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;tests.e2e.conftest.IsolatedApplication object at 0x109367230&gt;
+
+    def _available_port(self) -&gt; int:
+        with socket.socket() as listener:
+&gt;           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError</error></testcase><testcase classname="tests.e2e.test_m99_diagnostics" name="test_browser_diagnostic_capture_probe[chromium]" time="0.000"><error message="failed on setup with &quot;PermissionError: [Errno 1] Operation not permitted&quot;">@pytest.fixture(scope="session")
+    def application() -&gt; IsolatedApplication:
+&gt;       app = IsolatedApplication()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/conftest.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/e2e/conftest.py:40: in __init__
+    self.start()
+tests/e2e/conftest.py:56: in start
+    self.port = self._available_port()
+                ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;tests.e2e.conftest.IsolatedApplication object at 0x109367230&gt;
+
+    def _available_port(self) -&gt; int:
+        with socket.socket() as listener:
+&gt;           listener.bind(("127.0.0.1", 0))
+E           PermissionError: [Errno 1] Operation not permitted
+
+tests/e2e/conftest.py:48: PermissionError</error></testcase></testsuite></testsuites>

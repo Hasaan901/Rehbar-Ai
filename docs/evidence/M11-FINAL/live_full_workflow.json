@@ -1,0 +1,115 @@
+{
+  "hardware": "Apple MacBook Air M4 (ARM64), 16 GB RAM, Python 3.13.9",
+  "mocked_providers_used": false,
+  "memory_baseline": {
+    "python_rss_mb": 40.0,
+    "ollama_rss_mb": 36.0,
+    "combined_rss_mb": 76.0
+  },
+  "farm_profile_dialogue": [
+    {
+      "turn": 1,
+      "source_text": "کسان فارم",
+      "asr_transcript": "دیسان فایم",
+      "asr_confidence": 0.4235,
+      "asr_uncertain": true,
+      "dialogue_status": "collecting",
+      "next_field": "district_id",
+      "reply_text": "آپ کا فارم کس ضلع میں ہے؟ شیخوپورہ، فیصل آباد، یا بہاولپور؟",
+      "turn_latency_ms": 5455.3
+    },
+    {
+      "turn": 2,
+      "source_text": "میرا ضلع فیصل آباد ہے اور اگلا موسم خریف ہے۔",
+      "asr_transcript": "میرا زلا فیصل آباد ہے اور ادلا موسم خریف ہے",
+      "asr_confidence": 0.7311,
+      "asr_uncertain": false,
+      "dialogue_status": "collecting",
+      "next_field": "acreage",
+      "reply_text": "آپ کی زمین کتنے ایکڑ یا کنال ہے؟",
+      "turn_latency_ms": 1059.4
+    },
+    {
+      "turn": 3,
+      "source_text": "پچھلی فصل گندم تھی۔",
+      "asr_transcript": "پیچھ لیئے ایک فصل گندم تھی",
+      "asr_confidence": 0.5776,
+      "asr_uncertain": false,
+      "dialogue_status": "collecting",
+      "next_field": "acreage",
+      "reply_text": "آپ کی زمین کتنے ایکڑ یا کنال ہے؟",
+      "turn_latency_ms": 828.8
+    },
+    {
+      "turn": 4,
+      "source_text": "میرا رقبہ 5 ایکڑ ہے اور پکی آبپاشی ہے اور میرا مٹی ہے۔",
+      "asr_transcript": "میرا رتبپا ایکر ہے اور پوکی آباشی ہے اور میرا مٹی ہے",
+      "asr_confidence": 0.7205,
+      "asr_uncertain": false,
+      "dialogue_status": "collecting",
+      "next_field": "acreage",
+      "reply_text": "آپ کی زمین کتنے ایکڑ یا کنال ہے؟",
+      "turn_latency_ms": 1266.0
+    },
+    {
+      "turn": 5,
+      "source_text": "اس موسم کا بجٹ 2 لاکھ روپے ہے اور مٹی کا پی ایچ نہیں ہے۔",
+      "asr_transcript": "اس موسم کا بجید سو لاکھ روپے ہے اور مٹی کا پی اس نہیں ہے",
+      "asr_confidence": 0.619,
+      "asr_uncertain": false,
+      "dialogue_status": "collecting",
+      "next_field": "acreage",
+      "reply_text": "آپ کی زمین کتنے ایکڑ یا کنال ہے؟",
+      "turn_latency_ms": 1283.2
+    }
+  ],
+  "qa_evidence_turns": [
+    {
+      "label": "cold_turn",
+      "source_question": "تاریخی بارش کتنی ہوئی ہے؟",
+      "asr_transcript": "تاریخی بارش کتنی ہوئی ہے؟",
+      "asr_ms": 632.7,
+      "orch_and_tts_ms": 623.4,
+      "total_e2e_ms": 1420.0,
+      "status": "missing_evidence",
+      "missing_reason": "no_active_farm",
+      "reply_text": "ابھی شواہد مکمل نہیں ہیں: فعال فارم موجود نہیں۔ اس لیے میں اندازے سے جواب نہیں دے سکتا۔",
+      "tts_generated_bytes": 236076,
+      "tts_license": "CC-BY-NC-4.0"
+    },
+    {
+      "label": "warm_turn",
+      "source_question": "ہمارے فارم کے شواہد کے بارے میں بتائیں۔",
+      "asr_transcript": "ہمارے فارم کے شواہت کے بارے میں بتایں",
+      "asr_ms": 684.7,
+      "orch_and_tts_ms": 604.9,
+      "total_e2e_ms": 1526.2,
+      "status": "missing_evidence",
+      "missing_reason": "no_active_farm",
+      "reply_text": "ابھی شواہد مکمل نہیں ہیں: فعال فارم موجود نہیں۔ اس لیے میں اندازے سے جواب نہیں دے سکتا۔",
+      "tts_generated_bytes": 249388,
+      "tts_license": "CC-BY-NC-4.0"
+    }
+  ],
+  "independent_native_audio_note": "Synthetic MMS-TTS Urdu audio used for automated end-to-end verification only. Independent consented native-speaker Urdu & Pakistani Punjabi (Shahmukhi) recordings are NOT bundled and remain required for formal WER/CER benchmarking.",
+  "profiles_before_confirmation": 0,
+  "collected_slots_after_voice": {
+    "farm_name": "دیسان فایم",
+    "district_id": "faisalabad",
+    "next_season": "kharif",
+    "previous_crop": "wheat",
+    "soil_texture": "loamy",
+    "seasonal_budget_pkr": 10000000
+  },
+  "ollama_model_available": true,
+  "memory_before_qa": {
+    "python_rss_mb": 1835.0,
+    "ollama_rss_mb": 36.8,
+    "combined_rss_mb": 1871.7
+  },
+  "memory_after_all_models": {
+    "python_rss_mb": 2233.8,
+    "ollama_rss_mb": 36.8,
+    "combined_rss_mb": 2270.6
+  }
+}

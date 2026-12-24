@@ -1,0 +1,12 @@
+Command: OLLAMA_BASE_URL=http://127.0.0.1:1 .venv/bin/python scripts/check_environment.py
+
+Observed diagnostics:
+Operating system: macOS-26.5.2-arm64-arm-64bit-Mach-O
+Architecture: arm64
+Python: 3.13.9
+Virtual environment: active
+Database: AVAILABLE — SQLite ready (schema 1).
+Ollama server: UNAVAILABLE — Ollama is unavailable. Start the local Ollama app or service.
+Selected model (qwen2.5:7b): UNAVAILABLE
+
+The unavailable-service address is a deliberate local refused-connection check; no external service was contacted.

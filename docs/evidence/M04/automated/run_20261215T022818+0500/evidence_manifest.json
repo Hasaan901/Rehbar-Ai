@@ -1,0 +1,327 @@
+{
+  "module": "M04",
+  "run_id": "run_20261215T022818+0500",
+  "started_at": "2026-12-15T02:28:18.001691+05:00",
+  "finished_at": "2026-12-15T02:29:35.394594+05:00",
+  "environment": {
+    "python": "3.13.9",
+    "python_executable": ".venv/bin/python",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "browser_engine": "Chromium",
+    "packages": {
+      "pytest": "9.0.2",
+      "pytest-playwright": "0.10.0",
+      "playwright": "1.66.0",
+      "streamlit": "1.53.0"
+    },
+    "chromium_executable_available": true,
+    "chromium_executable": "Google Chrome for Testing",
+    "environment_ok": true
+  },
+  "browser_runtime": {
+    "browser": "chromium",
+    "version": "160.0.8195.19",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    }
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "screenshots": [
+    "climate_empty_english.png",
+    "crop_knowledge_english.png",
+    "crop_knowledge_punjabi.png",
+    "crop_knowledge_urdu.png",
+    "crop_source_details.png",
+    "diagnostic_probe_failure.png",
+    "farm_create_english.png",
+    "farm_delete_confirmation.png",
+    "farm_delete_confirmation_punjabi.png",
+    "farm_edit_english.png",
+    "farm_empty_english.png",
+    "farm_profile_punjabi.png",
+    "farm_profile_urdu.png",
+    "farm_restart_persistence.png",
+    "farm_saved_english.png",
+    "farm_saved_punjabi.png",
+    "farm_saved_urdu.png",
+    "farm_validation_error.png",
+    "farm_validation_punjabi.png",
+    "overview_diagnostics.png",
+    "overview_english.png",
+    "overview_punjabi.png",
+    "overview_punjabi_mobile.png",
+    "overview_urdu.png",
+    "tests_e2e_test_m04_climate.py__test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium]_failure.png",
+    "tests_e2e_test_m04_climate.py__test_m04_offline_climate_dashboard_localization_and_evidence[chromium]_failure.png"
+  ],
+  "trace_files": [
+    "diagnostic_probe.zip",
+    "tests_e2e_test_m04_climate.py__test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium].zip",
+    "tests_e2e_test_m04_climate.py__test_m04_offline_climate_dashboard_localization_and_evidence[chromium].zip"
+  ],
+  "artifacts": [
+    {
+      "path": "acceptance_results.json",
+      "size_bytes": 1577,
+      "sha256": "c26219d82cd0002aba260c0fe9d963fb19a24d51d2050ef38971895ac67b2a80"
+    },
+    {
+      "path": "application_stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "application_stdout.txt",
+      "size_bytes": 446,
+      "sha256": "2a26b35532645448e83b1bacce19e7a1192ad15a05f3d109924fcceec044ed62"
+    },
+    {
+      "path": "browser_console.json",
+      "size_bytes": 621386,
+      "sha256": "d42b03f841e3c6f993b9762bcb5b688d1e067e6d1754ca8cfa644039d49c6290"
+    },
+    {
+      "path": "browser_runtime.json",
+      "size_bytes": 116,
+      "sha256": "effdf1c4905eac9ef80ed3aa0b96c5cf3481e9833364da048e7e51e52dc73e0c"
+    },
+    {
+      "path": "browser_test_results.txt",
+      "size_bytes": 13160,
+      "sha256": "8bef85584ba4efe9c798071ed7f1df6be25098b615908ea8c135dfe1631b6f9d"
+    },
+    {
+      "path": "compile_check.txt",
+      "size_bytes": 153,
+      "sha256": "f8d6ef3d32f0350bc7ef31c3f876af71c0a897b5dd8a2a8ac0c66f68044f9299"
+    },
+    {
+      "path": "dependency_check.txt",
+      "size_bytes": 101,
+      "sha256": "46fa1f4d743fc9591043acd7978694fb40b19729ab4a6b66b2ef745fad609830"
+    },
+    {
+      "path": "environment.json",
+      "size_bytes": 492,
+      "sha256": "b8916065c382f32a9ace793f63c9535f00eb8b1e4244434ffd05ed2e8d61faad"
+    },
+    {
+      "path": "genuine_provider_verification.json",
+      "size_bytes": 8803,
+      "sha256": "9e0317de9818efa8e0aba31fea43d645043d735e05cfb9f95a2cebe90544677d"
+    },
+    {
+      "path": "genuine_provider_verification.txt",
+      "size_bytes": 6808,
+      "sha256": "3a0e424d2bce853c16edd48ae5521b0a0b852b9441ab3aad8addd3299d29cded"
+    },
+    {
+      "path": "independent_crosscheck.txt",
+      "size_bytes": 1023,
+      "sha256": "76c0eb10329359d2cf02ff8c05515779400b11f3bdd4fcb8dafd994ef7fefb90"
+    },
+    {
+      "path": "m04_assessment.txt",
+      "size_bytes": 2703,
+      "sha256": "b0b8343d76782e12b76a60d79d7e7fea9d896e1cf7a8726c240298a80f4e7d3b"
+    },
+    {
+      "path": "missing_screenshots.json",
+      "size_bytes": 405,
+      "sha256": "42499bff64bb5aa7aedb4494ade8743e5266bd1c72b166898d0cb9fbeb59ae67"
+    },
+    {
+      "path": "numerical_cross_check.json",
+      "size_bytes": 2330,
+      "sha256": "a88b2758f749152a4be948ec2fe4f94aeef7d1b753f5aec526b94b4566e6c37f"
+    },
+    {
+      "path": "open_meteo_response.json",
+      "size_bytes": 716,
+      "sha256": "056d1b8e0e4b2eff2758f97821a850c4ad3fb42ec9377c83d3a5c726ccc493e2"
+    },
+    {
+      "path": "performance_measurements.json",
+      "size_bytes": 683,
+      "sha256": "330f262443db350300d31038d663d3697e452ed5b4a2e24803050b4c8714d09f"
+    },
+    {
+      "path": "prior_review_references.json",
+      "size_bytes": 1558,
+      "sha256": "9f49aed2fb6eebdb91a2e1fa62fe6ba169bbd224f2d8708fab69b1ea30fa8494"
+    },
+    {
+      "path": "pytest_results.txt",
+      "size_bytes": 276,
+      "sha256": "d18a8e3439143631711d761d2ecc8e4df4f1db97b37a23bf4edce707b5679244"
+    },
+    {
+      "path": "review_archive.txt",
+      "size_bytes": 112,
+      "sha256": "1abf9d5ee964b27770a25d7e681a948d716a69ef9b5f048f50458e6184939bf2"
+    },
+    {
+      "path": "screenshots/climate_empty_english.png",
+      "size_bytes": 123717,
+      "sha256": "0663953fa1706f9f278f3867273e55faecd32915cd00de2a06074c2e97ecb041"
+    },
+    {
+      "path": "screenshots/crop_knowledge_english.png",
+      "size_bytes": 707333,
+      "sha256": "f750dfa291ac008b25518b47b5e406d2c3ba3a30874896a94394dc41d91c2c5b"
+    },
+    {
+      "path": "screenshots/crop_knowledge_punjabi.png",
+      "size_bytes": 648684,
+      "sha256": "0d57cfa6b96b0756dd9cb7f084449778ea197510804fac1ccbf47a4e615c7e6e"
+    },
+    {
+      "path": "screenshots/crop_knowledge_urdu.png",
+      "size_bytes": 667733,
+      "sha256": "5956e3c13730e301f316acf3b732ba07cd3c614c1ef8a73f1a5d3e93775ada34"
+    },
+    {
+      "path": "screenshots/crop_source_details.png",
+      "size_bytes": 648684,
+      "sha256": "0d57cfa6b96b0756dd9cb7f084449778ea197510804fac1ccbf47a4e615c7e6e"
+    },
+    {
+      "path": "screenshots/diagnostic_probe_failure.png",
+      "size_bytes": 237045,
+      "sha256": "b06fa7c7039b72c76f1007d3cca70c0cc08d9edbb35f3d321376365e9b023bb9"
+    },
+    {
+      "path": "screenshots/farm_create_english.png",
+      "size_bytes": 168137,
+      "sha256": "5f8ae3e7e71e2473580f878344fd3f378cece4b04b8e2539910fa2b8b8af6a3b"
+    },
+    {
+      "path": "screenshots/farm_delete_confirmation.png",
+      "size_bytes": 203271,
+      "sha256": "8df6c03c1e0ca178f87d2bf2320a3cc76efe36086597179963c4d265ecc4d83f"
+    },
+    {
+      "path": "screenshots/farm_delete_confirmation_punjabi.png",
+      "size_bytes": 250344,
+      "sha256": "d96eae0db4b012363fffbaa9cf15e6d361d538049c3f84189a22f86217c2e84f"
+    },
+    {
+      "path": "screenshots/farm_edit_english.png",
+      "size_bytes": 196642,
+      "sha256": "80b7680040ea59253399d80c1af67671566c92db4759731c073965ef4078efdd"
+    },
+    {
+      "path": "screenshots/farm_empty_english.png",
+      "size_bytes": 145818,
+      "sha256": "977f10b194b9ce7186292285580be749aec34456d27127cfa71b5b8a7173f8da"
+    },
+    {
+      "path": "screenshots/farm_profile_punjabi.png",
+      "size_bytes": 186036,
+      "sha256": "2abb0383fba2286788ce162fb9c3ff63655376900b2ae17815b37cc5239a78a0"
+    },
+    {
+      "path": "screenshots/farm_profile_urdu.png",
+      "size_bytes": 200743,
+      "sha256": "434040e3cbc944751c40c589ad10dd9b08a8d6997026e1a7e56561fde7554133"
+    },
+    {
+      "path": "screenshots/farm_restart_persistence.png",
+      "size_bytes": 161244,
+      "sha256": "7f16b1bfdf9e567b70d526bc3d5cd420f84445cdaa33a81afd4803217b174b6c"
+    },
+    {
+      "path": "screenshots/farm_saved_english.png",
+      "size_bytes": 196850,
+      "sha256": "e71a246ae620d70aa0a971f8e38bd368ebd75f33191f98f276cdad72c45388d2"
+    },
+    {
+      "path": "screenshots/farm_saved_punjabi.png",
+      "size_bytes": 217269,
+      "sha256": "85d6c85ba35bab510bbfa399c7c91630ed2765ee7d1b70db00e199fc705ab1d8"
+    },
+    {
+      "path": "screenshots/farm_saved_urdu.png",
+      "size_bytes": 212646,
+      "sha256": "505016eb35f593c00d9ce3592394bff0009bf957b4b5f90b3b82b413e4c091d2"
+    },
+    {
+      "path": "screenshots/farm_validation_error.png",
+      "size_bytes": 228684,
+      "sha256": "51246dc6f3cb67b4fec736cf8af2bd456b1984fd7901a098f8b6dead612f0e30"
+    },
+    {
+      "path": "screenshots/farm_validation_punjabi.png",
+      "size_bytes": 231374,
+      "sha256": "911d3d50d08d416f69971ffec358f156a3642d3b8fc9733711baa4537b656205"
+    },
+    {
+      "path": "screenshots/overview_diagnostics.png",
+      "size_bytes": 110246,
+      "sha256": "b49010a2d7e895af4a18c804ef5ad793f6e2ad77701a59e8594d922172cac896"
+    },
+    {
+      "path": "screenshots/overview_english.png",
+      "size_bytes": 342041,
+      "sha256": "b569780edd0ac726c973b3a885a33e0250bc6fb0c9679b476610b077fb10479b"
+    },
+    {
+      "path": "screenshots/overview_punjabi.png",
+      "size_bytes": 388103,
+      "sha256": "283b8825168ab6dba99058f086e4886f148bfaec8dc7379cc34c876f1b0ba3a8"
+    },
+    {
+      "path": "screenshots/overview_punjabi_mobile.png",
+      "size_bytes": 244783,
+      "sha256": "080d5683ebae52051d399e1da6abad0d739378629ca326a6188e97944c74da5a"
+    },
+    {
+      "path": "screenshots/overview_urdu.png",
+      "size_bytes": 416495,
+      "sha256": "7522e5f261886be28958247a87db36102e3baa0df3d6e2f08784dbfba8048d85"
+    },
+    {
+      "path": "screenshots/tests_e2e_test_m04_climate.py__test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium]_failure.png",
+      "size_bytes": 123717,
+      "sha256": "0663953fa1706f9f278f3867273e55faecd32915cd00de2a06074c2e97ecb041"
+    },
+    {
+      "path": "screenshots/tests_e2e_test_m04_climate.py__test_m04_offline_climate_dashboard_localization_and_evidence[chromium]_failure.png",
+      "size_bytes": 122450,
+      "sha256": "aebf5e23a6cc5d05d387a575db039b22382889015eb0f609d12de43b23f86004"
+    },
+    {
+      "path": "traces/diagnostic_probe.zip",
+      "size_bytes": 732786,
+      "sha256": "0d47ff35622456fa35b29b8fdbe7d17de5490c4b89696a8ec1df268e812a9645"
+    },
+    {
+      "path": "traces/tests_e2e_test_m04_climate.py__test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium].zip",
+      "size_bytes": 1381238,
+      "sha256": "c91abd958ef0762042084e8a1baa60e7a41acf528ed5bf0e1f9039c167384b32"
+    },
+    {
+      "path": "traces/tests_e2e_test_m04_climate.py__test_m04_offline_climate_dashboard_localization_and_evidence[chromium].zip",
+      "size_bytes": 2256318,
+      "sha256": "34132b6fc674c435d96abf3ee0c97a1af4bc1a2ffb5b32b2e919cdbe624988fb"
+    },
+    {
+      "path": "verification_summary.md",
+      "size_bytes": 1704,
+      "sha256": "a2e966a7243e2c534521e48262798a621913bf5cb5ce50034b57557a6e28dce2"
+    }
+  ],
+  "updated_implementation_report": {
+    "path": "docs/reports/M04_IMPLEMENTATION.md",
+    "sha256": "63c8b8154d8bf4bfb454648a49dc13e08d4eb3b571e22f551de3ec1272691a6e"
+  }
+}

@@ -1,0 +1,16 @@
+M07-A-R3 automated verification
+Timestamp: 2026-12-17 15:38:51 +0500
+
+FULL REGRESSION SUITE
+Command: KISAN_REVIEW_EVIDENCE_DIR=/tmp/kisan-m07a-r3-final KISAN_CLIMATE_REQUEST_AUDIT=/tmp/kisan-m07a-r3-final-climate .venv/bin/pytest -q
+Result: 399 passed, 0 failed (85.96 seconds).
+
+FOCUSED M07 SUITE
+Command: .venv/bin/pytest -q tests/test_assistant_evidence.py
+Result: 58 passed, 0 failed (0.25 seconds).
+
+BROWSER REGRESSION
+The unchanged M02 Chromium farm lifecycle test is part of the full regression suite and passed. R2 previously reproduced the stale selectbox state; R2's widget reset correction remains present and no browser tests were weakened.
+
+AUTOMATION LIMIT
+Tests are not independent review or formal approval. M07-A-R3 is ready for independent review only.

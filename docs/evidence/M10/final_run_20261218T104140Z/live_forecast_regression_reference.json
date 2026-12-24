@@ -1,0 +1,4 @@
+{
+  "status": "not_repeated_in_M05_run",
+  "reason": "M04-R2 live provider verification remains available by archive reference; M05 tests prohibit additional live weather requests."
+}

@@ -1,0 +1,2 @@
+Archive path: ~/Downloads/Kisan_AI_M06_Review_run_20261216T180118+0500.zip
+First package inventory verified; final package is revalidated and has a detached SHA-256 sidecar.

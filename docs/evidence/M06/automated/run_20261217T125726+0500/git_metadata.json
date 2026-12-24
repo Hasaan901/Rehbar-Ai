@@ -1,0 +1,5 @@
+{
+  "head": "039f67009ea7e7f415ff642ea0ca86db0eb2a021",
+  "branch": "m06-economic-analysis",
+  "status_short": "M docs/AUTOMATED_TESTING.md\n M docs/DEVELOPMENT_STATUS.md\n M docs/reports/M05_IMPLEMENTATION.md\n M docs/reports/M06_IMPLEMENTATION.md\n M scripts/assess_m06.py\n M scripts/run_review.py\n M tests/e2e/test_m06_economics.py\n M tests/test_economics_app.py\n M views/economics.py\n?? docs/evidence/M05/automated/f02b_browser_check/\n?? docs/evidence/M05/automated/run_20261215T202527+0500/\n?? docs/evidence/M05/automated/run_20261215T221805+0500/\n?? docs/evidence/M05/automated/run_20261215T221956+0500/\n?? docs/evidence/M05/automated/run_20261215T223130+0500/\n?? docs/evidence/M05/automated/run_20261216T155104+0500/\n?? docs/evidence/M05/automated/run_20261216T155254+0500/\n?? docs/evidence/M06/"
+}

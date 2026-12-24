@@ -1,0 +1,1 @@
+ZIP generation failed: PermissionError; evidence retained.

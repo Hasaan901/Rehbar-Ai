@@ -1,0 +1,10 @@
+5f0cfc3 feat(hardening): finalize R2 AI optimization, security audit, UI polish, and live web QA
+8d99b91 feat(auth): implement D01 authentication, schema v3, and owner-scoped isolation
+08b02f1 Merge m06-economic-analysis (M02-M10) into main
+e833ac0 docs: add M09 and M10 test execution and verification evidence files
+f09e3a3 Record formal hackathon release approval and feature freeze
+2d1a961 Close release review findings and localize farm PDF reports
+a2b8c23 Record M10 external review handoff status
+d8b46ff Complete M10 release integration and verification
+79eb111 docs: add automated test evidence and verification reports for M05 rotation
+58f9d96 Implement integrated planning dashboard and report

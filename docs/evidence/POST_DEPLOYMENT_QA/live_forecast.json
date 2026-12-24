@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "provider": "Open-Meteo",
+  "days": 7,
+  "latency_seconds": 0.5921
+}

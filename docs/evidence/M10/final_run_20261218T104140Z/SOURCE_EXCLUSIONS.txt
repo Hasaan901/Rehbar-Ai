@@ -1,0 +1,11 @@
+Excluded from source/ while packaging the complete executable project:
+- docs/evidence/** historical review packages, screenshots, traces and run artifacts (the current curated M10 release evidence is separately included under review_evidence/).
+- Virtual environments and Python caches (.venv*, __pycache__, *.pyc, *.pyo).
+- Runtime/private databases (*.sqlite, *.sqlite3, *.db) and generated downloads.
+- Model weights/checkpoints (*.gguf, *.safetensors, *.pt, *.pth, *.onnx).
+- Credentials and local secret files (.env except the safe .env.example template, private keys/certificates).
+- Browser trace/archive bundles (*.zip); no .git repository metadata.
+
+No tracked executable source, tests, configuration templates, requirements manifests, public climate snapshots, or architecture/user documentation are excluded except historical docs/evidence artifacts listed above.
+
+- AGENTS.md is excluded from the public source bundle because it contains a machine-specific repository path and is not required to execute the application.

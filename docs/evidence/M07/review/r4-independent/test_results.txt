@@ -1,0 +1,6 @@
+Independent review test results
+HEAD: fa499d8dc45e941a02871b043cbd16a94c4d15b4
+Focused: .venv/bin/pytest -q tests/test_assistant_evidence.py
+Result: 82 passed in 0.50s
+Full: KISAN_REVIEW_EVIDENCE_DIR=docs/evidence/M07/review/r4-independent KISAN_CLIMATE_REQUEST_AUDIT=docs/evidence/M07/review/r4-independent/climate.json .venv/bin/pytest -q
+Result: 423 passed in 85.66s

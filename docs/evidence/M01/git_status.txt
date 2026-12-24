@@ -1,0 +1,48 @@
+Actual working-tree state at evidence refresh:
+## day-1...origin/day-1
+ M README.md
+ M docs/evidence/M01/README.txt
+ M docs/evidence/M01/application_startup.txt
+ M docs/evidence/M01/dependency_check.txt
+ M docs/evidence/M01/environment.txt
+ M docs/evidence/M01/git_status.txt
+ M docs/evidence/M01/model_benchmark.json
+ M docs/evidence/M01/ollama_unavailable.txt
+ M docs/evidence/M01/pytest_results.txt
+ M docs/reports/M01_IMPLEMENTATION.md
+ M scripts/benchmark_model.py
+?? .env.example
+?? docs/evidence/M01/cold_start_precheck.txt
+?? docs/evidence/M01/compilation_check.txt
+?? docs/evidence/M01/model_benchmark_prior_run.json
+?? docs/evidence/M01/semantic_grounding_review.md
+
+Current baseline commit:
+17fc948 (HEAD -> day-1, origin/day-1, origin/HEAD) Initial Day 1 (M01) commit
+
+Diff summary:
+ README.md                                 |  4 +-
+ docs/evidence/M01/README.txt              | 12 ++++-
+ docs/evidence/M01/application_startup.txt |  8 ++--
+ docs/evidence/M01/dependency_check.txt    |  2 +-
+ docs/evidence/M01/environment.txt         | 19 +++-----
+ docs/evidence/M01/git_status.txt          | 62 +++++++++++++++++---------
+ docs/evidence/M01/model_benchmark.json    | 73 +++++++++++++++++++++++--------
+ docs/evidence/M01/ollama_unavailable.txt  | 11 +++--
+ docs/evidence/M01/pytest_results.txt      |  2 +-
+ docs/reports/M01_IMPLEMENTATION.md        | 32 +++++++++-----
+ scripts/benchmark_model.py                |  7 ++-
+ 11 files changed, 153 insertions(+), 79 deletions(-)
+
+Ignored generated/private paths:
+.gitignore:1:.venv/	.venv/pyvenv.cfg
+.gitignore:2:__pycache__/	__pycache__/app.cpython-313.pyc
+.gitignore:4:.pytest_cache/	.pytest_cache/v/cache/nodeids
+.gitignore:5:.env	.env
+.gitignore:15:*.sqlite3	data/runtime/kisan_ai.sqlite3
+.gitignore:17:models/	models/qwen2.5.gguf
+
+.env.example ignore check:
+not ignored (expected)
+
+No commit, reset, push, or remote mutation was performed in M01-R1.

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="10" time="76.897" timestamp="2026-12-17T12:55:42.461034+05:00" hostname="Hasaans-MacBook-Air.local"><testcase classname="tests.e2e.test_m01_overview" name="test_m01_overview_navigation_local_diagnostics_and_urdu[chromium]" time="4.703" /><testcase classname="tests.e2e.test_m02_farm_profile" name="test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium]" time="17.855" /><testcase classname="tests.e2e.test_m03_knowledge_base" name="test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium]" time="14.974" /><testcase classname="tests.e2e.test_m04_climate" name="test_m04_offline_climate_dashboard_localization_and_evidence[chromium]" time="12.104" /><testcase classname="tests.e2e.test_m04_climate" name="test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium]" time="1.337" /><testcase classname="tests.e2e.test_m05_rotation" name="test_m05_rotation_evidence_first_scenario_locales_and_privacy[chromium]" time="9.911" /><testcase classname="tests.e2e.test_m05_rotation" name="test_m05_corrective_browser_states[chromium]" time="3.242" /><testcase classname="tests.e2e.test_m06_economics" name="test_m06_no_active_farm_genuine_capture[chromium]" time="5.574"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_text(&quot;Create or select a farm&quot;) with timeout 5000ms&#10;  - waiting for get_by_text(&quot;Create or select a farm&quot;)&#10;&#10;Aria snapshot:&#10;- button &quot;keyboard_double_arrow_left&quot;&#10;- text: #x1F33F Kisan AI Farm planning, made clearer&#10;- paragraph: Language&#10;- radiogroup &quot;Language&quot;:&#10;  - radio &quot;English&quot; [checked]&#10;  - paragraph: English&#10;  - radio &quot;اردو&quot;&#10;  - paragraph: اردو&#10;  - radio &quot;پنجابی&quot;&#10;  - paragraph: پنجابی&#10;- separator&#10;- radiogroup &quot;Navigation&quot;:&#10;  - radio &quot;Overview&quot;&#10;  - paragraph: Overview&#10;  - radio &quot;Farm Profile&quot;&#10;  - paragraph: Farm Profile&#10;  - radio &quot;Climate Intelligence&quot;&#10;  - paragraph: Climate Intelligence&#10;  - radio &quot;Crop Rotation&quot;&#10;  - paragraph: Crop Rotation&#10;  - radio &quot;Farm Economics&quot; [checked]&#10;  - paragraph: Farm Economics&#10;  - radio &quot;AI Farm Assistant&quot;&#10;  - paragraph: AI Farm Assistant&#10;  - radio &quot;Planning Dashboard&quot;&#10;  - paragraph: Planning Dashboard&#10;- separator&#10;- paragraph: M01–M05 · Local farm planning&#10;- banner:&#10;  - button &quot;Deploy&quot;&#10;  - button&#10;- heading &quot;Farm economics&quot; [level=1]:&#10;  - text: Farm economics&#10;  - link &quot;Link to heading&quot;:&#10;    - /url: &quot;#farm-economics&quot;&#10;- paragraph: Conditional estimates from the assumptions you enter.&#10;- alert:&#10;  - paragraph: &quot;Active farm: M05 review fixture · sheikhupura · 3.5 acres&quot;&#10;- checkbox &quot;Use synthetic demonstration fixture&quot;&#10;- paragraph: Use synthetic demonstration fixture&#10;- text: User-supplied estimate&#10;- combobox &quot;Selected User-supplied estimate. Input source type&quot;&#10;- img &quot;open&quot;&#10;- textbox &quot;Assumptions (one per line)&quot;:&#10;  - /placeholder: &quot;&quot;&#10;- textbox &quot;Limitations (one per line)&quot;:&#10;  - /placeholder: &quot;&quot;&#10;- text: wheat&#10;- combobox &quot;Selected wheat. Crop&quot;&#10;- img &quot;open&quot;&#10;- checkbox &quot;Override farm acreage for this analysis&quot;&#10;- paragraph: Override farm acreage for this analysis&#10;- paragraph: Cultivated area is read from the active farm unless explicitly overridden.&#10;- spinbutton &quot;Cultivated area (acres)&quot; [disabled]: &quot;3.5000&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Expected yield per acre&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- text: maund&#10;- combobox &quot;Selected maund. Yield unit&quot;&#10;- img &quot;open&quot;&#10;- spinbutton &quot;Selling price per unit (PKR)&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- checkbox &quot;Override active farm seasonal budget&quot;&#10;- paragraph: Override active farm seasonal budget&#10;- paragraph: Budget is read from the active farm unless explicitly overridden.&#10;- spinbutton &quot;Seasonal budget (PKR)&quot; [disabled]: &quot;75000.00&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- heading &quot;Production costs per acre (PKR)&quot; [level=3]:&#10;  - text: Production costs per acre (PKR)&#10;  - link &quot;Link to heading&quot;:&#10;    - /url: &quot;#production-costs-per-acre-pkr&quot;&#10;- spinbutton &quot;Seed&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Irrigation&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Labour&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Harvesting&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Land rent&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Fertilizer&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Land preparation&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Crop protection&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Transportation&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Other&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- heading &quot;Scenario adjustments (%)&quot; [level=3]:&#10;  - text: Scenario adjustments (%)&#10;  - link &quot;Link to heading&quot;:&#10;    - /url: &quot;#scenario-adjustments&quot;&#10;- checkbox &quot;Apply the illustrative adverse and favorable adjustments.&quot;&#10;- paragraph: Apply the illustrative adverse and favorable adjustments.&#10;- paragraph:&#10;  - strong: Adverse&#10;- spinbutton &quot;Yield · adverse&quot;: &quot;-20.00&quot;&#10;- button&#10;- button&#10;- spinbutton &quot;Selling price · adverse&quot;: &quot;-25.00&quot;&#10;- button&#10;- button&#10;- spinbutton &quot;Production costs · adverse&quot;: &quot;10.00&quot;&#10;- button&#10;- button&#10;- paragraph:&#10;  - strong: Base&#10;- spinbutton &quot;Yield · base&quot; [disabled]: &quot;0.00&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Selling price · base&quot; [disabled]: &quot;0.00&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- spinbutton &quot;Production costs · base&quot; [disabled]: &quot;0.00&quot;&#10;- button [disabled]&#10;- button [disabled]&#10;- paragraph:&#10;  - strong: Favorable&#10;- spinbutton &quot;Yield · favorable&quot;: &quot;20.00&quot;&#10;- button&#10;- button&#10;- spinbutton &quot;Selling price · favorable&quot;: &quot;10.00&quot;&#10;- button&#10;- button&#10;- spinbutton &quot;Production costs · favorable&quot;: &quot;-10.00&quot;&#10;- button&#10;- button&#10;- spinbutton &quot;Adjustment (%)&quot;: &quot;10.00&quot;&#10;- button&#10;- button&#10;- combobox &quot;M05 crop candidates (economic analysis only)&quot; [disabled]&#10;- text: No options to select&#10;- img &quot;open&quot;&#10;- button &quot;wheat, close by backspace&quot;: wheat&#10;- combobox &quot;Selected wheat. Multi-crop comparison&quot;&#10;- button &quot;Clear all&quot;&#10;- img &quot;open&quot;&#10;- button &quot;Calculate economics&quot;:&#10;  - paragraph: Calculate economics&#10;- alert:&#10;  - paragraph: Enter all applicable inputs, including explicit zero costs, then calculate.">page = &lt;Page url='http://127.0.0.1:52478/'&gt;
+application = &lt;tests.e2e.conftest.IsolatedApplication object at 0x10b12f230&gt;
+
+    def test_m06_no_active_farm_genuine_capture(page, application):
+        page.goto(application.url, wait_until="domcontentloaded")
+        nav_to(page, "Farm Economics")
+        expect(page.get_by_role("heading", name="Farm economics")).to_be_visible()
+&gt;       expect(page.get_by_text("Create or select a farm", exact=False)).to_be_visible()
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: element(s) not found 
+E       Call log:
+E         - Expect "to_be_visible" get_by_text("Create or select a farm") with timeout 5000ms
+E         - waiting for get_by_text("Create or select a farm")
+E       
+E       Aria snapshot:
+E       - button "keyboard_double_arrow_left"
+E       - text: #x1F33F Kisan AI Farm planning, made clearer
+E       - paragraph: Language
+E       - radiogroup "Language":
+E         - radio "English" [checked]
+E         - paragraph: English
+E         - radio "اردو"
+E         - paragraph: اردو
+E         - radio "پنجابی"
+E         - paragraph: پنجابی
+E       - separator
+E       - radiogroup "Navigation":
+E         - radio "Overview"
+E         - paragraph: Overview
+E         - radio "Farm Profile"
+E         - paragraph: Farm Profile
+E         - radio "Climate Intelligence"
+E         - paragraph: Climate Intelligence
+E         - radio "Crop Rotation"
+E         - paragraph: Crop Rotation
+E         - radio "Farm Economics" [checked]
+E         - paragraph: Farm Economics
+E         - radio "AI Farm Assistant"
+E         - paragraph: AI Farm Assistant
+E         - radio "Planning Dashboard"
+E         - paragraph: Planning Dashboard
+E       - separator
+E       - paragraph: M01–M05 · Local farm planning
+E       - banner:
+E         - button "Deploy"
+E         - button
+E       - heading "Farm economics" [level=1]:
+E         - text: Farm economics
+E         - link "Link to heading":
+E           - /url: "#farm-economics"
+E       - paragraph: Conditional estimates from the assumptions you enter.
+E       - alert:
+E         - paragraph: "Active farm: M05 review fixture · sheikhupura · 3.5 acres"
+E       - checkbox "Use synthetic demonstration fixture"
+E       - paragraph: Use synthetic demonstration fixture
+E       - text: User-supplied estimate
+E       - combobox "Selected User-supplied estimate. Input source type"
+E       - img "open"
+E       - textbox "Assumptions (one per line)":
+E         - /placeholder: ""
+E       - textbox "Limitations (one per line)":
+E         - /placeholder: ""
+E       - text: wheat
+E       - combobox "Selected wheat. Crop"
+E       - img "open"
+E       - checkbox "Override farm acreage for this analysis"
+E       - paragraph: Override farm acreage for this analysis
+E       - paragraph: Cultivated area is read from the active farm unless explicitly overridden.
+E       - spinbutton "Cultivated area (acres)" [disabled]: "3.5000"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Expected yield per acre"
+E       - button [disabled]
+E       - button [disabled]
+E       - text: maund
+E       - combobox "Selected maund. Yield unit"
+E       - img "open"
+E       - spinbutton "Selling price per unit (PKR)"
+E       - button [disabled]
+E       - button [disabled]
+E       - checkbox "Override active farm seasonal budget"
+E       - paragraph: Override active farm seasonal budget
+E       - paragraph: Budget is read from the active farm unless explicitly overridden.
+E       - spinbutton "Seasonal budget (PKR)" [disabled]: "75000.00"
+E       - button [disabled]
+E       - button [disabled]
+E       - heading "Production costs per acre (PKR)" [level=3]:
+E         - text: Production costs per acre (PKR)
+E         - link "Link to heading":
+E           - /url: "#production-costs-per-acre-pkr"
+E       - spinbutton "Seed"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Irrigation"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Labour"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Harvesting"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Land rent"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Fertilizer"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Land preparation"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Crop protection"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Transportation"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Other"
+E       - button [disabled]
+E       - button [disabled]
+E       - heading "Scenario adjustments (%)" [level=3]:
+E         - text: Scenario adjustments (%)
+E         - link "Link to heading":
+E           - /url: "#scenario-adjustments"
+E       - checkbox "Apply the illustrative adverse and favorable adjustments."
+E       - paragraph: Apply the illustrative adverse and favorable adjustments.
+E       - paragraph:
+E         - strong: Adverse
+E       - spinbutton "Yield · adverse": "-20.00"
+E       - button
+E       - button
+E       - spinbutton "Selling price · adverse": "-25.00"
+E       - button
+E       - button
+E       - spinbutton "Production costs · adverse": "10.00"
+E       - button
+E       - button
+E       - paragraph:
+E         - strong: Base
+E       - spinbutton "Yield · base" [disabled]: "0.00"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Selling price · base" [disabled]: "0.00"
+E       - button [disabled]
+E       - button [disabled]
+E       - spinbutton "Production costs · base" [disabled]: "0.00"
+E       - button [disabled]
+E       - button [disabled]
+E       - paragraph:
+E         - strong: Favorable
+E       - spinbutton "Yield · favorable": "20.00"
+E       - button
+E       - button
+E       - spinbutton "Selling price · favorable": "10.00"
+E       - button
+E       - button
+E       - spinbutton "Production costs · favorable": "-10.00"
+E       - button
+E       - button
+E       - spinbutton "Adjustment (%)": "10.00"
+E       - button
+E       - button
+E       - combobox "M05 crop candidates (economic analysis only)" [disabled]
+E       - text: No options to select
+E       - img "open"
+E       - button "wheat, close by backspace": wheat
+E       - combobox "Selected wheat. Multi-crop comparison"
+E       - button "Clear all"
+E       - img "open"
+E       - button "Calculate economics":
+E         - paragraph: Calculate economics
+E       - alert:
+E         - paragraph: Enter all applicable inputs, including explicit zero costs, then calculate.
+
+tests/e2e/test_m06_economics.py:23: AssertionError</failure></testcase><testcase classname="tests.e2e.test_m06_economics" name="test_m06_economic_workflow_and_review_screenshots[chromium]" time="2.706"><failure message="assert False&#10; +  where False = any(&lt;generator object test_m06_economic_workflow_and_review_screenshots.&lt;locals&gt;.&lt;genexpr&gt; at 0x10bb16cf0&gt;)">page = &lt;Page url='http://127.0.0.1:52478/'&gt;
+application = &lt;tests.e2e.conftest.IsolatedApplication object at 0x10b12f230&gt;
+request = &lt;FixtureRequest for &lt;Function test_m06_economic_workflow_and_review_screenshots[chromium]&gt;&gt;
+
+    def test_m06_economic_workflow_and_review_screenshots(page, application, request):
+        page.goto(application.url, wait_until="domcontentloaded")
+        nav_to(page, "Farm Economics")
+        expect(page.get_by_role("heading", name="Farm economics")).to_be_visible()
+        screenshot(page, SCREENSHOTS_DIR, "economics_no_active_farm.png", full_page=False)
+        screenshot(page, SCREENSHOTS_DIR, "economics_incomplete_inputs.png", full_page=False)
+    
+        page.get_by_role("checkbox", name="Use synthetic demonstration fixture", exact=True).locator("xpath=..").click(force=True)
+        page.get_by_role("checkbox", name="I understand these values and adjustments are synthetic demonstrations, not market data or forecasts.", exact=True).locator("xpath=..").click(force=True)
+        expect(page.get_by_test_id("stAlertContentWarning").get_by_text("SYNTHETIC DEMONSTRATION", exact=True)).to_be_visible()
+        screenshot(page, SCREENSHOTS_DIR, "economics_input_form.png", full_page=False)
+        page.get_by_role("heading", name="Production costs per acre (PKR)").scroll_into_view_if_needed()
+        screenshot(page, SCREENSHOTS_DIR, "economics_itemized_costs.png", full_page=False)
+        page.get_by_role("button", name="Calculate economics").click()
+        result_heading = page.get_by_role("heading", name="Economic results")
+        expect(result_heading).to_be_visible(timeout=15000)
+        page.get_by_text("Total net profit/loss", exact=True).scroll_into_view_if_needed()
+        assert "105,000" in page.locator("body").inner_text()
+        screenshot(page, SCREENSHOTS_DIR, "economics_base_result.png", full_page=False)
+        page.get_by_role("heading", name="Input provenance").scroll_into_view_if_needed()
+        screenshot(page, SCREENSHOTS_DIR, "economics_provenance.png", full_page=False)
+    
+        page.get_by_role("checkbox", name="Apply the illustrative adverse and favorable adjustments.", exact=True).locator("xpath=..").click(force=True)
+        expect(page.get_by_text("Inputs changed. The previous result is stale", exact=False)).to_be_visible(timeout=15000)
+        page.get_by_role("button", name="Calculate economics").click()
+        expect(page.get_by_text("Inputs changed. The previous result is stale", exact=False)).to_have_count(0, timeout=15000)
+        expect(page.get_by_role("heading", name="Economic results")).to_be_visible(timeout=15000)
+        scenario_text = page.get_by_role("table").all_inner_texts()
+&gt;       assert any("-68250" in row for row in scenario_text)
+E       assert False
+E        +  where False = any(&lt;generator object test_m06_economic_workflow_and_review_screenshots.&lt;locals&gt;.&lt;genexpr&gt; at 0x10bb16cf0&gt;)
+
+tests/e2e/test_m06_economics.py:55: AssertionError</failure></testcase><testcase classname="tests.e2e.test_m99_diagnostics" name="test_browser_diagnostic_capture_probe[chromium]" time="4.422" /></testsuite></testsuites>

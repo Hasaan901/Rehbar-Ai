@@ -1,0 +1,9 @@
+Command: isolated Python script using initialize_database
+migrated_schema_version: 2
+metadata_preserved: preserve-me
+unrelated_table_preserved: preserve-me-too
+required_tables: ['app_settings', 'farm_profiles']
+repeated_init_version: 2
+future_schema_rejected: 99
+future_version_unchanged: 99
+Live runtime database: schema 2; profile count 0 (synthetic test records removed).

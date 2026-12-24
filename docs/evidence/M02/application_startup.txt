@@ -1,0 +1,10 @@
+M02 actual application startup verification
+Date: 2026-12-14 (Asia/Karachi)
+Command: KISAN_DATABASE_PATH=/tmp/kisan_ai_m02_live.sqlite3 .venv/bin/python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8505
+URL: http://127.0.0.1:8505
+Streamlit startup: server launched and advertised the URL above.
+GET /: HTTP 200
+GET /_stcore/health: HTTP 200, body `ok`
+Database: isolated /tmp/kisan_ai_m02_live.sqlite3, initialized at schema 2.
+Browser note: This verifies server startup and HTTP responses only. The CUA browser helper was unavailable in this session; it does not prove pixel-level rendering or visual alignment.
+App rendering and interactions were exercised separately through Streamlit AppTest in tests/test_app.py.

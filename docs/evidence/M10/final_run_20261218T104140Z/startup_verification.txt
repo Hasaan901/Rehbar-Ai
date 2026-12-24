@@ -1,0 +1,3 @@
+command: .venv/bin/python -m streamlit run app.py
+health: HTTP 200 /_stcore/health => ok
+database: isolated temporary SQLite path

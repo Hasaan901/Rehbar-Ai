@@ -1,0 +1,47 @@
+{
+  "module": "M05",
+  "measured_at_utc": "2026-12-15T06:57:54.235995+00:00",
+  "method": "Independent weighted arithmetic in this script is compared with the engine result; local wall-clock medians use perf_counter. No network or model inference.",
+  "formula": "sum(original_weight * hypothetical_score) / sum(original_weights for common comparable factors)",
+  "independent_crosscheck": {
+    "crop_id": "wheat",
+    "factor_ids": [
+      "climate",
+      "water",
+      "soil",
+      "rotation"
+    ],
+    "weights": {
+      "climate": 30.0,
+      "water": 25.0,
+      "soil": 20.0,
+      "rotation": 10.0
+    },
+    "scores": {
+      "climate": 68.0,
+      "water": 64.0,
+      "soil": 70.0,
+      "rotation": 65.0
+    },
+    "expected_index": 66.94117647058823,
+    "engine_index": 66.94117647058823,
+    "absolute_error": 0.0,
+    "coverage_pct": 85.0,
+    "status": "PASS"
+  },
+  "performance": {
+    "iterations": 25,
+    "scenario_engine_median_ms": 0.361,
+    "scenario_engine_p95_ms": 0.383,
+    "verified_offline_climate_context_median_ms": 60.036,
+    "network_requests": 0,
+    "model_calls": 0
+  },
+  "dataset_identity": "nasa-power-daily-sheikhupura-2006-2025-2026-12-14",
+  "dataset_checksum": "5560b0a839d9ffa224ab0ea0497e7845e757cd92ee83a877d62e3257946270f8",
+  "limitations": [
+    "Performance reflects this local runtime and filesystem only.",
+    "The scenario scores are synthetic preferences and do not show agricultural suitability.",
+    "Historical climate is descriptive context and is not an input to score arithmetic."
+  ]
+}

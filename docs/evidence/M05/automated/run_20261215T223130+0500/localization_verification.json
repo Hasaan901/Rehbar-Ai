@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "languages": [
+    "en",
+    "ur",
+    "pa"
+  ],
+  "rotation_translation_key_count": 154,
+  "missing_rotation_keys": {},
+  "evidence_mode": [
+    "Evidence-first (default)",
+    "ثبوت پہلے (طے شدہ)",
+    "ثبوت پہلے (طے شدہ)"
+  ],
+  "scenario_mode": [
+    "Hypothetical scenario comparison",
+    "فرضی منظرنامے کا موازنہ",
+    "فرضی منظرنامے دا موازنہ"
+  ],
+  "state_preservation_test": "tests/test_app.py::test_rotation_scenario_mode_requires_explicit_demo_and_acknowledgement and tests/e2e/test_m05_rotation.py"
+}

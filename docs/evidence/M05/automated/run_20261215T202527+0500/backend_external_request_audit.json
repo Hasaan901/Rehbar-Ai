@@ -1,0 +1,18 @@
+{
+  "backend_provider_request_count": 10,
+  "backend_provider_events": [
+    "{\"provider\": \"NASA POWER\", \"timestamp\": \"2026-12-15T15:25:30.209150+00:00\"}",
+    "{\"provider\": \"Open-Meteo\", \"timestamp\": \"2026-12-15T15:25:30.218464+00:00\"}",
+    "{\"provider\": \"NASA POWER\", \"timestamp\": \"2026-12-15T15:25:30.276803+00:00\"}",
+    "{\"provider\": \"NASA POWER\", \"timestamp\": \"2026-12-15T15:25:30.277662+00:00\"}",
+    "{\"provider\": \"NASA POWER\", \"timestamp\": \"2026-12-15T15:25:30.278934+00:00\"}",
+    "{\"provider\": \"NASA POWER\", \"timestamp\": \"2026-12-15T15:25:30.279653+00:00\"}",
+    "{\"provider\": \"NASA POWER\", \"timestamp\": \"2026-12-15T15:25:30.281106+00:00\"}",
+    "{\"provider\": \"NASA POWER\", \"timestamp\": \"2026-12-15T15:25:30.368772+00:00\"}",
+    "{\"provider\": \"NASA POWER\", \"timestamp\": \"2026-12-15T15:25:30.370090+00:00\"}",
+    "{\"provider\": \"NASA POWER\", \"timestamp\": \"2026-12-15T15:25:30.371917+00:00\"}"
+  ],
+  "browser_provider_request_count": 0,
+  "audit_file_empty_after_test_cleanup": true,
+  "M04_live_provider_evidence_reference": "M04-R2 accepted review archive linked in prior_review_references.json"
+}

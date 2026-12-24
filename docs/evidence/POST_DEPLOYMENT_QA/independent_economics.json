@@ -1,0 +1,52 @@
+{
+  "production_cost_per_acre": {
+    "expected": "75000",
+    "actual": "75000",
+    "pass": true
+  },
+  "total_production_cost": {
+    "expected": "262500.0",
+    "actual": "262500.0",
+    "pass": true
+  },
+  "total_expected_production": {
+    "expected": "122.5",
+    "actual": "122.5",
+    "pass": true
+  },
+  "total_expected_production_kg": {
+    "expected": "4900.0",
+    "actual": "4900.0",
+    "pass": true
+  },
+  "total_gross_revenue": {
+    "expected": "367500.0",
+    "actual": "367500.0",
+    "pass": true
+  },
+  "total_net_profit": {
+    "expected": "105000.0",
+    "actual": "105000.0",
+    "pass": true
+  },
+  "roi_percent": {
+    "expected": "40.0",
+    "actual": "40.0",
+    "pass": true
+  },
+  "break_even_price_per_yield_unit": {
+    "expected": "2142.8571428571428571428571428571428571428571428571",
+    "actual": "2142.8571428571428571428571428571428571428571428571",
+    "pass": true
+  },
+  "break_even_yield_per_acre": {
+    "expected": "25",
+    "actual": "25",
+    "pass": true
+  },
+  "seasonal_budget_balance": {
+    "expected": "37500",
+    "actual": "37500.0",
+    "pass": true
+  }
+}

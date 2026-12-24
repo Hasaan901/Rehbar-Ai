@@ -1,0 +1,45 @@
+{
+  "timestamp_utc": "2026-12-14T11:03:15.897730+00:00",
+  "model": "qwen2.5:7b",
+  "synthetic_payload": "Synthetic benchmark only, not agricultural evidence: rainfall = 412 mm; irrigation = 3 events; yield scenario = 5.2 tonnes per hectare. Explain these figures without changing any numerical value.",
+  "ollama_available": true,
+  "model_available": true,
+  "tests": {
+    "first_request_english": {
+      "latency_seconds": 2.425,
+      "prompt_tokens": 94,
+      "generated_tokens": 52,
+      "generation_tokens_per_second": 22.154,
+      "ollama_generation_duration_ns": 2347231000,
+      "response": "The figures provided are for a synthetic benchmark and do not represent actual agricultural evidence. Here are the values:\n\n- Rainfall: 412 mm\n- Irrigation: 3 events\n- Yield scenario: 5.2 tonnes per hectare",
+      "preserved_numeric_values": {"412": true, "3": true, "5.2": true}
+    },
+    "warm_request_english": {
+      "latency_seconds": 2.291,
+      "prompt_tokens": 94,
+      "generated_tokens": 50,
+      "generation_tokens_per_second": 22.324,
+      "ollama_generation_duration_ns": 2239743000,
+      "response": "The provided figures are as follows: the synthetic benchmark does not include agricultural evidence; the rainfall recorded is 412 mm; there are 3 events of irrigation; and the expected yield scenario is 5.2 tonnes per hectare.",
+      "preserved_numeric_values": {"412": true, "3": true, "5.2": true}
+    },
+    "urdu_explanation": {
+      "latency_seconds": 6.089,
+      "prompt_tokens": 94,
+      "generated_tokens": 124,
+      "generation_tokens_per_second": 20.544,
+      "ollama_generation_duration_ns": 6035716000,
+      "response": "سینٹھیٹیک بنچمارک کیفیت کے ساتھ، اس معلومات میں کوئی زراعتی تجربات نہیں شامل ہے: پیچھوں کی مقدار = 412 میلی متر؛ اییری جیروں کی مقدار = 3 ایوانات؛ محصول کے کنٹیژن = 5.2 طن پرہیز کے لئے۔",
+      "preserved_numeric_values": {"412": true, "3": true, "5.2": true}
+    }
+  },
+  "runtime": {"version": "0.40.21"},
+  "memory_pressure_observation": "Not measured in this run.",
+  "model_size_bytes": 4683087332,
+  "model_size_gib": 4.361,
+  "model_was_resident_before_benchmark": true,
+  "first_request_latency_label": "warm-request latency; model was already resident",
+  "success": true,
+  "numbers_preserved_in_all_responses": true,
+  "language_quality": "Urdu response retained digit strings but was not fluent/coherent."
+}

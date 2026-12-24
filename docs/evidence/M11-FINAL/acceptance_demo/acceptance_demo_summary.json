@@ -1,0 +1,17 @@
+{
+  "farm_saved": true,
+  "farm_name": "Synthetic Acceptance Farm",
+  "district_id": "sheikhupura",
+  "acreage": "3.5",
+  "budget_pkr": 300000,
+  "active_profile_matches": true,
+  "saved_reply_wav_bytes": 204332,
+  "climate_available": true,
+  "rotation_status": "unranked_evidence_first",
+  "qa_status": "missing_evidence",
+  "qa_missing_reason": "current_rotation_required",
+  "qa_reply_text": "ابھی شواہد مکمل نہیں ہیں: فصلوں کی گردش کا موازنہ ابھی نہیں چلایا گیا۔ اس لیے میں اندازے سے جواب نہیں دے سکتا۔",
+  "qa_reply_wav_bytes": 282668,
+  "punjabi_prerecorded_wav_count": 0,
+  "urdu_prerecorded_wav_count": 0
+}

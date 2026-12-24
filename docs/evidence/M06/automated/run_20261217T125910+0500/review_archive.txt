@@ -1,0 +1,2 @@
+Archive path: ~/Downloads/Kisan_AI_M06_R3_Review_run_20261217T125910+0500.zip
+The package ZIP and detached SHA-256 were verified by the M06-R3 review runner. The final repack is validated again after writing its detached checksum.

@@ -1,0 +1,1 @@
+KISAN_REVIEW_EVIDENCE_DIR=docs/evidence/M07/implementation/final_delivery_run_20261218T094701Z KISAN_CLIMATE_REQUEST_AUDIT=docs/evidence/M07/implementation/final_delivery_run_20261218T094701Z/final_climate_audit.json KISAN_REVIEW_NO_LIVE_WEATHER=1 .venv/bin/pytest -q

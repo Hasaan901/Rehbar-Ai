@@ -1,0 +1,272 @@
+Command: <PROJECT_ROOT>/.venv/bin/python -m pytest -q tests/e2e --browser chromium --tracing retain-on-failure
+Duration: 49.55s
+
+...F..                                                                   [100%]
+=================================== FAILURES ===================================
+____ test_m04_offline_climate_dashboard_localization_and_evidence[chromium] ____
+
+page = <Page url='http://127.0.0.1:53437/'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x108f0b0e0>
+
+    def test_m04_offline_climate_dashboard_localization_and_evidence(page, application):
+        provider_requests=[]
+        # Earlier M03 regression scenarios seed an active demo farm; this scenario explicitly verifies standalone district exploration.
+        page.goto(application.url,wait_until="domcontentloaded")
+        expect(page.get_by_role("heading",name="Better crops.",exact=False)).to_be_visible(timeout=30000)
+        FarmRepository(application.database_path).clear_active_profile()
+        audit=Path(os.environ["KISAN_CLIMATE_REQUEST_AUDIT"])
+        audit.unlink(missing_ok=True)
+        page.on("request",lambda request: provider_requests.append(request.url)
+                if "power.larc.nasa.gov" in request.url or "api.open-meteo.com" in request.url else None)
+        nav_to(page,"Climate Intelligence")
+        expect(page.get_by_text("Historical data have not been loaded",exact=False)).to_be_visible()
+        screenshot(page,SCREENSHOTS_DIR,"climate_empty_english.png",full_page=False)
+        expect(page.get_by_text("Forecast unavailable",exact=False)).to_be_visible()
+        screenshot(page,SCREENSHOTS_DIR,"climate_forecast_unavailable.png",full_page=False)
+        # A forecast can load independently while historical records remain unavailable.
+        page.get_by_role("button",name="Refresh 7-day forecast").click()
+        expect(page.get_by_text("Forecast is within the configured freshness period.",exact=True)).to_be_visible(timeout=30000)
+        today=datetime.now(ZoneInfo("Asia/Karachi")).date()
+        date_cells=page.locator('[role="gridcell"][aria-colindex="1"]')
+        expect(date_cells).to_have_count(7)
+        normalized_dates=["".join(c for c in value if unicodedata.category(c)!="Cf") for value in date_cells.all_text_contents()]
+        assert normalized_dates==[(today+timedelta(days=i)).isoformat() for i in range(7)]
+        page.get_by_text("7-day forecast",exact=False).first.scroll_into_view_if_needed()
+        screenshot(page,SCREENSHOTS_DIR,"climate_forecast.png",full_page=False)
+        (Path(os.environ["KISAN_REVIEW_EVIDENCE_DIR"])/"forecast_browser_verification.json").write_text(json.dumps({
+            "provider":"Open-Meteo","timezone":"Asia/Karachi","dates":normalized_dates,"record_count":len(normalized_dates),
+            "freshness_state":"fresh","historical_records_available":False,"browser_capture":"climate_forecast.png"},indent=2))
+        # Reset the counter so subsequent offline interactions are independently measured.
+        audit.unlink(missing_ok=True)
+        page.get_by_text("Offline / cached-data-only mode",exact=True).click()
+        page.get_by_role("button",name="Load historical data").click()
+        expect(page.get_by_text("Offline verified snapshot",exact=False)).to_be_visible(timeout=30000)
+        expect(page.get_by_text("Annual precipitation",exact=False).first).to_be_visible()
+        expect(page.locator('bdi[dir="ltr"]',has_text="31.71306, 73.97806")).to_be_visible()
+        screenshot(page,SCREENSHOTS_DIR,"climate_overview_english.png",full_page=True)
+        page.get_by_text("Annual precipitation",exact=False).first.scroll_into_view_if_needed()
+        screenshot(page,SCREENSHOTS_DIR,"climate_historical_precipitation.png",full_page=False)
+        page.get_by_test_id("stPlotlyChart").nth(1).scroll_into_view_if_needed()
+        screenshot(page,SCREENSHOTS_DIR,"climate_historical_temperature.png",full_page=False)
+        page.get_by_text("Monthly climatology",exact=False).first.scroll_into_view_if_needed()
+        screenshot(page,SCREENSHOTS_DIR,"climate_monthly_patterns.png",full_page=False)
+        page.get_by_text("Season exposure",exact=False).first.scroll_into_view_if_needed()
+        expect(page.get_by_test_id("stMetric").filter(has_text="Complete seasons")).to_contain_text("19")
+        screenshot(page,SCREENSHOTS_DIR,"climate_seasonal_rabi.png",full_page=False)
+        season=page.get_by_role("combobox",name="Reporting window")
+        season.click()
+        page.get_by_role("option",name="Kharif · May 1–Oct 31",exact=True).click()
+        expect(page.get_by_text("Complete seasons",exact=False)).to_be_visible()
+        expect(page.get_by_test_id("stMetric").filter(has_text="Complete seasons")).to_contain_text("20")
+        screenshot(page,SCREENSHOTS_DIR,"climate_seasonal_kharif.png",full_page=False)
+        page.get_by_text("7-day forecast",exact=False).first.scroll_into_view_if_needed()
+        screenshot(page,SCREENSHOTS_DIR,"climate_forecast_unavailable.png",full_page=False)
+>       expect(page.get_by_text("Forecast unavailable",exact=False)).to_be_visible()
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: element(s) not found 
+E       Call log:
+E         - Expect "to_be_visible" get_by_text("Forecast unavailable") with timeout 5000ms
+E         - waiting for get_by_text("Forecast unavailable")
+E       
+E       Aria snapshot:
+E       - text: 🌿 Kisan AI Farm planning, made clearer
+E       - paragraph: Language
+E       - radiogroup "Language":
+E         - radio "English" [checked]
+E         - paragraph: English
+E         - radio "اردو"
+E         - paragraph: اردو
+E         - radio "پنجابی"
+E         - paragraph: پنجابی
+E       - separator
+E       - radiogroup "Navigation":
+E         - radio "Overview"
+E         - paragraph: Overview
+E         - radio "Farm Profile"
+E         - paragraph: Farm Profile
+E         - radio "Climate Intelligence" [checked]
+E         - paragraph: Climate Intelligence
+E         - radio "Crop Rotation"
+E         - paragraph: Crop Rotation
+E         - radio "AI Farm Assistant"
+E         - paragraph: AI Farm Assistant
+E         - radio "Planning Dashboard"
+E         - paragraph: Planning Dashboard
+E       - separator
+E       - paragraph: M04 · Climate intelligence
+E       - banner:
+E         - button "Deploy"
+E         - button
+E       - text: Historical observations
+E       - heading "Climate intelligence" [level=1]:
+E         - text: Climate intelligence
+E         - link "Link to heading":
+E           - /url: "#climate-intelligence"
+E       - paragraph: Explore historical climate exposure and a short-term forecast. These descriptions are not crop suitability assessments.
+E       - text: Sheikhupura
+E       - combobox "Selected Sheikhupura. Pilot district"
+E       - img "open"
+E       - paragraph: If you request external weather data, only coordinates and weather query parameters are sent to NASA POWER or Open-Meteo. Farm name, ID, budget and soil details are not sent.
+E       - paragraph: "Location type: District reference point · Sheikhupura city reference point"
+E       - paragraph: "Coordinates: 31.71306, 73.97806"
+E       - paragraph: This point is a district or farm reference, not a guarantee of conditions at every field. District membership of custom coordinates has not been independently verified.
+E       - checkbox "Offline / cached-data-only mode" [checked]
+E       - paragraph: Offline / cached-data-only mode
+E       - button "Load historical data":
+E         - paragraph: Load historical data
+E       - button "Refresh historical data" [disabled]:
+E         - paragraph: Refresh historical data
+E       - heading "7-day forecast" [level=3]:
+E         - text: 7-day forecast
+E         - link "Link to heading":
+E           - /url: "#7-day-forecast"
+E       - paragraph: Forecasts are model outputs, not historical observations or guaranteed future conditions.
+E       - button "Refresh 7-day forecast" [disabled]:
+E         - paragraph: Refresh 7-day forecast
+E       - alert:
+E         - paragraph: Forecast is within the configured freshness period.
+E       - paragraph: Open-Meteo · Asia/Karachi · 2026-12-14T21:38:12.473900+00:00
+E       - button "Show/hide columns"
+E       - button "Download as CSV"
+E       - button "Search"
+E       - button "Fullscreen"
+E       - paragraph: Open-Meteo daily maximum of hourly precipitation probability; this is not a guarantee of rain throughout the day.
+E       - alert:
+E         - paragraph: Offline verified snapshot
+E       - heading "Historical observations" [level=3]:
+E         - text: Historical observations
+E         - link "Link to heading":
+E           - /url: "#historical-observations"
+E       - paragraph: Coverage across required variables
+E       - button "Help for Coverage across required variables"
+E       - paragraph: 100.0%
+E       - paragraph: Complete calendar years
+E       - button "Help for Complete calendar years"
+E       - paragraph: "20"
+E       - paragraph: Mean complete-year precipitation
+E       - paragraph: 597.5 mm
+E       - paragraph: Mean daily temperature
+E       - paragraph: 25.7 °C
+E       - paragraph: "Requested period: 2006–2025 · NASA POWER daily Agroclimatology data · Retrieved: 2026-12-14T20:11:44.603504+00:00"
+E       - paragraph: Point-based gridded data are descriptive historical exposure. They do not establish crop suitability, local field conditions, irrigation requirements or future outcomes.
+E       - img: 2010 2015 2020 2025 0 200 400 600 800 1000
+E       - img: Annual precipitation Year mm
+E       - toolbar:
+E         - button "Download plot as a PNG":
+E           - img
+E         - button "Zoom":
+E           - img
+E         - button "Pan":
+E           - img
+E         - button "Zoom in":
+E           - img
+E         - button "Zoom out":
+E           - img
+E         - button "Autoscale":
+E           - img
+E         - button "Reset axes":
+E           - img
+E         - button "Fullscreen":
+E           - img
+E       - img
+E       - img: 2005 2010 2015 2020 2025 24 25 26 27
+E       - img: Annual mean temperature Year °C
+E       - toolbar:
+E         - button "Download plot as a PNG":
+E           - img
+E         - button "Zoom":
+E           - img
+E         - button "Pan":
+E           - img
+E         - button "Zoom in":
+E           - img
+E         - button "Zoom out":
+E           - img
+E         - button "Autoscale":
+E           - img
+E         - button "Reset axes":
+E           - img
+E         - button "Fullscreen":
+E           - img
+E       - img
+E       - img: January February March April May June July August September October November December 0 50 100 150
+E       - img: Average complete-month precipitation Monthly climatology mm
+E       - toolbar:
+E         - button "Download plot as a PNG":
+E           - img
+E         - button "Zoom":
+E           - img
+E         - button "Pan":
+E           - img
+E         - button "Zoom in":
+E           - img
+E         - button "Zoom out":
+E           - img
+E         - button "Autoscale":
+E           - img
+E         - button "Reset axes":
+E           - img
+E         - button "Fullscreen":
+E           - img
+E       - img
+E       - img: January February March April May June July August September October November December 15 20 25 30 35
+E       - img: Monthly mean temperature Monthly climatology °C
+E       - toolbar:
+E         - button "Download plot as a PNG":
+E           - img
+E         - button "Zoom":
+E           - img
+E         - button "Pan":
+E           - img
+E         - button "Zoom in":
+E           - img
+E         - button "Zoom out":
+E           - img
+E         - button "Autoscale":
+E           - img
+E         - button "Reset axes":
+E           - img
+E         - button "Fullscreen":
+E           - img
+E       - img
+E       - text: Kharif · May 1–Oct 31
+E       - combobox "Selected Kharif · May 1–Oct 31. Reporting window"
+E       - img "open"
+E       - heading "Season exposure" [level=3]:
+E         - text: Season exposure
+E         - link "Link to heading":
+E           - /url: "#season-exposure"
+E       - paragraph: Prototype reporting period; descriptive only, not a verified crop calendar or eligibility rule.
+E       - paragraph: Complete seasons
+E       - paragraph: "20"
+E       - img: 200 300 400 500 600 700 800 900
+E       - img: Complete-season precipitation precipitation_mm
+E       - toolbar:
+E         - button "Download plot as a PNG":
+E           - img
+E         - button "Zoom":
+E           - img
+E         - button "Pan":
+E           - img
+E         - button "Zoom in":
+E           - img
+E         - button "Zoom out":
+E           - img
+E         - button "Autoscale":
+E           - img
+E         - button "Reset axes":
+E           - img
+E         - button "Fullscreen":
+E           - img
+E       - img
+E       - group:
+E         - text: keyboard_arrow_right
+E         - paragraph: Data quality and sources
+E       - paragraph: Choose another page in the sidebar to explore the project.
+E       - img
+
+tests/e2e/test_m04_climate.py:70: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_m04_climate.py::test_m04_offline_climate_dashboard_localization_and_evidence[chromium]
+1 failed, 5 passed in 49.39s

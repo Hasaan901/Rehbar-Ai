@@ -1,0 +1,3 @@
+Duration: 0.03s
+Exit status: 1
+{"status": "INCOMPLETE", "criteria": 55, "failed": ["M04-AC01", "M04-AC18", "M04-AC21", "M04-AC22", "M04-AC23", "M04-AC24", "M04-AC28", "M04-AC29", "R1-AC01", "R1-AC11", "R1-AC12", "R1-AC13", "R1-AC14", "R1-AC15"]}

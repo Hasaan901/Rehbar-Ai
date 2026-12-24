@@ -1,0 +1,277 @@
+[
+  {
+    "id": "M04-AC01",
+    "status": "FAIL",
+    "evidence": "Existing M01–M03 regressions and M04 suites pass."
+  },
+  {
+    "id": "M04-AC02",
+    "status": "PASS",
+    "evidence": "Sourced location registry covers the three approved pilot districts."
+  },
+  {
+    "id": "M04-AC03",
+    "status": "PASS",
+    "evidence": "Active-farm resolution and standalone district exploration tests."
+  },
+  {
+    "id": "M04-AC04",
+    "status": "PASS",
+    "evidence": "All three genuine NASA POWER provider records and snapshot checksums verified."
+  },
+  {
+    "id": "M04-AC05",
+    "status": "PASS",
+    "evidence": "The live requests and snapshots cover inclusive 2006–2025, 7,305 dates."
+  },
+  {
+    "id": "M04-AC06",
+    "status": "PASS",
+    "evidence": "Live NASA metadata and unit assertions cover all requested daily fields."
+  },
+  {
+    "id": "M04-AC07",
+    "status": "PASS",
+    "evidence": "Leap-day and programmatic expected-date tests pass."
+  },
+  {
+    "id": "M04-AC08",
+    "status": "PASS",
+    "evidence": "Missing, fill, nonfinite, negative precipitation and temperature relationship tests pass."
+  },
+  {
+    "id": "M04-AC09",
+    "status": "PASS",
+    "evidence": "Per-field coverage and date statistics are preserved in verified manifests."
+  },
+  {
+    "id": "M04-AC10",
+    "status": "PASS",
+    "evidence": "Independent sums/means match annual, monthly, and seasonal service values."
+  },
+  {
+    "id": "M04-AC11",
+    "status": "PASS",
+    "evidence": "Cross-year boundary, leap-day, and 2006–2007 Rabi checks pass."
+  },
+  {
+    "id": "M04-AC12",
+    "status": "PASS",
+    "evidence": "All three full snapshots yield 19 valid complete Rabi seasons from dynamic aggregation."
+  },
+  {
+    "id": "M04-AC13",
+    "status": "PASS",
+    "evidence": "Regional reporting windows are separate prototype assumptions."
+  },
+  {
+    "id": "M04-AC14",
+    "status": "PASS",
+    "evidence": "M03 computational restrictions remain; no crop-fit or suitability metric was added."
+  },
+  {
+    "id": "M04-AC15",
+    "status": "PASS",
+    "evidence": "Cache keys vary by location, interval, parameter set and time standard."
+  },
+  {
+    "id": "M04-AC16",
+    "status": "PASS",
+    "evidence": "Cache integrity, corruption and failed-refresh protection tests pass."
+  },
+  {
+    "id": "M04-AC17",
+    "status": "PASS",
+    "evidence": "Three genuine public snapshots contain raw and normalized hashes."
+  },
+  {
+    "id": "M04-AC18",
+    "status": "FAIL",
+    "evidence": "Offline AppTest and browser screenshots use matching verified district data."
+  },
+  {
+    "id": "M04-AC19",
+    "status": "PASS",
+    "evidence": "Genuine live Open-Meteo request returned a seven-day response."
+  },
+  {
+    "id": "M04-AC20",
+    "status": "PASS",
+    "evidence": "Actual units/timezone/dates and forecast validation/cache tests pass."
+  },
+  {
+    "id": "M04-AC21",
+    "status": "FAIL",
+    "evidence": "Forecast-unavailable browser state preserves visible historical summaries."
+  },
+  {
+    "id": "M04-AC22",
+    "status": "FAIL",
+    "evidence": "Chromium rendered required annual, monthly and seasonal charts over genuine data."
+  },
+  {
+    "id": "M04-AC23",
+    "status": "FAIL",
+    "evidence": "Three-language dictionary parity and browser rendering pass."
+  },
+  {
+    "id": "M04-AC24",
+    "status": "FAIL",
+    "evidence": "Browser language switches retain the selected offline dataset, location and season."
+  },
+  {
+    "id": "M04-AC25",
+    "status": "PASS",
+    "evidence": "Provider metadata, sources, retrieval time, time standard and limits are exposed."
+  },
+  {
+    "id": "M04-AC26",
+    "status": "PASS",
+    "evidence": "Provider calls take coordinates and weather parameters without farm identity or unrelated profile fields."
+  },
+  {
+    "id": "M04-AC27",
+    "status": "PASS",
+    "evidence": "Research-ready deterministic structured output exists for each genuine district dataset."
+  },
+  {
+    "id": "M04-AC28",
+    "status": "FAIL",
+    "evidence": "Current complete regression, live integration, dependency and compilation run passes."
+  },
+  {
+    "id": "M04-AC29",
+    "status": "FAIL",
+    "evidence": "All required automated genuine-data climate screenshots are present."
+  },
+  {
+    "id": "M04-AC30",
+    "status": "PASS",
+    "evidence": "No crop-ranking, scoring or M05 behavior is implemented."
+  },
+  {
+    "id": "M04-RAC01",
+    "status": "PASS",
+    "evidence": "Genuine snapshot manifests preserve raw and normalized SHA-256."
+  },
+  {
+    "id": "M04-RAC02",
+    "status": "PASS",
+    "evidence": "Machine-readable climate output is independent from the UI."
+  },
+  {
+    "id": "M04-RAC03",
+    "status": "PASS",
+    "evidence": "Seeded variants are separate and unit tests show the source input is unchanged."
+  },
+  {
+    "id": "M04-RAC04",
+    "status": "PASS",
+    "evidence": "Provider provenance and completeness fields are retained."
+  },
+  {
+    "id": "M04-RAC05",
+    "status": "PASS",
+    "evidence": "Replay filters to a decision cutoff and is tested against future leakage."
+  },
+  {
+    "id": "M04-RAC06",
+    "status": "PASS",
+    "evidence": "Methods draft separates verified implementation from unrun proposed experiments; canonical manuscript/protocol files were absent."
+  },
+  {
+    "id": "M04-RAC07",
+    "status": "PASS",
+    "evidence": "Included snapshots use public reference points; private runtime caches are omitted."
+  },
+  {
+    "id": "M04-RAC08",
+    "status": "PASS",
+    "evidence": "No M05 or later module implementation was introduced."
+  },
+  {
+    "id": "R1-AC01",
+    "status": "FAIL",
+    "evidence": "Service and browser evidence show unconsented custom historical and forecast refreshes contact neither provider."
+  },
+  {
+    "id": "R1-AC02",
+    "status": "PASS",
+    "evidence": "Consent identity includes coordinates and location type; changing identity clears prior widget consent."
+  },
+  {
+    "id": "R1-AC03",
+    "status": "PASS",
+    "evidence": "Retained forecasts are reassessed on display with an injectable clock and Pakistan-local date."
+  },
+  {
+    "id": "R1-AC04",
+    "status": "PASS",
+    "evidence": "Requested date horizon, required units and individual temperature values are validated."
+  },
+  {
+    "id": "R1-AC05",
+    "status": "PASS",
+    "evidence": "Per-parameter coverage comparison preserves complete cache against degraded refresh."
+  },
+  {
+    "id": "R1-AC06",
+    "status": "PASS",
+    "evidence": "HTTP 200 empty and all-sentinel payloads are rejected and not cached."
+  },
+  {
+    "id": "R1-AC07",
+    "status": "PASS",
+    "evidence": "Cache manifest integrity, request identity and verified public-snapshot fallback are implemented and regression-tested."
+  },
+  {
+    "id": "R1-AC08",
+    "status": "PASS",
+    "evidence": "Forecast UI renders before the independent historical-data empty state."
+  },
+  {
+    "id": "R1-AC09",
+    "status": "PASS",
+    "evidence": "Provider-received dates exclude inserted placeholders; dashboard reports per-field coverage and complete-period totals."
+  },
+  {
+    "id": "R1-AC10",
+    "status": "PASS",
+    "evidence": "Required climate freshness, missing-data, cache and provider states are localized across English, Urdu and Punjabi."
+  },
+  {
+    "id": "R1-AC11",
+    "status": "FAIL",
+    "evidence": "Instrumented Python backend recorded zero provider requests during offline load, chart/season changes and language switches."
+  },
+  {
+    "id": "R1-AC12",
+    "status": "FAIL",
+    "evidence": "Chromium verifies location-specific coordinates/results, season selection, custom privacy and localization state."
+  },
+  {
+    "id": "R1-AC13",
+    "status": "FAIL",
+    "evidence": "Required screenshot set is present; capture helper waits for reruns and Plotly SVG rendering."
+  },
+  {
+    "id": "R1-AC14",
+    "status": "FAIL",
+    "evidence": "Current Open-Meteo seven-day response was rendered in Chromium and separately verified against the live provider."
+  },
+  {
+    "id": "R1-AC15",
+    "status": "FAIL",
+    "evidence": "Full current regression, browser, dependency, compilation and live-provider checks pass."
+  },
+  {
+    "id": "R1-AC16",
+    "status": "PASS",
+    "evidence": "All three immutable historical raw and normalized snapshot checksums match their accepted M04 values."
+  },
+  {
+    "id": "R1-AC17",
+    "status": "PASS",
+    "evidence": "No crop suitability, scoring, ranking or M05 behavior was introduced."
+  }
+]

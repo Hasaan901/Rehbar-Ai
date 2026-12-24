@@ -1,0 +1,33 @@
+Command: /Users/hasaanahmed/Desktop/lums-Hack/.venv/bin/python scripts/verify_climate_data.py --evidence-dir /Users/hasaanahmed/Desktop/lums-Hack/docs/evidence/M04/automated/run_20261215T014059+0500
+Duration: 0.81s
+Exit status: 0
+{
+  "districts": 3,
+  "checks": "PASS",
+  "performance": [
+    {
+      "district_id": "sheikhupura",
+      "snapshot_load_seconds": 0.0055,
+      "normalization_seconds": 0.0693,
+      "analytics_seconds": 0.0526,
+      "snapshot_bytes": 1532658,
+      "process_max_rss_platform_units": 55836672
+    },
+    {
+      "district_id": "faisalabad",
+      "snapshot_load_seconds": 0.0054,
+      "normalization_seconds": 0.0687,
+      "analytics_seconds": 0.0537,
+      "snapshot_bytes": 1532474,
+      "process_max_rss_platform_units": 64765952
+    },
+    {
+      "district_id": "bahawalpur",
+      "snapshot_load_seconds": 0.0054,
+      "normalization_seconds": 0.0736,
+      "analytics_seconds": 0.0552,
+      "snapshot_bytes": 1531209,
+      "process_max_rss_platform_units": 64831488
+    }
+  ]
+}

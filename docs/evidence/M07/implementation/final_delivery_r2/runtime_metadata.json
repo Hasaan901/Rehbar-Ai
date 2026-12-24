@@ -1,0 +1,29 @@
+{
+  "run_utc": "2026-12-18T09:32:15Z",
+  "repository_head": "1173cc46d52de3d1587f801be0e0eba8b4c28a66",
+  "ollama_server_version": "0.40.21",
+  "ollama_model_tag": "qwen2.5:7b",
+  "ollama_model_details": {
+    "family": "qwen2",
+    "parameter_size": "7.6B",
+    "format": "gguf",
+    "quantization_level": "Q4_K_M"
+  },
+  "inference_client_request_options": {
+    "endpoint_default": "http://127.0.0.1:11434",
+    "num_ctx": 2048,
+    "num_predict": 300,
+    "temperature": 0,
+    "stream": false,
+    "structured_schema": true
+  },
+  "evaluation_result": {
+    "cases": 24,
+    "genuine_local_requests": 3,
+    "genuine_generated": 2,
+    "genuine_safe_fallbacks": 1,
+    "deterministic_mock_generated": 15,
+    "live_climate_provider_requests": 0
+  },
+  "scope": "No source changes; evaluator copy writes only within final_delivery_r2. Unrelated working-tree changes were preserved."
+}

@@ -1,0 +1,12 @@
+a2b8c23 (HEAD -> m06-economic-analysis) Record M10 external review handoff status
+d8b46ff Complete M10 release integration and verification
+79eb111 docs: add automated test evidence and verification reports for M05 rotation
+58f9d96 Implement integrated planning dashboard and report
+1173cc4 Record M07-B independent review outcome
+4055e7a Add M03 source evidence claims to M07-B
+f21e11c Close M07-B unsupported model claims
+f6b5c22 Implement M07-B grounded local assistant
+74ebd6a Specify M07-B grounded local assistant
+3a37f3f Record formal M07-A R5 approval
+317e053 Update M07-A R5 review status
+5e331e2 Record independent M07-A R5 review evidence

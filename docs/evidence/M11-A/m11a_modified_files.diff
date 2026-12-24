@@ -1,0 +1,128 @@
+diff --git a/app.py b/app.py
+index 6d84df0..189e4bf 100644
+--- a/app.py
++++ b/app.py
+@@ -7,10 +7,10 @@ from services.auth import clear_per_user_session_state, get_session_user, revoke
+ from storage.database import InvalidDatabaseSchema, UnsupportedSchemaVersion, initialize_database
+ from ui.layout import apply_styles,configure_page
+ from ui.translations import canonical_language, is_rtl, t
+-from views import assistant, auth, climate, dashboard, economics, farm_profile,overview,placeholders,report,rotation
++from views import assistant, auth, climate, dashboard, economics, farm_profile,overview,placeholders,report,rotation,voice_assistant
+ logging.basicConfig(level=logging.INFO,format="%(levelname)s %(name)s: %(message)s")
+ logger = logging.getLogger("kisan_ai")
+-PAGE_IDS = ("overview", "farm_profile", "climate", "rotation", "economics", "assistant", "dashboard", "report")
++PAGE_IDS = ("overview", "farm_profile", "climate", "rotation", "economics", "assistant", "voice", "dashboard", "report")
+ PAGE_LABEL_KEYS = {
+     "overview": "nav_overview",
+     "farm_profile": "nav_farm",
+@@ -18,6 +18,7 @@ PAGE_LABEL_KEYS = {
+     "rotation": "nav_rotation",
+     "economics": "nav_economics",
+     "assistant": "nav_assistant",
++    "voice": "nav_voice",
+     "dashboard": "nav_dashboard",
+     "report": "nav_report",
+ }
+@@ -106,6 +107,7 @@ def main() -> None:
+     elif st.session_state.page=="rotation": rotation.render(st.session_state.language, owner_id=owner_id)
+     elif st.session_state.page=="economics": economics.render(st.session_state.language, owner_id=owner_id)
+     elif st.session_state.page=="assistant": assistant.render(st.session_state.language, owner_id=owner_id)
++    elif st.session_state.page=="voice": voice_assistant.render(st.session_state.language, owner_id=owner_id)
+     elif st.session_state.page=="dashboard": dashboard.render(st.session_state.language, owner_id=owner_id)
+     elif st.session_state.page=="report": report.render(st.session_state.language, owner_id=owner_id)
+     else: placeholders.render(st.session_state.page,st.session_state.language)
+diff --git a/assets/styles.css b/assets/styles.css
+index 8ec7163..6a4243f 100644
+--- a/assets/styles.css
++++ b/assets/styles.css
+@@ -85,3 +85,28 @@ div[data-testid="stMetric"] { background:#fff;border:1px solid #E5EAE2;padding:1
+ .farm-page[lang="pa"] [data-testid="stSelectbox"] [data-baseweb="select"] { direction:rtl; }
+ .farm-page[lang="ur"] [data-testid="stTextInput"] input { direction:ltr;text-align:left;font-family:system-ui,sans-serif; }
+ .farm-page[lang="ur"] [data-testid="stSelectbox"] [data-baseweb="select"] { direction:rtl; }
++
++/* M11-A Voice Accessibility — mobile-first, large tap targets, RTL-aware */
++.voice-page { max-width: 900px; margin: 0 auto; padding: .2rem 0 .75rem; }
++.voice-hero { background:linear-gradient(120deg,#E8F0E3,#F8FAF6 74%); border:1px solid #DEE8DA; border-radius:24px; padding:1.8rem 2rem; margin:.25rem 0 1.1rem; }
++.voice-title { color:#143E30; font-size:clamp(2rem,4.5vw,3.1rem)!important; line-height:1.15!important; margin:.2rem 0 .6rem!important; }
++.voice-section-heading { color:#143E30; font-size:1.15rem; margin:.9rem 0 .45rem; }
++.voice-card { background:#fff; border:1px solid #E5EAE2; border-radius:18px; padding:1.1rem 1.3rem; margin:.75rem 0 .6rem; box-shadow:0 3px 14px rgba(20,62,48,.035); }
++.voice-prompt { color:#36513D; font-size:1rem; line-height:1.65; margin:0; }
++.voice-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin:.4rem 0 1.1rem; }
++.voice-step { background:#fff; border:1px solid #E5EAE2; border-radius:16px; padding:.75rem .9rem; display:flex; align-items:center; gap:.55rem; color:#53625A; font-size:.9rem; font-weight:600; }
++.voice-step-active { border-color:#143E30; background:#E8F0E3; color:#143E30; }
++.voice-step-done { border-color:#C1DC91; background:#F4F9EC; color:#20543D; }
++.voice-step-icon { font-size:1.45rem; line-height:1; }
++.voice-step-num { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:999px; background:rgba(20,62,48,.1); font-size:.78rem; flex-shrink:0; }
++.voice-meta-card { background:#fff; border:1px solid #E5EAE2; border-radius:16px; padding:.8rem .95rem; margin:.4rem 0 .6rem; }
++.voice-meta-label { color:#65736A; font-size:.8rem; margin-bottom:.2rem; }
++.voice-meta-value { color:#143E30; font-size:1.25rem; font-weight:750; }
++.voice-page.locale-urdu .voice-title,.voice-page.locale-punjabi .voice-title { line-height:1.75!important; }
++div[data-testid="stAudioInput"] { margin:.5rem 0 .9rem; }
++@media (max-width: 700px) {
++  .voice-hero { padding:1.25rem 1.15rem; border-radius:18px; }
++  .voice-steps { grid-template-columns:1fr; gap:.45rem; }
++  .voice-step { padding:.65rem .8rem; }
++  .voice-meta-value { font-size:1.05rem; }
++}
+diff --git a/config.py b/config.py
+index 6b85a42..4aed537 100644
+--- a/config.py
++++ b/config.py
+@@ -31,6 +31,12 @@ AUTH_LOCKOUT_SECONDS = int(os.getenv("KISAN_LOCKOUT_SECONDS", str(15 * 60)))
+ ALLOW_SELF_REGISTRATION = os.getenv("KISAN_ALLOW_SELF_REGISTRATION", "true").strip().lower() in {"1", "true", "yes"}
+ ASSISTANT_RATE_LIMIT_REQUESTS = int(os.getenv("KISAN_ASSISTANT_RATE_LIMIT_REQUESTS", "20"))
+ ASSISTANT_RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("KISAN_ASSISTANT_RATE_LIMIT_WINDOW_SECONDS", "60"))
++# M11-A voice accessibility settings (feature-flagged, ephemeral in-memory audio).
++VOICE_ENABLED = os.getenv("KISAN_VOICE_ENABLED", "true").strip().lower() in {"1", "true", "yes"}
++VOICE_MIN_DURATION_SECONDS = float(os.getenv("KISAN_VOICE_MIN_DURATION_SECONDS", "0.4"))
++VOICE_MAX_DURATION_SECONDS = float(os.getenv("KISAN_VOICE_MAX_DURATION_SECONDS", "60"))
++VOICE_MAX_BYTES = int(os.getenv("KISAN_VOICE_MAX_BYTES", str(10 * 1024 * 1024)))
++VOICE_SILENCE_RMS_THRESHOLD = float(os.getenv("KISAN_VOICE_SILENCE_RMS_THRESHOLD", "0.008"))
+ def ensure_runtime_directories() -> None:
+     for path in (DATA_DIR, CACHE_DIR, RUNTIME_DIR):
+         path.mkdir(parents=True, exist_ok=True)
+diff --git a/tests/test_m05_runtime_scope.py b/tests/test_m05_runtime_scope.py
+index e6d8c04..7101bea 100644
+--- a/tests/test_m05_runtime_scope.py
++++ b/tests/test_m05_runtime_scope.py
+@@ -39,6 +39,11 @@ def test_m05_runtime_scope_against_m04():
+         "models/farm_profile.py", "storage/database.py",
+         "storage/farm_repository.py", "storage/conversation_repository.py",
+         "services/auth.py", "services/climate.py", "views/auth.py", "views/climate.py",
++        # M11-A adds the feature-flagged, ephemeral voice accessibility foundation.
++        # assets/styles.css was also modified in pre-existing commit 5f0cfc3 and extended for .voice-page.
++        "assets/styles.css",
++        "models/voice.py", "services/voice/__init__.py", "services/voice/audio.py",
++        "services/voice/readiness.py", "ui/voice_translations.py", "views/voice_assistant.py",
+     }
+     files = set(ROOT / name for name in ROOT_FILES)
+     for prefix in PREFIXES:
+diff --git a/ui/translations.py b/ui/translations.py
+index eff986f..842e2da 100644
+--- a/ui/translations.py
++++ b/ui/translations.py
+@@ -75,6 +75,9 @@ _CLIMATE_EN = {
+ TRANSLATIONS["English"]["nav_economics"] = "Farm Economics"
+ TRANSLATIONS["اردو"]["nav_economics"] = "فارم کی معاشیات"
+ TRANSLATIONS["پنجابی"]["nav_economics"] = "فارم دی معاشیات"
++TRANSLATIONS["English"]["nav_voice"] = "Voice Assistant"
++TRANSLATIONS["اردو"]["nav_voice"] = "آواز معاون"
++TRANSLATIONS["پنجابی"]["nav_voice"] = "آواز مددگار"
+ _CLIMATE_UR = {
+ "climate_title":"موسمیاتی معلومات","climate_desc":"تاریخی موسمی صورتِ حال اور مختصر پیش گوئی دیکھیں۔ یہ فصل کی موزونیت کا جائزہ نہیں ہے۔","climate_location":"مقام","climate_district":"ابتدائی ضلع","climate_active_farm":"فعال فارم کا مقام استعمال کریں","climate_farm_context":"فعال فارم: {name} · {district}",
+ "climate_location_type":"مقام کی قسم","climate_reference":"ضلع کا حوالہ مقام","climate_custom":"فارم کے اپنے نقاط","climate_coordinate":"نقاط","climate_location_limit":"یہ ضلع یا فارم کا حوالہ مقام ہے، ہر کھیت کے حالات کی ضمانت نہیں۔ اپنے نقاط کا ضلع سے تعلق الگ سے تصدیق شدہ نہیں۔","climate_external_privacy":"بیرونی موسمی ڈیٹا مانگنے پر صرف نقاط اور موسم کے سوالی پیرامیٹر NASA POWER یا Open-Meteo کو بھیجے جاتے ہیں۔ فارم کا نام، شناخت، بجٹ اور مٹی کی تفصیل نہیں بھیجی جاتی۔","climate_custom_consent":"میں سمجھتا ہوں کہ ڈیٹا لوڈ یا تازہ کرنے پر اپنے نقاط موسمی سروس کو بھیجے جائیں گے۔",
+diff --git a/views/overview.py b/views/overview.py
+index 61f4a5d..33d8434 100644
+--- a/views/overview.py
++++ b/views/overview.py
+@@ -156,8 +156,8 @@ def render(language: str, *, owner_id: str | None = None) -> None:
+     destinations = (
+         ("farm_profile", "nav_farm"), ("climate", "nav_climate"),
+         ("rotation", "nav_rotation"), ("economics", "nav_economics"),
+-        ("assistant", "nav_assistant"), ("dashboard", "nav_dashboard"),
+-        ("report", "nav_report"),
++        ("assistant", "nav_assistant"), ("voice", "nav_voice"),
++        ("dashboard", "nav_dashboard"), ("report", "nav_report"),
+     )
+     st.subheader({
+         "en": "Open a project area", "ur": "متعلقہ صفحہ کھولیں",

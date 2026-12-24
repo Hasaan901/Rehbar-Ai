@@ -1,0 +1,50 @@
+[
+  {
+    "sessions": 1,
+    "elapsed_ms": 2743,
+    "results": [
+      {
+        "kind": "generated",
+        "reason": null,
+        "latency_ms": 2741
+      }
+    ]
+  },
+  {
+    "sessions": 2,
+    "elapsed_ms": 1616,
+    "results": [
+      {
+        "kind": "fallback",
+        "reason": "inference_busy",
+        "latency_ms": null
+      },
+      {
+        "kind": "generated",
+        "reason": null,
+        "latency_ms": 1613
+      }
+    ]
+  },
+  {
+    "sessions": 3,
+    "elapsed_ms": 1470,
+    "results": [
+      {
+        "kind": "fallback",
+        "reason": "inference_busy",
+        "latency_ms": null
+      },
+      {
+        "kind": "fallback",
+        "reason": "inference_busy",
+        "latency_ms": null
+      },
+      {
+        "kind": "generated",
+        "reason": null,
+        "latency_ms": 1464
+      }
+    ]
+  }
+]

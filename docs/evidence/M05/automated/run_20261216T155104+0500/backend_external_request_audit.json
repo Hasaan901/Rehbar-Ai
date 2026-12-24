@@ -1,0 +1,7 @@
+{
+  "backend_provider_request_count": 0,
+  "backend_provider_events": [],
+  "browser_provider_request_count": 0,
+  "audit_file_empty_after_test_cleanup": true,
+  "M04_live_provider_evidence_reference": "M04-R2 accepted review archive linked in prior_review_references.json"
+}

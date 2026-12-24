@@ -1,0 +1,20 @@
+{
+  "python": "3.13.9",
+  "python_executable": ".venv/bin/python",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "browser_engine": "Chromium",
+  "packages": {
+    "pytest": "9.0.2",
+    "pytest-playwright": "0.10.0",
+    "playwright": "1.66.0",
+    "streamlit": "1.53.0"
+  },
+  "chromium_executable_available": true,
+  "chromium_executable": "Google Chrome for Testing",
+  "environment_ok": true
+}

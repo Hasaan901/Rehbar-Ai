@@ -1,0 +1,11 @@
+Independent adversarial serialization probes against HEAD fa499d8dc45e941a02871b043cbd16a94c4d15b4
+api spaced: BLOCKED	extra zeros: BLOCKED
+scientific: BLOCKED	Arabic coordinates: BLOCKED
+fullwidth credential: BLOCKED	tab credential: BLOCKED
+dash credential: BLOCKED
+ASCII email: BLOCKED	fullwidth email: BLOCKED
+obfuscated email: BLOCKED	plain phone: BLOCKED
+punctuated phone: BLOCKED	Arabic phone: BLOCKED
+double-space name: BLOCKED	hyphen name: BLOCKED
+zero-width name: BLOCKED	embedded digest: BLOCKED
+Windows path: BLOCKED	UUID: BLOCKED

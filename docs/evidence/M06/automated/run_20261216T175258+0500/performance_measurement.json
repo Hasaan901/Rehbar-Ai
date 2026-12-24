@@ -1,0 +1,8 @@
+{
+  "fixture": "synthetic wheat control",
+  "iterations_per_operation": 500,
+  "scenario_total_seconds": 0.053463,
+  "scenario_average_milliseconds": 0.106927,
+  "sensitivity_total_seconds": 0.132963,
+  "sensitivity_average_milliseconds": 0.265927
+}

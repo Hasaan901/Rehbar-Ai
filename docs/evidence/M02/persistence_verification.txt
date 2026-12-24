@@ -1,0 +1,7 @@
+Synthetic scenarios only; isolated temporary SQLite database.
+Scenario A saved: Demo Farm A sheikhupura 5.0 acres soil_ph= None budget_per_acre= 3.000E+4 active= True
+Scenario B saved: Demo Farm B unknown unknown unknown budget= 0 active_unchanged= True
+Scenario C rejected invalid values; no row created: True
+Scenario D edited and reopened: 6.0 180000 same_uuid= True same_created_at= True active_preserved= True
+Scenario F active deletion clears selection: True other profile remains: True
+Final synthetic profile count: 1

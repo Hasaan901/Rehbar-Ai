@@ -1,0 +1,99 @@
+{
+  "timestamp_utc": "2026-12-14T11:16:25.574066+00:00",
+  "model": "qwen2.5:7b",
+  "synthetic_payload": "Synthetic benchmark only, not agricultural evidence: rainfall = 412 mm; irrigation = 3 events; yield scenario = 5.2 tonnes per hectare. Explain these figures without changing any numerical value.",
+  "benchmark_configuration": {
+    "endpoint": "http://127.0.0.1:11434",
+    "api_route": "/api/generate",
+    "endpoint_type": "local Ollama REST API",
+    "prompt_template": "Explain the supplied information in {language}. Preserve every numerical value exactly; do not calculate or change values.\\n\\n{synthetic_payload}",
+    "languages": [
+      "English",
+      "Urdu"
+    ],
+    "request_sequence": [
+      "first English request",
+      "warm English request",
+      "Urdu explanation"
+    ],
+    "stream": false,
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 300
+    },
+    "sampling_parameters": "Ollama defaults; no other sampling parameters supplied",
+    "connection_timeout_seconds": 3.0,
+    "inference_timeout_seconds": 180.0,
+    "latency_measurement": "time.perf_counter around complete non-streaming generate request",
+    "one_request_at_a_time": true,
+    "os_cold_cache_claim": false
+  },
+  "ollama_available": true,
+  "model_available": true,
+  "tests": {
+    "first_request_english": {
+      "latency_seconds": 6.367,
+      "model_load_duration_ns": 3052054458,
+      "prompt_tokens": 94,
+      "prompt_processing_duration_ns": 452044000,
+      "generated_tokens": 64,
+      "generation_duration_ns": 2844963000,
+      "generation_tokens_per_second": 22.496,
+      "ollama_generation_duration_ns": 2844963000,
+      "response": "The information provided is for a synthetic benchmark, not based on agricultural evidence. It includes the following details:\n- Rainfall: 412 mm\n- Irrigation: 3 events\n- Yield scenario: 5.2 tonnes per hectare\n\nThese figures represent hypothetical conditions used for benchmarking purposes.",
+      "preserved_numeric_values": {
+        "412": true,
+        "3": true,
+        "5.2": true
+      }
+    },
+    "warm_request_english": {
+      "latency_seconds": 3.51,
+      "model_load_duration_ns": 570292,
+      "prompt_tokens": 94,
+      "prompt_processing_duration_ns": 46052000,
+      "generated_tokens": 74,
+      "generation_duration_ns": 3455967000,
+      "generation_tokens_per_second": 21.412,
+      "ollama_generation_duration_ns": 3455967000,
+      "response": "The provided information refers to a synthetic benchmark scenario, not based on actual agricultural data. Here are the figures:\n\n- Rainfall: 412 mm\n- Irrigation: 3 events\n- Yield scenario: 5.2 tonnes per hectare\n\nThese values are to be understood as part of a simulated or artificial scenario used for benchmarking purposes.",
+      "preserved_numeric_values": {
+        "412": true,
+        "3": true,
+        "5.2": true
+      }
+    },
+    "urdu_explanation": {
+      "latency_seconds": 5.465,
+      "model_load_duration_ns": 381000,
+      "prompt_tokens": 94,
+      "prompt_processing_duration_ns": 591692000,
+      "generated_tokens": 107,
+      "generation_duration_ns": 4863229000,
+      "generation_tokens_per_second": 22.002,
+      "ollama_generation_duration_ns": 4863229000,
+      "response": "سینٹیک بینچمارک کے ذریعہ، زراعتی دلیل نہیں: سنازی چیلینج = 412 میلیمیٹر؛ الگرونا کی ایوانگیں = 3 ایوانات؛ ذریعہ کا سیستم = 5.2 طن پر سیکڑے کی قیمت۔",
+      "preserved_numeric_values": {
+        "412": true,
+        "3": true,
+        "5.2": true
+      }
+    }
+  },
+  "runtime": {
+    "version": "0.40.21"
+  },
+  "memory_pressure_observation": {
+    "command": "memory_pressure -Q",
+    "return_code": 0,
+    "output": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 28%",
+    "scope": "system-wide spot check; not attributable to Ollama"
+  },
+  "model_size_bytes": 4683087332,
+  "model_size_gib": 4.361,
+  "model_was_resident_before_benchmark": false,
+  "first_request_latency_label": "model cold-start request; model was not resident before call; OS cache state was not measured",
+  "success": true,
+  "numbers_preserved_in_all_responses": true,
+  "language_quality": "Model output is recorded verbatim; Urdu fluency requires human review and is not assumed from the language setting."
+}

@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "engine_version": "1.0.0",
+  "analysis_mode": "hypothetical_scenario",
+  "baseline_status": "in_mvp_scope",
+  "baseline_crop_id": "wheat",
+  "previous_crop_id": "rice",
+  "next_season": "rabi",
+  "candidate_results": [
+    {
+      "crop_id": "wheat",
+      "scenario_index": 66.94117647058823,
+      "weighted_contributions": {
+        "climate": 20.4,
+        "water": 16.0,
+        "soil": 14.0,
+        "rotation": 6.5
+      },
+      "factor_assessments": {
+        "climate": {
+          "factor_id": "climate",
+          "original_weight": 30.0,
+          "score": 68.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        },
+        "water": {
+          "factor_id": "water",
+          "original_weight": 25.0,
+          "score": 64.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "sourced",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        },
+        "soil": {
+          "factor_id": "soil",
+          "original_weight": 20.0,
+          "score": 70.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        },
+        "profitability": {
+          "factor_id": "profitability",
+          "original_weight": 15.0,
+          "score": null,
+          "score_status": "unavailable",
+          "provenance_type": "unavailable",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "ECONOMIC_ASSESSMENT_PENDING"
+          ]
+        },
+        "rotation": {
+          "factor_id": "rotation",
+          "original_weight": 10.0,
+          "score": 65.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        }
+      }
+    },
+    {
+      "crop_id": "chickpea",
+      "scenario_index": 69.41176470588235,
+      "weighted_contributions": {
+        "climate": 21.0,
+        "water": 18.0,
+        "soil": 13.0,
+        "rotation": 7.0
+      },
+      "factor_assessments": {
+        "climate": {
+          "factor_id": "climate",
+          "original_weight": 30.0,
+          "score": 70.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        },
+        "water": {
+          "factor_id": "water",
+          "original_weight": 25.0,
+          "score": 72.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        },
+        "soil": {
+          "factor_id": "soil",
+          "original_weight": 20.0,
+          "score": 65.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        },
+        "profitability": {
+          "factor_id": "profitability",
+          "original_weight": 15.0,
+          "score": null,
+          "score_status": "unavailable",
+          "provenance_type": "unavailable",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "ECONOMIC_ASSESSMENT_PENDING"
+          ]
+        },
+        "rotation": {
+          "factor_id": "rotation",
+          "original_weight": 10.0,
+          "score": 70.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "sourced",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        }
+      }
+    },
+    {
+      "crop_id": "mustard",
+      "scenario_index": 62.23529411764706,
+      "weighted_contributions": {
+        "climate": 18.0,
+        "water": 15.5,
+        "soil": 13.6,
+        "rotation": 5.8
+      },
+      "factor_assessments": {
+        "climate": {
+          "factor_id": "climate",
+          "original_weight": 30.0,
+          "score": 60.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        },
+        "water": {
+          "factor_id": "water",
+          "original_weight": 25.0,
+          "score": 62.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        },
+        "soil": {
+          "factor_id": "soil",
+          "original_weight": 20.0,
+          "score": 68.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        },
+        "profitability": {
+          "factor_id": "profitability",
+          "original_weight": 15.0,
+          "score": null,
+          "score_status": "unavailable",
+          "provenance_type": "unavailable",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "ECONOMIC_ASSESSMENT_PENDING"
+          ]
+        },
+        "rotation": {
+          "factor_id": "rotation",
+          "original_weight": 10.0,
+          "score": 58.0,
+          "score_status": "hypothetical",
+          "provenance_type": "synthetic_demo",
+          "evidence_status": "unavailable",
+          "reason_codes": [
+            "UNSUPPORTED_AGRONOMIC_COMPUTATION"
+          ]
+        }
+      }
+    }
+  ],
+  "weights": {
+    "climate": 30.0,
+    "water": 25.0,
+    "soil": 20.0,
+    "profitability": 15.0,
+    "rotation": 10.0
+  },
+  "comparable_factor_ids": [
+    "climate",
+    "water",
+    "soil",
+    "rotation"
+  ],
+  "ranking_status": "no_clear_scenario_leader",
+  "sensitivity_report": {
+    "evaluated_perturbation_count": 24,
+    "perturbation_points": 10.0,
+    "near_tie_margin_index_points": 5.0,
+    "leader_stable_under_tested_perturbations": false,
+    "sensitive": true,
+    "rank_changes": [
+      {
+        "crop_id": "chickpea",
+        "factor_id": "climate",
+        "delta": 10.0,
+        "leader_after_perturbation": "chickpea"
+      },
+      {
+        "crop_id": "chickpea",
+        "factor_id": "water",
+        "delta": 10.0,
+        "leader_after_perturbation": "chickpea"
+      },
+      {
+        "crop_id": "wheat",
+        "factor_id": "climate",
+        "delta": -10.0,
+        "leader_after_perturbation": "chickpea"
+      },
+      {
+        "crop_id": "wheat",
+        "factor_id": "water",
+        "delta": -10.0,
+        "leader_after_perturbation": "chickpea"
+      }
+    ]
+  },
+  "limitations": [
+    "Reduced output is not anonymized. Numeric results may still be sensitive. Use synthetic profiles for public research.",
+    "Hypothetical indices are not validated suitability or planting advice."
+  ],
+  "evaluated_weight_coverage": 85.0,
+  "sourced_computational_coverage": 0,
+  "hypothetical_coverage": 85.0,
+  "ordered_candidates": [
+    "chickpea",
+    "wheat",
+    "mustard"
+  ],
+  "tied_candidates": [
+    "chickpea",
+    "wheat"
+  ],
+  "scenario_leader": null,
+  "highest_index_candidate": "chickpea",
+  "blocking_reason_codes": [],
+  "warning_codes": [
+    "ECONOMIC_ASSESSMENT_PENDING",
+    "HIGH_SCENARIO_SENSITIVITY",
+    "NO_CLEAR_SCENARIO_LEADER"
+  ]
+}

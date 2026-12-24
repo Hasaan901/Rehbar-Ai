@@ -1,0 +1,987 @@
+[
+  {
+    "timestamp": 1797595802.257979,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 42.1,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595804.2975318,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 45.9,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595806.352733,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 45.9,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595808.408109,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 45.9,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595810.439651,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 45.9,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595812.488959,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 45.9,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595814.5396962,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 45.9,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595816.567839,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 45.9,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595818.61845,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.0,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595820.669543,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.0,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595822.704253,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.0,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595824.733561,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.0,
+        "cpu_percent": 0.2
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595826.789985,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.0,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595828.845427,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.0,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595830.8950038,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.0,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595832.952846,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.0,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595834.983885,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 134.7,
+        "cpu_percent": 9.3
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595837.043322,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 134.7,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595839.101878,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 134.7,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595841.161262,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 134.7,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595843.218387,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 134.7,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595845.277169,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 134.7,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595847.335902,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 134.7,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595849.3842208,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 134.7,
+        "cpu_percent": 0.3
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595851.4427881,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.1
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 134.7,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595853.482465,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 161.2,
+        "cpu_percent": 3.4
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 134.7,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595855.514915,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 144.4,
+        "cpu_percent": 1.9
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 134.5,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595857.545486,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 141.6,
+        "cpu_percent": 0.9
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 133.4,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595859.587113,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 142.3,
+        "cpu_percent": 3.1
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 130.0,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595861.62891,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 142.2,
+        "cpu_percent": 1.5
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 42.4,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595863.6601331,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 142.2,
+        "cpu_percent": 2.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 45.1,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595865.7025,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 142.2,
+        "cpu_percent": 1.5
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.0,
+        "cpu_percent": 0.2
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595867.761589,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 140.6,
+        "cpu_percent": 0.3
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.1,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595869.797225,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 136.2,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.0,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595871.861347,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 161.6,
+        "cpu_percent": 1.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 45.6,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595873.896857,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 175.4,
+        "cpu_percent": 12.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 45.9,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595875.946149,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 158.1,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.0,
+        "cpu_percent": 0.3
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595877.978783,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 158.6,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.1,
+        "cpu_percent": 0.2
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595880.0498939,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 159.7,
+        "cpu_percent": 0.1
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.3
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595882.086143,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 163.8,
+        "cpu_percent": 17.4
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595884.119838,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 164.0,
+        "cpu_percent": 0.1
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.2
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595886.178441,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 164.0,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.2
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595888.206691,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595890.264234,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.1
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595892.320032,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.2
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595894.37878,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595896.438215,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595898.496524,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595900.556055,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595902.614466,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595904.6729972,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.2
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595906.731285,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.1
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595908.788765,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595910.842098,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.1
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595912.900349,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.2
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595914.960156,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.0
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595917.015746,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.2
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595919.0735831,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595921.131655,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.1
+      }
+    ]
+  },
+  {
+    "timestamp": 1797595923.1915112,
+    "processes": [
+      {
+        "kind": "streamlit",
+        "rss_mib": 6.8,
+        "cpu_percent": 0.0
+      },
+      {
+        "kind": "streamlit",
+        "rss_mib": 46.2,
+        "cpu_percent": 0.2
+      }
+    ]
+  }
+]

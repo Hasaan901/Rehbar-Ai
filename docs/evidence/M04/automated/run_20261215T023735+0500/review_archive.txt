@@ -1,0 +1,2 @@
+Archive path: ~/Downloads/Kisan_AI_M04_R1_Review_run_20261215T023735+0500.zip
+ZIP integrity: validated by the one-command review runner.

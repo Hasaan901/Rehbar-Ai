@@ -1,0 +1,5 @@
+Command: <PROJECT_ROOT>/.venv/bin/python -m pytest -q tests/e2e --browser chromium --tracing retain-on-failure
+Duration: 78.29s
+
+...........                                                              [100%]
+11 passed in 78.12s (0:01:18)

@@ -1,0 +1,288 @@
+Command: <PROJECT_ROOT>/.venv/bin/python -m pytest -q tests/e2e --browser chromium --tracing retain-on-failure
+Duration: 74.14s
+
+...FF.                                                                   [100%]
+=================================== FAILURES ===================================
+____ test_m04_offline_climate_dashboard_localization_and_evidence[chromium] ____
+
+page = <Page url='http://127.0.0.1:53036/'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x1095df0e0>
+
+    def test_m04_offline_climate_dashboard_localization_and_evidence(page, application):
+        provider_requests=[]
+        audit=Path(os.environ["KISAN_CLIMATE_REQUEST_AUDIT"])
+        audit.unlink(missing_ok=True)
+        page.on("request",lambda request: provider_requests.append(request.url)
+                if "power.larc.nasa.gov" in request.url or "api.open-meteo.com" in request.url else None)
+        page.goto(application.url,wait_until="domcontentloaded")
+        nav_to(page,"Climate Intelligence")
+        expect(page.get_by_text("Historical data have not been loaded",exact=False)).to_be_visible()
+        screenshot(page,SCREENSHOTS_DIR,"climate_empty_english.png",full_page=False)
+        page.get_by_text("Offline / cached-data-only mode",exact=True).click()
+        page.get_by_role("button",name="Load historical data").click()
+        expect(page.get_by_text("Offline verified snapshot",exact=False)).to_be_visible(timeout=30000)
+        expect(page.get_by_text("Annual precipitation",exact=False).first).to_be_visible()
+>       expect(page.get_by_text("Coordinates: 31.71306, 73.97806",exact=False)).to_be_visible()
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: element(s) not found 
+E       Call log:
+E         - Expect "to_be_visible" get_by_text("Coordinates: 31.71306, 73.97806") with timeout 5000ms
+E         - waiting for get_by_text("Coordinates: 31.71306, 73.97806")
+E       
+E       Aria snapshot:
+E       - text: 🌿 Kisan AI Farm planning, made clearer
+E       - paragraph: Language
+E       - radiogroup "Language":
+E         - radio "English" [checked]
+E         - paragraph: English
+E         - radio "اردو"
+E         - paragraph: اردو
+E         - radio "پنجابی"
+E         - paragraph: پنجابی
+E       - separator
+E       - radiogroup "Navigation":
+E         - radio "Overview"
+E         - paragraph: Overview
+E         - radio "Farm Profile"
+E         - paragraph: Farm Profile
+E         - radio "Climate Intelligence" [checked]
+E         - paragraph: Climate Intelligence
+E         - radio "Crop Rotation"
+E         - paragraph: Crop Rotation
+E         - radio "AI Farm Assistant"
+E         - paragraph: AI Farm Assistant
+E         - radio "Planning Dashboard"
+E         - paragraph: Planning Dashboard
+E       - separator
+E       - paragraph: M04 · Climate intelligence
+E       - banner:
+E         - button "Deploy"
+E         - button
+E       - text: Historical observations
+E       - heading "Climate intelligence" [level=1]:
+E         - text: Climate intelligence
+E         - link "Link to heading":
+E           - /url: "#climate-intelligence"
+E       - paragraph: Explore historical climate exposure and a short-term forecast. These descriptions are not crop suitability assessments.
+E       - alert:
+E         - paragraph: "Active farm: M03 Demo Farm · Faisalabad"
+E       - text: Faisalabad
+E       - combobox "Selected Faisalabad. Pilot district"
+E       - img "open"
+E       - checkbox "Use active farm location" [checked]
+E       - paragraph: Use active farm location
+E       - paragraph: If you request external weather data, only coordinates and weather query parameters are sent to NASA POWER or Open-Meteo. Farm name, ID, budget and soil details are not sent.
+E       - paragraph: "Location type: District reference point · Faisalabad district reference point"
+E       - paragraph: "Coordinates: 31.41808, 73.07757"
+E       - paragraph: This point is a district or farm reference, not a guarantee of conditions at every field. District membership of custom coordinates has not been independently verified.
+E       - checkbox "Offline / cached-data-only mode" [checked]
+E       - paragraph: Offline / cached-data-only mode
+E       - button "Load historical data":
+E         - paragraph: Load historical data
+E       - button "Refresh historical data" [disabled]:
+E         - paragraph: Refresh historical data
+E       - heading "7-day forecast" [level=3]:
+E         - text: 7-day forecast
+E         - link "Link to heading":
+E           - /url: "#7-day-forecast"
+E       - paragraph: Forecasts are model outputs, not historical observations or guaranteed future conditions.
+E       - button "Refresh 7-day forecast" [disabled]:
+E         - paragraph: Refresh 7-day forecast
+E       - alert:
+E         - paragraph: Forecast unavailable. Historical analysis remains available.
+E       - alert:
+E         - paragraph: Offline verified snapshot
+E       - heading "Historical observations" [level=3]:
+E         - text: Historical observations
+E         - link "Link to heading":
+E           - /url: "#historical-observations"
+E       - paragraph: Coverage across required variables
+E       - button "Help for Coverage across required variables"
+E       - paragraph: 100.0%
+E       - paragraph: Complete calendar years
+E       - button "Help for Complete calendar years"
+E       - paragraph: "20"
+E       - paragraph: Mean complete-year precipitation
+E       - paragraph: 505.2 mm
+E       - paragraph: Mean daily temperature
+E       - paragraph: 26.0 °C
+E       - paragraph: "Requested period: 2006–2025 · NASA POWER daily Agroclimatology data · Retrieved: 2026-12-14T20:11:46.591636+00:00"
+E       - paragraph: Point-based gridded data are descriptive historical exposure. They do not establish crop suitability, local field conditions, irrigation requirements or future outcomes.
+E       - img: 2010 2015 2020 2025 0 200 400 600 800 1000
+E       - img: Annual precipitation Year mm
+E       - toolbar:
+E         - button "Download plot as a PNG":
+E           - img
+E         - button "Zoom":
+E           - img
+E         - button "Pan":
+E           - img
+E         - button "Zoom in":
+E           - img
+E         - button "Zoom out":
+E           - img
+E         - button "Autoscale":
+E           - img
+E         - button "Reset axes":
+E           - img
+E         - button "Fullscreen":
+E           - img
+E       - img
+E       - img: 2005 2010 2015 2020 2025 24 25 26 27
+E       - img: Annual mean temperature Year °C
+E       - toolbar:
+E         - button "Download plot as a PNG":
+E           - img
+E         - button "Zoom":
+E           - img
+E         - button "Pan":
+E           - img
+E         - button "Zoom in":
+E           - img
+E         - button "Zoom out":
+E           - img
+E         - button "Autoscale":
+E           - img
+E         - button "Reset axes":
+E           - img
+E         - button "Fullscreen":
+E           - img
+E       - img
+E       - img: January February March April May June July August September October November December 0 50 100 150
+E       - img: Average complete-month precipitation Monthly climatology mm
+E       - toolbar:
+E         - button "Download plot as a PNG":
+E           - img
+E         - button "Zoom":
+E           - img
+E         - button "Pan":
+E           - img
+E         - button "Zoom in":
+E           - img
+E         - button "Zoom out":
+E           - img
+E         - button "Autoscale":
+E           - img
+E         - button "Reset axes":
+E           - img
+E         - button "Fullscreen":
+E           - img
+E       - img
+E       - img: January February March April May June July August September October November December 15 20 25 30 35
+E       - img: Monthly mean temperature Monthly climatology °C
+E       - toolbar:
+E         - button "Download plot as a PNG":
+E           - img
+E         - button "Zoom":
+E           - img
+E         - button "Pan":
+E           - img
+E         - button "Zoom in":
+E           - img
+E         - button "Zoom out":
+E           - img
+E         - button "Autoscale":
+E           - img
+E         - button "Reset axes":
+E           - img
+E         - button "Fullscreen":
+E           - img
+E       - img
+E       - text: Rabi · Nov 1–Apr 30 (following year)
+E       - combobox "Selected Rabi · Nov 1–Apr 30 (following year). Reporting window"
+E       - img "open"
+E       - heading "Season exposure" [level=3]:
+E         - text: Season exposure
+E         - link "Link to heading":
+E           - /url: "#season-exposure"
+E       - paragraph: Prototype reporting period; descriptive only, not a verified crop calendar or eligibility rule.
+E       - paragraph: Complete seasons
+E       - paragraph: "19"
+E       - img: 50 100 150 200 250 300 350
+E       - img: Complete-season precipitation precipitation_mm
+E       - toolbar:
+E         - button "Download plot as a PNG":
+E           - img
+E         - button "Zoom":
+E           - img
+E         - button "Pan":
+E           - img
+E         - button "Zoom in":
+E           - img
+E         - button "Zoom out":
+E           - img
+E         - button "Autoscale":
+E           - img
+E         - button "Reset axes":
+E           - img
+E         - button "Fullscreen":
+E           - img
+E       - img
+E       - group:
+E         - text: keyboard_arrow_right
+E         - paragraph: Data quality and sources
+E       - paragraph: Choose another page in the sidebar to explore the project.
+E       - img
+
+tests/e2e/test_m04_climate.py:31: AssertionError
+_ test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium] _
+
+page = <Page url='http://127.0.0.1:53036/'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x1095df0e0>
+
+    def test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked(page,application):
+        farm=FarmRepository(application.database_path).create_profile({
+            "farm_name":"Synthetic privacy test","district_id":"sheikhupura","acreage":12,
+            "previous_crop":"wheat","next_season":"rabi","irrigation_access":"limited",
+            "soil_texture":"loamy","seasonal_budget_pkr":10000,"location_mode":"custom_coordinates",
+            "latitude":31.2,"longitude":74.1})
+        from models.climate import ClimateLocation
+        location=ClimateLocation("sheikhupura",31.2,74.1,"custom_farm_coordinates","Synthetic privacy test")
+        key=historical_key(location)
+        rows=[{"date":f"2006-01-0{i}","temperature_mean_c":20,"temperature_max_c":25,
+               "temperature_min_c":15,"precipitation_mm":1,"quality_flags":[]} for i in range(1,4)]
+        manifest={"provider":"NASA POWER","date_start":"2006-01-01","date_end":"2025-12-31","time_standard":"LST",
+            "requested_coordinates":{"latitude":31.2,"longitude":74.1},
+            "request_parameters_identity":request_parameters(31.2,74.1)}
+        save_cache(application.temp.name+"/climate-cache",key,rows,manifest)
+        audit=Path(os.environ["KISAN_CLIMATE_REQUEST_AUDIT"])
+        audit.unlink(missing_ok=True)
+        page.goto(application.url,wait_until="domcontentloaded")
+        nav_to(page,"Climate Intelligence")
+>       page.get_by_text("Farm custom coordinates",exact=True).click()
+
+tests/e2e/test_m04_climate.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:11227: in click
+    self._sync(
+.venv/lib/python3.13/site-packages/playwright/_impl/locator.py:224: in click
+    return await self._frame.click(
+.venv/lib/python3.13/site-packages/playwright/_impl/frame.py:575: in click
+    return await self._channel.click(
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <playwright._impl.utils.zones.Zone object at 0x10f78c3c0>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x10f538ae0>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for get_by_text("Farm custom coordinates", exact=True)
+
+.venv/lib/python3.13/site-packages/playwright/_impl/utils/zones.py:58: TimeoutError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_m04_climate.py::test_m04_offline_climate_dashboard_localization_and_evidence[chromium]
+FAILED tests/e2e/test_m04_climate.py::test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium]
+2 failed, 4 passed in 73.98s (0:01:13)

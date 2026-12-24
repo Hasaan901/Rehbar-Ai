@@ -1,0 +1,406 @@
+{
+  "module": "M04",
+  "run_id": "run_20261215T085651+0500",
+  "started_at": "2026-12-15T08:56:51.248568+05:00",
+  "finished_at": "2026-12-15T08:57:45.646706+05:00",
+  "environment": {
+    "python": "3.13.9",
+    "python_executable": ".venv/bin/python",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "browser_engine": "Chromium",
+    "packages": {
+      "pytest": "9.0.2",
+      "pytest-playwright": "0.10.0",
+      "playwright": "1.66.0",
+      "streamlit": "1.53.0"
+    },
+    "chromium_executable_available": true,
+    "chromium_executable": "Google Chrome for Testing",
+    "environment_ok": true
+  },
+  "browser_runtime": {
+    "browser": "chromium",
+    "version": "160.0.8195.19",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    }
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "screenshots": [
+    "climate_data_quality.png",
+    "climate_empty_english.png",
+    "climate_forecast.png",
+    "climate_forecast_unavailable.png",
+    "climate_historical_precipitation.png",
+    "climate_historical_temperature.png",
+    "climate_monthly_patterns.png",
+    "climate_offline_mode.png",
+    "climate_overview_english.png",
+    "climate_overview_punjabi.png",
+    "climate_overview_urdu.png",
+    "climate_seasonal_kharif.png",
+    "climate_seasonal_rabi.png",
+    "crop_knowledge_english.png",
+    "crop_knowledge_punjabi.png",
+    "crop_knowledge_urdu.png",
+    "crop_source_details.png",
+    "diagnostic_probe_failure.png",
+    "farm_create_english.png",
+    "farm_delete_confirmation.png",
+    "farm_delete_confirmation_punjabi.png",
+    "farm_edit_english.png",
+    "farm_empty_english.png",
+    "farm_profile_punjabi.png",
+    "farm_profile_urdu.png",
+    "farm_restart_persistence.png",
+    "farm_saved_english.png",
+    "farm_saved_punjabi.png",
+    "farm_saved_urdu.png",
+    "farm_validation_error.png",
+    "farm_validation_punjabi.png",
+    "overview_diagnostics.png",
+    "overview_english.png",
+    "overview_punjabi.png",
+    "overview_punjabi_mobile.png",
+    "overview_urdu.png"
+  ],
+  "trace_files": [
+    "diagnostic_probe.zip"
+  ],
+  "artifacts": [
+    {
+      "path": "acceptance_results.json",
+      "size_bytes": 1577,
+      "sha256": "ff48c1954ea259b9878d1ac6f1899df04f249c128da2d1dcc5bcd07e4347fe41"
+    },
+    {
+      "path": "application_stderr.txt",
+      "size_bytes": 762,
+      "sha256": "32f1e9c678660339296d8e982fc6e2e558a059809ef3068678f998e39cfde68f"
+    },
+    {
+      "path": "application_stdout.txt",
+      "size_bytes": 446,
+      "sha256": "6585c7ae54beb083c6f7dfffbe567b3856b6597b4fe997f2a3a6a45c82968a24"
+    },
+    {
+      "path": "browser_console.json",
+      "size_bytes": 780156,
+      "sha256": "d67f7e221cac20f9075d77265918d6185232925499b67154e0dd6e710a14e0a7"
+    },
+    {
+      "path": "browser_runtime.json",
+      "size_bytes": 116,
+      "sha256": "effdf1c4905eac9ef80ed3aa0b96c5cf3481e9833364da048e7e51e52dc73e0c"
+    },
+    {
+      "path": "browser_selection_results.json",
+      "size_bytes": 528,
+      "sha256": "8e70833eddf4a8f51d65b9e5cde2a131a73118bab030966f9ad1b42f051e25fd"
+    },
+    {
+      "path": "browser_test_results.txt",
+      "size_bytes": 228,
+      "sha256": "b7babba22fb263b31a7944e21777d0a82f397713586db1d9c5e4f8535d1b2bf7"
+    },
+    {
+      "path": "compile_check.txt",
+      "size_bytes": 153,
+      "sha256": "f8d6ef3d32f0350bc7ef31c3f876af71c0a897b5dd8a2a8ac0c66f68044f9299"
+    },
+    {
+      "path": "dependency_check.txt",
+      "size_bytes": 101,
+      "sha256": "d36ce2d96905c1d0bb306f8cb535c6b1aa353c68adfd27430b76ee8f047d4b7f"
+    },
+    {
+      "path": "environment.json",
+      "size_bytes": 492,
+      "sha256": "b8916065c382f32a9ace793f63c9535f00eb8b1e4244434ffd05ed2e8d61faad"
+    },
+    {
+      "path": "forecast_browser_verification.json",
+      "size_bytes": 340,
+      "sha256": "d7d3f5cb74eab6792285694629067d6ccd62a695222c7d392f3240724980b8f3"
+    },
+    {
+      "path": "genuine_provider_verification.json",
+      "size_bytes": 8804,
+      "sha256": "d3e4f6dca262451e8a21f5b3f2dd61856ba3a1ecef55818fcb880f8b5674a5c8"
+    },
+    {
+      "path": "genuine_provider_verification.txt",
+      "size_bytes": 6809,
+      "sha256": "a03d13cbdb98d1f3e63d60c6e3a3311b8720d61dd9c7b82328446d117c1f4d2a"
+    },
+    {
+      "path": "independent_crosscheck.txt",
+      "size_bytes": 1023,
+      "sha256": "1348abdb943aba22e0e3f7d65f126a8e026da166e87ea4b56e2222bfd878e19f"
+    },
+    {
+      "path": "m04_acceptance_results.json",
+      "size_bytes": 9050,
+      "sha256": "497a9c8f46aed7bee3e990280277fbb6e0f8c5149164d3f1fa20fb441e6cb289"
+    },
+    {
+      "path": "m04_assessment.txt",
+      "size_bytes": 92,
+      "sha256": "c4fdd7dae604e85b9b8dde9e3cfcf8d35c65f8b72289209153e6e5ace70b5d42"
+    },
+    {
+      "path": "m04_final_status.txt",
+      "size_bytes": 17,
+      "sha256": "18427c74b0e1e0ae1396956830aded1b51eb6280e9cc0cf69f08d8476f01b790"
+    },
+    {
+      "path": "missing_screenshots.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "numerical_cross_check.json",
+      "size_bytes": 2330,
+      "sha256": "a88b2758f749152a4be948ec2fe4f94aeef7d1b753f5aec526b94b4566e6c37f"
+    },
+    {
+      "path": "offline_backend_request_counts.json",
+      "size_bytes": 133,
+      "sha256": "012a2816fe56889cb4a179e20b4b6c8ff7645cf9c1f642a13c964382f3bea08f"
+    },
+    {
+      "path": "open_meteo_response.json",
+      "size_bytes": 717,
+      "sha256": "48caf61d1eb56cb4e74d54faf28a2db5127d3315880bbbb23668d2a93285dcf7"
+    },
+    {
+      "path": "performance_measurements.json",
+      "size_bytes": 683,
+      "sha256": "75193f1f05e508c52bb8cb6b1e882ef2935f5482dd058e367170cac566b3eebb"
+    },
+    {
+      "path": "prior_review_references.json",
+      "size_bytes": 2096,
+      "sha256": "f3baae92a24c22fb74c4822fc9b6b00dc8716b3b71a84da2ffdf5854fe204c68"
+    },
+    {
+      "path": "privacy_request_counts.json",
+      "size_bytes": 204,
+      "sha256": "56912f2713a9b442c98ee86009f7e31cc80273177708214ceea5d9a4ed2fc296"
+    },
+    {
+      "path": "pytest_results.txt",
+      "size_bytes": 356,
+      "sha256": "281b7d0529499ddd3a1e8cff5a76cf572213605d9d88a8f448005c86cc29c4cd"
+    },
+    {
+      "path": "review_archive.txt",
+      "size_bytes": 137,
+      "sha256": "4c1bd6fbbfbb52f40d361df92f9ee1c99672086584d550215d94f6df841d3834"
+    },
+    {
+      "path": "screenshots/climate_data_quality.png",
+      "size_bytes": 83659,
+      "sha256": "9ffb6c8d285e4f5fa2dd6fa214b96747ad797f64d56773080336d36699b53d02"
+    },
+    {
+      "path": "screenshots/climate_empty_english.png",
+      "size_bytes": 125530,
+      "sha256": "1db12c67687c4973fe0ac897a3630e836c5f9850ea7dc997c32a93e8d4ba5219"
+    },
+    {
+      "path": "screenshots/climate_forecast.png",
+      "size_bytes": 129763,
+      "sha256": "d25e3950770709ca54c52d85eae0443f9c39eccf3294fe078be4c9481d72f6c7"
+    },
+    {
+      "path": "screenshots/climate_forecast_unavailable.png",
+      "size_bytes": 125530,
+      "sha256": "1db12c67687c4973fe0ac897a3630e836c5f9850ea7dc997c32a93e8d4ba5219"
+    },
+    {
+      "path": "screenshots/climate_historical_precipitation.png",
+      "size_bytes": 64582,
+      "sha256": "3ccfba73c08e95d488681d8b1cccc989f8af763912c890a35cab4d4a6ddf6260"
+    },
+    {
+      "path": "screenshots/climate_historical_temperature.png",
+      "size_bytes": 66426,
+      "sha256": "64bf4b25011c4a501bb782a884be1558c967f0d4e534cf9dda5fed514120713a"
+    },
+    {
+      "path": "screenshots/climate_monthly_patterns.png",
+      "size_bytes": 60546,
+      "sha256": "a01f93d8c3787f93cd7b37f13d705f90f62b58268928876c3e168b4899592727"
+    },
+    {
+      "path": "screenshots/climate_offline_mode.png",
+      "size_bytes": 128990,
+      "sha256": "97747670bc5b4069b0ca0fc92957777dec75f2606df0ca6cb4fab71f08d58b65"
+    },
+    {
+      "path": "screenshots/climate_overview_english.png",
+      "size_bytes": 352406,
+      "sha256": "1515c1d2cff748f4109d81e939226db419220a0311c2a39d4a4e86518d7598f6"
+    },
+    {
+      "path": "screenshots/climate_overview_punjabi.png",
+      "size_bytes": 340615,
+      "sha256": "cf613a18569756597c493f0824f9d78d01f5cc126a70cae0864040ec53567f28"
+    },
+    {
+      "path": "screenshots/climate_overview_urdu.png",
+      "size_bytes": 341107,
+      "sha256": "a13541298878b2ef6b81c9315bdd0b36a520e0a1c5afafea494deeb6b452d251"
+    },
+    {
+      "path": "screenshots/climate_seasonal_kharif.png",
+      "size_bytes": 356782,
+      "sha256": "5983fce4389d4e1fd16057a97fba7a4c9be4f36a20e12daa741ff8b734fcc091"
+    },
+    {
+      "path": "screenshots/climate_seasonal_rabi.png",
+      "size_bytes": 357364,
+      "sha256": "9ed8da56f890ce514297b6655d58d5e845c9a11982fd057303b90758a3d86593"
+    },
+    {
+      "path": "screenshots/crop_knowledge_english.png",
+      "size_bytes": 707333,
+      "sha256": "f750dfa291ac008b25518b47b5e406d2c3ba3a30874896a94394dc41d91c2c5b"
+    },
+    {
+      "path": "screenshots/crop_knowledge_punjabi.png",
+      "size_bytes": 648684,
+      "sha256": "0d57cfa6b96b0756dd9cb7f084449778ea197510804fac1ccbf47a4e615c7e6e"
+    },
+    {
+      "path": "screenshots/crop_knowledge_urdu.png",
+      "size_bytes": 667733,
+      "sha256": "5956e3c13730e301f316acf3b732ba07cd3c614c1ef8a73f1a5d3e93775ada34"
+    },
+    {
+      "path": "screenshots/crop_source_details.png",
+      "size_bytes": 648684,
+      "sha256": "0d57cfa6b96b0756dd9cb7f084449778ea197510804fac1ccbf47a4e615c7e6e"
+    },
+    {
+      "path": "screenshots/diagnostic_probe_failure.png",
+      "size_bytes": 237045,
+      "sha256": "b06fa7c7039b72c76f1007d3cca70c0cc08d9edbb35f3d321376365e9b023bb9"
+    },
+    {
+      "path": "screenshots/farm_create_english.png",
+      "size_bytes": 168137,
+      "sha256": "5f8ae3e7e71e2473580f878344fd3f378cece4b04b8e2539910fa2b8b8af6a3b"
+    },
+    {
+      "path": "screenshots/farm_delete_confirmation.png",
+      "size_bytes": 203617,
+      "sha256": "49885dd880e00c822732c810eaabb35e96ae3b2778789b62cc12ce0ad5e8d44f"
+    },
+    {
+      "path": "screenshots/farm_delete_confirmation_punjabi.png",
+      "size_bytes": 250010,
+      "sha256": "72d8d9783e2f0af1b40def91236149a4ece206d1e5285b2e5e95398a9f33dddb"
+    },
+    {
+      "path": "screenshots/farm_edit_english.png",
+      "size_bytes": 196241,
+      "sha256": "f4560f3eea459abe966274fad1c5c290d3f685e76c2d840d6f2fb3aa6d239f3f"
+    },
+    {
+      "path": "screenshots/farm_empty_english.png",
+      "size_bytes": 145818,
+      "sha256": "977f10b194b9ce7186292285580be749aec34456d27127cfa71b5b8a7173f8da"
+    },
+    {
+      "path": "screenshots/farm_profile_punjabi.png",
+      "size_bytes": 186036,
+      "sha256": "2abb0383fba2286788ce162fb9c3ff63655376900b2ae17815b37cc5239a78a0"
+    },
+    {
+      "path": "screenshots/farm_profile_urdu.png",
+      "size_bytes": 200835,
+      "sha256": "4926327614a7c425f17592f3b85b116f219f7313a371b0ed9144819922e57dc1"
+    },
+    {
+      "path": "screenshots/farm_restart_persistence.png",
+      "size_bytes": 161134,
+      "sha256": "e0a6ff0f6662e09673b9526b47711323e478d010358a411254a18509f9bf41fd"
+    },
+    {
+      "path": "screenshots/farm_saved_english.png",
+      "size_bytes": 196448,
+      "sha256": "e754869a6025c64f16c185be9190921dfb9d45c3f6424a4544fe18091605d90a"
+    },
+    {
+      "path": "screenshots/farm_saved_punjabi.png",
+      "size_bytes": 216941,
+      "sha256": "5cb989a625a75c16b6bd32f50b51deafb9696a1f4c004eb7764de20d949518fd"
+    },
+    {
+      "path": "screenshots/farm_saved_urdu.png",
+      "size_bytes": 212227,
+      "sha256": "f5ca9e9a286181306b3fb3356c876194c0fdcc12516b69d10df894e8e7528d85"
+    },
+    {
+      "path": "screenshots/farm_validation_error.png",
+      "size_bytes": 228234,
+      "sha256": "1b15d2374ebbf497f7acf580c945ee432be32a19026021cf81f83a3f42db0c9c"
+    },
+    {
+      "path": "screenshots/farm_validation_punjabi.png",
+      "size_bytes": 231076,
+      "sha256": "98e498c92727ac172f8a9858f0e69c48d8bcd2d713ab52a1012182fdc8235224"
+    },
+    {
+      "path": "screenshots/overview_diagnostics.png",
+      "size_bytes": 110246,
+      "sha256": "b49010a2d7e895af4a18c804ef5ad793f6e2ad77701a59e8594d922172cac896"
+    },
+    {
+      "path": "screenshots/overview_english.png",
+      "size_bytes": 342041,
+      "sha256": "b569780edd0ac726c973b3a885a33e0250bc6fb0c9679b476610b077fb10479b"
+    },
+    {
+      "path": "screenshots/overview_punjabi.png",
+      "size_bytes": 388103,
+      "sha256": "283b8825168ab6dba99058f086e4886f148bfaec8dc7379cc34c876f1b0ba3a8"
+    },
+    {
+      "path": "screenshots/overview_punjabi_mobile.png",
+      "size_bytes": 244783,
+      "sha256": "080d5683ebae52051d399e1da6abad0d739378629ca326a6188e97944c74da5a"
+    },
+    {
+      "path": "screenshots/overview_urdu.png",
+      "size_bytes": 416495,
+      "sha256": "7522e5f261886be28958247a87db36102e3baa0df3d6e2f08784dbfba8048d85"
+    },
+    {
+      "path": "traces/diagnostic_probe.zip",
+      "size_bytes": 732809,
+      "sha256": "c65cb81228e7c9916d04647caa0997c37dbe7f2114de0c6d04c83a317ec492bf"
+    },
+    {
+      "path": "verification_summary.md",
+      "size_bytes": 1695,
+      "sha256": "524482a611c4ac268623a09a22505e4110166ab10a68196d44b8de29676f1700"
+    }
+  ],
+  "updated_implementation_report": {
+    "path": "docs/reports/M04_IMPLEMENTATION.md",
+    "sha256": "e11d774f782b085555d775ac34c9a16e8f71ac59a793cfd74032e9fe52003e47"
+  },
+  "compact_archive_inventory_manifest": "compact_package_manifest.json"
+}

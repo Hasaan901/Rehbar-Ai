@@ -1,0 +1,401 @@
+[
+  {
+    "id": "extra-en-01",
+    "language": "en",
+    "question": "Historical rainfall mean?",
+    "generator_calls": 1,
+    "kind": "fallback",
+    "reason": "invalid_response",
+    "text": "Farm evidence. Included: climate. Omitted: economics, farm_profile, knowledge_base, rotation. Historical precipitation mean: 121.3063 mm. Historical temperature mean: 18.7812 °C. Limitations: Descriptive regional reporting window, not crop-specific suitability. Limitations: Gridded climate exposure is not a measurement at every field. Limitations: Historical precipitation and temperature do not generate factor scores. Limitations: Dataset identity, forecast/daily/quality details omitted. Omitted evidence domains: economics, farm_profile, knowledge_base, rotation.",
+    "latency_ms": 3021,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"en\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\"]}",
+    "metrics": {
+      "load_duration": 2186334,
+      "total_duration": 3007553667,
+      "prompt_eval_count": 358,
+      "eval_count": 28,
+      "eval_duration": 1639831000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-en-02",
+    "language": "en",
+    "question": "Historical temperature mean?",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "Historical temperature mean: 18.7812 °C.",
+    "latency_ms": 1662,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"en\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 696709,
+      "total_duration": 1656781917,
+      "prompt_eval_count": 358,
+      "eval_count": 28,
+      "eval_duration": 1482850000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-en-03",
+    "language": "en",
+    "question": "What historical precipitation mean is recorded?",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "Historical precipitation mean: 121.3063 mm.",
+    "latency_ms": 1761,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"en\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 844166,
+      "total_duration": 1758274000,
+      "prompt_eval_count": 360,
+      "eval_count": 30,
+      "eval_duration": 1574315000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-en-04",
+    "language": "en",
+    "question": "What historical temperature mean is recorded?",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "Historical temperature mean: 18.7812 °C.",
+    "latency_ms": 1634,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"en\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 1280250,
+      "total_duration": 1631878083,
+      "prompt_eval_count": 360,
+      "eval_count": 28,
+      "eval_duration": 1455183000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-en-05",
+    "language": "en",
+    "question": "Summarize historical rainfall.",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "Historical precipitation mean: 121.3063 mm.",
+    "latency_ms": 1785,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"en\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 524792,
+      "total_duration": 1782859750,
+      "prompt_eval_count": 359,
+      "eval_count": 30,
+      "eval_duration": 1598376000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-en-06",
+    "language": "en",
+    "question": "Summarize historical temperature.",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "Historical temperature mean: 18.7812 °C.",
+    "latency_ms": 1657,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"en\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 414334,
+      "total_duration": 1654036584,
+      "prompt_eval_count": 359,
+      "eval_count": 28,
+      "eval_duration": 1472204000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-ur-01",
+    "language": "ur",
+    "question": "تاریخی اوسط بارش؟",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "تاریخی اوسط درجہ حرارت: 18.7812 °C.",
+    "latency_ms": 2675,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"ur\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 685333,
+      "total_duration": 2671194792,
+      "prompt_eval_count": 370,
+      "eval_count": 25,
+      "eval_duration": 1353547000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-ur-02",
+    "language": "ur",
+    "question": "تاریخی اوسط درجہ حرارت؟",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "تاریخی اوسط درجہ حرارت: 18.7812 °C.",
+    "latency_ms": 1512,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"ur\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 523917,
+      "total_duration": 1507471792,
+      "prompt_eval_count": 372,
+      "eval_count": 25,
+      "eval_duration": 1321769000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-ur-03",
+    "language": "ur",
+    "question": "تاریخ میں اوسط بارش کتنی درج ہے؟",
+    "generator_calls": 1,
+    "kind": "fallback",
+    "reason": "invalid_response",
+    "text": "کھیت کے شواہد. شامل: climate. شامل نہیں: economics, farm_profile, knowledge_base, rotation. تاریخی اوسط بارش: 121.3063 mm. تاریخی اوسط درجہ حرارت: 18.7812 °C. حدود: Descriptive regional reporting window, not crop-specific suitability. حدود: Gridded climate exposure is not a measurement at every field. حدود: Historical precipitation and temperature do not generate factor scores. حدود: Dataset identity, forecast/daily/quality details omitted. شامل نہ کیے گئے ثبوت: economics, farm_profile, knowledge_base, rotation.",
+    "latency_ms": 1709,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"ur\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\"]}",
+    "metrics": {
+      "load_duration": 679917,
+      "total_duration": 1706131292,
+      "prompt_eval_count": 380,
+      "eval_count": 25,
+      "eval_duration": 1349470000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-ur-04",
+    "language": "ur",
+    "question": "تاریخ میں اوسط درجہ حرارت کتنا درج ہے؟",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "تاریخی اوسط درجہ حرارت: 18.7812 °C.",
+    "latency_ms": 1644,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"ur\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 355916,
+      "total_duration": 1641312416,
+      "prompt_eval_count": 381,
+      "eval_count": 25,
+      "eval_duration": 1303673000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-ur-05",
+    "language": "ur",
+    "question": "تاریخی بارش کا خلاصہ بتائیں۔",
+    "generator_calls": 1,
+    "kind": "fallback",
+    "reason": "invalid_response",
+    "text": "کھیت کے شواہد. شامل: climate. شامل نہیں: economics, farm_profile, knowledge_base, rotation. تاریخی اوسط بارش: 121.3063 mm. تاریخی اوسط درجہ حرارت: 18.7812 °C. حدود: Descriptive regional reporting window, not crop-specific suitability. حدود: Gridded climate exposure is not a measurement at every field. حدود: Historical precipitation and temperature do not generate factor scores. حدود: Dataset identity, forecast/daily/quality details omitted. شامل نہ کیے گئے ثبوت: economics, farm_profile, knowledge_base, rotation.",
+    "latency_ms": 1621,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"ur\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\"]}",
+    "metrics": {
+      "load_duration": 453625,
+      "total_duration": 1618048208,
+      "prompt_eval_count": 378,
+      "eval_count": 25,
+      "eval_duration": 1267046000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-ur-06",
+    "language": "ur",
+    "question": "تاریخی درجہ حرارت کا خلاصہ بتائیں۔",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "تاریخی اوسط درجہ حرارت: 18.7812 °C.",
+    "latency_ms": 1686,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"ur\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 677917,
+      "total_duration": 1683105417,
+      "prompt_eval_count": 380,
+      "eval_count": 25,
+      "eval_duration": 1323692000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-ur-07",
+    "language": "ur",
+    "question": "درج تاریخی اوسط بارش کیا ہے؟",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "تاریخی اوسط درجہ حرارت: 18.7812 °C.",
+    "latency_ms": 1630,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"ur\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 1261958,
+      "total_duration": 1626357708,
+      "prompt_eval_count": 377,
+      "eval_count": 25,
+      "eval_duration": 1254907000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-pa-01",
+    "language": "pa",
+    "question": "پچھلی اوسط بارش؟",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "پچھلی اوسط بارش: 121.3063 mm.",
+    "latency_ms": 2953,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"pa\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 688834,
+      "total_duration": 2950550917,
+      "prompt_eval_count": 375,
+      "eval_count": 29,
+      "eval_duration": 1518639000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-pa-02",
+    "language": "pa",
+    "question": "پچھلا اوسط درجہ حرارت؟",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "پچھلا اوسط درجہ حرارت: 18.7812 °C.",
+    "latency_ms": 1573,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"pa\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 915500,
+      "total_duration": 1569855375,
+      "prompt_eval_count": 376,
+      "eval_count": 27,
+      "eval_duration": 1379859000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-pa-03",
+    "language": "pa",
+    "question": "پچھلی اوسط بارش کنی درج اے؟",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "پچھلی اوسط بارش: 121.3063 mm.",
+    "latency_ms": 1866,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"pa\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 635292,
+      "total_duration": 1863599625,
+      "prompt_eval_count": 382,
+      "eval_count": 29,
+      "eval_duration": 1499313000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-pa-04",
+    "language": "pa",
+    "question": "پچھلا اوسط درجہ حرارت کنا درج اے؟",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "پچھلا اوسط درجہ حرارت: 18.7812 °C.",
+    "latency_ms": 1631,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"pa\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 523375,
+      "total_duration": 1628522625,
+      "prompt_eval_count": 382,
+      "eval_count": 25,
+      "eval_duration": 1261706000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-pa-05",
+    "language": "pa",
+    "question": "پچھلی بارش دا خلاصہ دسو۔",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "پچھلی اوسط بارش: 121.3063 mm.",
+    "latency_ms": 1899,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"pa\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 809209,
+      "total_duration": 1896013500,
+      "prompt_eval_count": 381,
+      "eval_count": 29,
+      "eval_duration": 1520251000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "extra-pa-06",
+    "language": "pa",
+    "question": "پچھلے درجہ حرارت دا خلاصہ دسو۔",
+    "generator_calls": 1,
+    "kind": "generated",
+    "reason": null,
+    "text": "پچھلا اوسط درجہ حرارت: 18.7812 °C.",
+    "latency_ms": 1720,
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "model_response": "{\"language\":\"pa\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 506709,
+      "total_duration": 1717130542,
+      "prompt_eval_count": 383,
+      "eval_count": 27,
+      "eval_duration": 1349379000,
+      "done_reason": "stop"
+    }
+  }
+]

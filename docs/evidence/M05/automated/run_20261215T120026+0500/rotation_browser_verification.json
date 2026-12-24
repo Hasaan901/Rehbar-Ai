@@ -1,0 +1,25 @@
+{
+  "scenarios": [
+    "no active farm",
+    "Rabi evidence-first",
+    "Kharif scope",
+    "hypothetical with acknowledgement",
+    "sensitivity warning",
+    "Urdu",
+    "Punjabi"
+  ],
+  "candidate_ids_rabi": [
+    "wheat",
+    "chickpea",
+    "mustard"
+  ],
+  "candidate_ids_kharif": [
+    "rice",
+    "maize",
+    "mung_bean"
+  ],
+  "synthetic_scenario": true,
+  "provider_requests": [],
+  "farm_profile_writes_by_module": 0,
+  "farm_profile_preserved": true
+}

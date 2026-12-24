@@ -1,0 +1,130 @@
+ M app.py
+ M assets/styles.css
+ M config.py
+ M docs/evidence/M02/automated/current/application_stderr.txt
+ M docs/evidence/M02/automated/current/application_stdout.txt
+ M docs/evidence/M02/automated/current/browser_console.json
+ M docs/evidence/M02/automated/current/screenshots/crop_knowledge_english.png
+ M docs/evidence/M02/automated/current/screenshots/crop_knowledge_punjabi.png
+ M docs/evidence/M02/automated/current/screenshots/crop_knowledge_urdu.png
+ M docs/evidence/M02/automated/current/screenshots/crop_source_details.png
+ M docs/evidence/M02/automated/current/screenshots/diagnostic_probe_failure.png
+ M docs/evidence/M02/automated/current/screenshots/farm_create_english.png
+ M docs/evidence/M02/automated/current/screenshots/farm_delete_confirmation.png
+ M docs/evidence/M02/automated/current/screenshots/farm_delete_confirmation_punjabi.png
+ M docs/evidence/M02/automated/current/screenshots/farm_edit_english.png
+ M docs/evidence/M02/automated/current/screenshots/farm_empty_english.png
+ M docs/evidence/M02/automated/current/screenshots/farm_profile_punjabi.png
+ M docs/evidence/M02/automated/current/screenshots/farm_profile_urdu.png
+ M docs/evidence/M02/automated/current/screenshots/farm_restart_persistence.png
+ M docs/evidence/M02/automated/current/screenshots/farm_saved_english.png
+ M docs/evidence/M02/automated/current/screenshots/farm_saved_punjabi.png
+ M docs/evidence/M02/automated/current/screenshots/farm_saved_urdu.png
+ M docs/evidence/M02/automated/current/screenshots/farm_validation_error.png
+ M docs/evidence/M02/automated/current/screenshots/farm_validation_punjabi.png
+ M docs/evidence/M02/automated/current/screenshots/overview_diagnostics.png
+ M docs/evidence/M02/automated/current/screenshots/overview_english.png
+ M docs/evidence/M02/automated/current/screenshots/overview_punjabi.png
+ M docs/evidence/M02/automated/current/screenshots/overview_punjabi_mobile.png
+ M docs/evidence/M02/automated/current/screenshots/overview_urdu.png
+ M docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m04_climate.py__test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium]_failure.png
+ M docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m04_climate.py__test_m04_offline_climate_dashboard_localization_and_evidence[chromium]_failure.png
+ M docs/evidence/M02/automated/current/traces/diagnostic_probe.zip
+ M docs/evidence/M02/automated/current/traces/tests_e2e_test_m04_climate.py__test_m04_custom_cached_offline_then_unconsented_refresh_is_blocked[chromium].zip
+ M docs/evidence/M02/automated/current/traces/tests_e2e_test_m04_climate.py__test_m04_offline_climate_dashboard_localization_and_evidence[chromium].zip
+ M docs/evidence/M04/automated/run_20261215T082439+0500/application_stderr.txt
+ M tests/test_m05_runtime_scope.py
+ M ui/translations.py
+ M views/assistant.py
+ M views/overview.py
+?? Kisan_AI_M11_A_Review.zip
+?? Kisan_AI_M11_A_Review.zip.sha256
+?? assets/voice/
+?? docs/evidence/M02/automated/current/browser_selection_results.json
+?? docs/evidence/M02/automated/current/live_forecast_regression_reference.json
+?? docs/evidence/M02/automated/current/offline_backend_request_counts.json
+?? docs/evidence/M02/automated/current/privacy_request_counts.json
+?? docs/evidence/M02/automated/current/rotation_browser_verification.json
+?? docs/evidence/M02/automated/current/screenshot_state_verification.json
+?? docs/evidence/M02/automated/current/screenshots/climate_data_quality.png
+?? docs/evidence/M02/automated/current/screenshots/climate_empty_english.png
+?? docs/evidence/M02/automated/current/screenshots/climate_forecast_unavailable.png
+?? docs/evidence/M02/automated/current/screenshots/climate_historical_precipitation.png
+?? docs/evidence/M02/automated/current/screenshots/climate_historical_temperature.png
+?? docs/evidence/M02/automated/current/screenshots/climate_monthly_patterns.png
+?? docs/evidence/M02/automated/current/screenshots/climate_offline_mode.png
+?? docs/evidence/M02/automated/current/screenshots/climate_overview_english.png
+?? docs/evidence/M02/automated/current/screenshots/climate_overview_punjabi.png
+?? docs/evidence/M02/automated/current/screenshots/climate_overview_urdu.png
+?? docs/evidence/M02/automated/current/screenshots/climate_seasonal_kharif.png
+?? docs/evidence/M02/automated/current/screenshots/climate_seasonal_rabi.png
+?? docs/evidence/M02/automated/current/screenshots/d01_login_gate.png
+?? docs/evidence/M02/automated/current/screenshots/d01_user_a_farm.png
+?? docs/evidence/M02/automated/current/screenshots/d01_user_b_isolated.png
+?? docs/evidence/M02/automated/current/screenshots/dashboard_current_integrated_evidence.png
+?? docs/evidence/M02/automated/current/screenshots/economics_adverse_loss.png
+?? docs/evidence/M02/automated/current/screenshots/economics_base_result.png
+?? docs/evidence/M02/automated/current/screenshots/economics_budget_deficit.png
+?? docs/evidence/M02/automated/current/screenshots/economics_incomplete_inputs.png
+?? docs/evidence/M02/automated/current/screenshots/economics_input_form.png
+?? docs/evidence/M02/automated/current/screenshots/economics_itemized_costs.png
+?? docs/evidence/M02/automated/current/screenshots/economics_multi_crop_comparison.png
+?? docs/evidence/M02/automated/current/screenshots/economics_no_active_farm.png
+?? docs/evidence/M02/automated/current/screenshots/economics_provenance.png
+?? docs/evidence/M02/automated/current/screenshots/economics_public_export.png
+?? docs/evidence/M02/automated/current/screenshots/economics_punjabi.png
+?? docs/evidence/M02/automated/current/screenshots/economics_scenario_comparison.png
+?? docs/evidence/M02/automated/current/screenshots/economics_sensitivity_analysis.png
+?? docs/evidence/M02/automated/current/screenshots/economics_stale_result.png
+?? docs/evidence/M02/automated/current/screenshots/economics_urdu.png
+?? docs/evidence/M02/automated/current/screenshots/report_download_ready.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_abstention.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_baseline_rabi.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_climate_context.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_climate_insufficiency.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_evidence_first_english.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_evidence_next_actions.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_factor_comparison.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_hypothetical_comparison.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_kharif_candidates.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_no_active_farm.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_overview_punjabi.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_overview_urdu.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_scenario_assumptions.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_sensitivity_warning.png
+?? docs/evidence/M02/automated/current/screenshots/rotation_stale_comparison.png
+?? docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m01_overview.py__test_m01_overview_navigation_local_diagnostics_and_urdu[chromium]_failure.png
+?? docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m02_farm_profile.py__test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium]_failure.png
+?? docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m03_knowledge_base.py__test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium]_failure.png
+?? docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m05_rotation.py__test_m05_corrective_browser_states[chromium]_failure.png
+?? docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m05_rotation.py__test_m05_rotation_evidence_first_scenario_locales_and_privacy[chromium]_failure.png
+?? docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m06_economics.py__test_m06_economic_workflow_and_review_screenshots[chromium]_failure.png
+?? docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m06_economics.py__test_m06_incomplete_inputs_genuine_capture[chromium]_failure.png
+?? docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m07_assistant.py__test_m07_assistant_responsive_three_languages_without_current_results[chromium]_failure.png
+?? docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m08_m09_workflow.py__test_current_m02_m04_m05_m06_evidence_reaches_assistant_dashboard_and_pdf[chromium]_failure.png
+?? docs/evidence/M02/automated/current/screenshots/tests_e2e_test_m99_diagnostics.py__test_browser_diagnostic_capture_probe[chromium]_failure.png
+?? docs/evidence/M02/automated/current/traces/economics_workflow.zip
+?? docs/evidence/M02/automated/current/traces/tests_e2e_test_m01_overview.py__test_m01_overview_navigation_local_diagnostics_and_urdu[chromium].zip
+?? docs/evidence/M02/automated/current/traces/tests_e2e_test_m02_farm_profile.py__test_m02_real_browser_profile_lifecycle_language_validation_delete_and_restart[chromium].zip
+?? docs/evidence/M02/automated/current/traces/tests_e2e_test_m03_knowledge_base.py__test_m03_three_languages_catalog_and_punjabi_farm_workflow[chromium].zip
+?? docs/evidence/M02/automated/current/traces/tests_e2e_test_m05_rotation.py__test_m05_corrective_browser_states[chromium].zip
+?? docs/evidence/M02/automated/current/traces/tests_e2e_test_m05_rotation.py__test_m05_rotation_evidence_first_scenario_locales_and_privacy[chromium].zip
+?? docs/evidence/M02/automated/current/traces/tests_e2e_test_m06_economics.py__test_m06_economic_workflow_and_review_screenshots[chromium].zip
+?? docs/evidence/M02/automated/current/traces/tests_e2e_test_m06_economics.py__test_m06_incomplete_inputs_genuine_capture[chromium].zip
+?? docs/evidence/M02/automated/current/traces/tests_e2e_test_m07_assistant.py__test_m07_assistant_responsive_three_languages_without_current_results[chromium].zip
+?? docs/evidence/M02/automated/current/traces/tests_e2e_test_m08_m09_workflow.py__test_current_m02_m04_m05_m06_evidence_reaches_assistant_dashboard_and_pdf[chromium].zip
+?? docs/evidence/M02/automated/current/traces/tests_e2e_test_m99_diagnostics.py__test_browser_diagnostic_capture_probe[chromium].zip
+?? docs/evidence/M11-A/
+?? docs/evidence/M11-F/
+?? docs/evidence/POST_DEPLOYMENT_QA/
+?? docs/reports/M11_A_IMPLEMENTATION.md
+?? docs/reports/M11_IMPLEMENTATION_SUMMARY.md
+?? models/voice.py
+?? services/voice/
+?? tests/test_voice_asr.py
+?? tests/test_voice_dialogue.py
+?? tests/test_voice_foundation.py
+?? tests/test_voice_integration.py
+?? tests/test_voice_tts.py
+?? ui/voice_translations.py
+?? views/voice_assistant.py

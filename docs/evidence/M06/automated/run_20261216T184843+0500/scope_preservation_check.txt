@@ -1,0 +1,3 @@
+Command: git diff --name-only HEAD -- engine/rotation.py services/rotation_service.py models/rotation.py data/climate/snapshots
+Exit status: 0
+Protected M05 production and climate snapshot paths changed: none

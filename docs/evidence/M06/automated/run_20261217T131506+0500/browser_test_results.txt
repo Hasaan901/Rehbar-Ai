@@ -1,0 +1,88 @@
+Command: <PROJECT_ROOT>/.venv/bin/python -m pytest -q tests/e2e --browser chromium --tracing retain-on-failure
+Duration: 76.56s
+
+.......FF..                                                              [100%]
+=================================== FAILURES ===================================
+______________ test_m06_no_active_farm_genuine_capture[chromium] _______________
+
+browser = <Browser type=<BrowserType name=chromium executable_path=<HOME>/Library/Caches/ms-playwright/chromium-1259/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing> version=160.0.8195.19>
+
+    def test_m06_no_active_farm_genuine_capture(browser):
+        from storage.farm_repository import FarmRepository
+        isolated = IsolatedApplication()
+        context = browser.new_context(viewport={"width": 1440, "height": 1000}, locale="en-US")
+        page = context.new_page()
+        try:
+>           assert FarmRepository(isolated.database_path).list_profiles() == []
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/test_m06_economics.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+storage/farm_repository.py:69: in list_profiles
+    with _connection(self.path, readonly=True) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/var/folders/v3/6p0tf7sn6f1bjmm6tqj759hw0000gn/T/<TEMP_QA_DB>/isolated.sqlite3')
+
+    @contextmanager
+    def _connection(path: Path, *, readonly: bool = False) -> Iterator[sqlite3.Connection]:
+        if readonly:
+>           connection = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True, timeout=3)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           sqlite3.OperationalError: unable to open database file
+
+storage/database.py:28: OperationalError
+_____________ test_m06_incomplete_inputs_genuine_capture[chromium] _____________
+
+page = <Page url='http://127.0.0.1:54804/'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x106fcf230>
+
+    def test_m06_incomplete_inputs_genuine_capture(page, application):
+        page.goto(application.url, wait_until="domcontentloaded")
+        nav_to(page, "Farm Economics")
+        expect(page.get_by_role("heading", name="Farm economics")).to_be_visible()
+        page.get_by_role("checkbox", name="Use synthetic demonstration fixture", exact=True).locator("xpath=..").click(force=True)
+        expect(page.get_by_test_id("stAlertContentWarning").get_by_text("SYNTHETIC DEMONSTRATION", exact=True)).to_be_visible()
+        expect(page.get_by_text("Enter all applicable inputs, including explicit zero costs, then calculate.", exact=True)).to_be_visible()
+        screenshot(page, SCREENSHOTS_DIR, "economics_incomplete_inputs.png", full_page=True)
+        no_farm = SCREENSHOTS_DIR / "economics_no_active_farm.png"
+        incomplete = SCREENSHOTS_DIR / "economics_incomplete_inputs.png"
+        (SCREENSHOTS_DIR.parent / "screenshot_state_verification.json").write_text(json.dumps({
+            "no_active_farm": {"guidance_visible": True, "active_farm_displayed": False,
+>               "sha256": sha256(no_farm.read_bytes()).hexdigest()},
+                                 ^^^^^^^^^^^^^^^^^^^^
+            "incomplete_inputs": {"guidance_visible": True,
+                "sha256": sha256(incomplete.read_bytes()).hexdigest()},
+        }, indent=2), encoding="utf-8")
+
+tests/e2e/test_m06_economics.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('<PROJECT_ROOT>/docs/evidence/M06/automated/run_20261217T131506+0500/screenshots/economics_no_active_farm.png')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<PROJECT_ROOT>/docs/evidence/M06/automated/run_20261217T131506+0500/screenshots/economics_no_active_farm.png'
+
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_m06_economics.py::test_m06_no_active_farm_genuine_capture[chromium]
+FAILED tests/e2e/test_m06_economics.py::test_m06_incomplete_inputs_genuine_capture[chromium]
+2 failed, 9 passed in 76.36s (0:01:16)

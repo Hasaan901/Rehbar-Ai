@@ -1,0 +1,27 @@
+ProductName:		macOS
+ProductVersion:		26.5.2
+BuildVersion:		25F84
+Architecture: arm64
+Processor: Apple M4
+Physical-memory-bytes: 17179869184
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   460Gi   243Gi   181Gi    58%    3.3M  1.9G    0%   /System/Volumes/Data
+Python:
+Python 3.13.9
+arm64
+Ollama:
+ollama version is 0.40.21
+Diagnostics:
+Operating system: macOS-26.5.2-arm64-arm-64bit-Mach-O
+Architecture: arm64
+Python: 3.13.9
+Virtual environment: active
+Free disk space: 180.8 GiB
+Dependency streamlit: 1.53.0
+Dependency pandas: 2.3.3
+Dependency requests: 2.32.5
+Dependency plotly: 6.5.0
+Dependency pytest: 9.0.2
+Database: AVAILABLE — SQLite ready (schema 1).
+Ollama server: AVAILABLE — qwen2.5:7b is available.
+Selected model (qwen2.5:7b): AVAILABLE

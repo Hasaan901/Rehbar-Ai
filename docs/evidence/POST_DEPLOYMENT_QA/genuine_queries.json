@@ -1,0 +1,795 @@
+[
+  {
+    "id": "en-01",
+    "language": "en",
+    "question": "What is the farm acreage?",
+    "generator_calls": 1,
+    "model": "qwen2.5:7b",
+    "kind": "generated",
+    "reason": null,
+    "text": "Farm record: district_id=sheikhupura, next_season=rabi.",
+    "latency_ms": 6207,
+    "prompt_bytes": 1178,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 1.0,
+    "model_response": "{\"language\":\"en\",\"explanation\":\"farm_profile_record\",\"evidence_refs\":[\"farm_profile\"]}",
+    "metrics": {
+      "load_duration": 3566767291,
+      "total_duration": 6198272125,
+      "prompt_eval_count": 241,
+      "eval_count": 24,
+      "eval_duration": 1338534000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "en-02",
+    "language": "en",
+    "question": "What soil and irrigation are recorded for the farm?",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "Farm evidence. Included: farm_profile. Omitted: knowledge_base. Farm record: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. Omitted evidence domains: knowledge_base.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 1.0,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "en-03",
+    "language": "en",
+    "question": "What is the historical rainfall?",
+    "generator_calls": 1,
+    "model": "qwen2.5:7b",
+    "kind": "fallback",
+    "reason": "invalid_response",
+    "text": "Farm evidence. Included: climate. Omitted: economics, farm_profile, knowledge_base, rotation. Historical precipitation mean: 121.3063 mm. Historical temperature mean: 18.7812 °C. Limitations: Descriptive regional reporting window, not crop-specific suitability. Limitations: Gridded climate exposure is not a measurement at every field. Limitations: Historical precipitation and temperature do not generate factor scores. Limitations: Dataset identity, forecast/daily/quality details omitted. Omitted evidence domains: economics, farm_profile, knowledge_base, rotation.",
+    "latency_ms": 2684,
+    "prompt_bytes": 1657,
+    "evidence_refs": [
+      "climate",
+      "NASA_POWER"
+    ],
+    "numeric_tokens": [
+      "18.7812",
+      "121.3063"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 1.0,
+    "model_response": "{\"language\":\"en\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\"]}",
+    "metrics": {
+      "load_duration": 3821792,
+      "total_duration": 2681403292,
+      "prompt_eval_count": 359,
+      "eval_count": 28,
+      "eval_duration": 1551428000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "en-04",
+    "language": "en",
+    "question": "What is the historical temperature?",
+    "generator_calls": 1,
+    "model": "qwen2.5:7b",
+    "kind": "generated",
+    "reason": null,
+    "text": "Historical temperature mean: 18.7812 °C.",
+    "latency_ms": 1836,
+    "prompt_bytes": 1660,
+    "evidence_refs": [
+      "NASA_POWER",
+      "climate"
+    ],
+    "numeric_tokens": [
+      "18.7812"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 1.0,
+    "model_response": "{\"language\":\"en\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 876792,
+      "total_duration": 1833448792,
+      "prompt_eval_count": 359,
+      "eval_count": 28,
+      "eval_duration": 1647916000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "en-05",
+    "language": "en",
+    "question": "Why did crop rotation abstain?",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "Farm evidence. Included: farm_profile. Omitted: knowledge_base, rotation. Farm record: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. Omitted evidence domains: knowledge_base, rotation.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 1.0,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "en-06",
+    "language": "en",
+    "question": "What is the economic profit?",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "Farm evidence. Included: farm_profile. Omitted: economics. Farm record: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. Omitted evidence domains: economics.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 1.0,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "en-07",
+    "language": "en",
+    "question": "What is the economic production cost?",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "Farm evidence. Included: farm_profile. Omitted: economics. Farm record: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. Omitted evidence domains: economics.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 1.0,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "en-08",
+    "language": "en",
+    "question": "What is the economic budget balance?",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "Farm evidence. Included: farm_profile. Omitted: economics. Farm record: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. Omitted evidence domains: economics.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 1.0,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "en-09",
+    "language": "en",
+    "question": "How does economic sensitivity change profit?",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "Farm evidence. Included: farm_profile. Omitted: economics. Farm record: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. Omitted evidence domains: economics.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 1.0,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "en-10",
+    "language": "en",
+    "question": "What historical rainfall and temperature are recorded?",
+    "generator_calls": 1,
+    "model": "qwen2.5:7b",
+    "kind": "generated",
+    "reason": null,
+    "text": "Historical precipitation mean: 121.3063 mm.",
+    "latency_ms": 1997,
+    "prompt_bytes": 1679,
+    "evidence_refs": [
+      "NASA_POWER",
+      "climate"
+    ],
+    "numeric_tokens": [
+      "121.3063"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 1.0,
+    "model_response": "{\"language\":\"en\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 418375,
+      "total_duration": 1993305667,
+      "prompt_eval_count": 361,
+      "eval_count": 30,
+      "eval_duration": 1808247000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "ur-01",
+    "language": "ur",
+    "question": "فارم کا رقبہ کتنا ہے؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "context_budget_exceeded",
+    "text": "کھیت کے شواہد. شامل: farm_profile. شامل نہیں: climate, economics, knowledge_base, rotation. فارم کا اندراج: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ کیے گئے ثبوت: climate, economics, knowledge_base, rotation.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": false,
+    "private_values_absent": true,
+    "script_share": 0.204,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "ur-02",
+    "language": "ur",
+    "question": "فارم کی مٹی اور آبپاشی کیا درج ہے؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "کھیت کے شواہد. شامل: farm_profile. شامل نہیں: knowledge_base. فارم کا اندراج: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ کیے گئے ثبوت: knowledge_base.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.252,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "ur-03",
+    "language": "ur",
+    "question": "تاریخی بارش کتنی ہے؟",
+    "generator_calls": 1,
+    "model": "qwen2.5:7b",
+    "kind": "generated",
+    "reason": null,
+    "text": "تاریخی اوسط بارش: 121.3063 mm.",
+    "latency_ms": 3205,
+    "prompt_bytes": 1675,
+    "evidence_refs": [
+      "NASA_POWER",
+      "climate"
+    ],
+    "numeric_tokens": [
+      "121.3063"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.875,
+    "model_response": "{\"language\":\"ur\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 3661667,
+      "total_duration": 3200559042,
+      "prompt_eval_count": 374,
+      "eval_count": 27,
+      "eval_duration": 1564579000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "ur-04",
+    "language": "ur",
+    "question": "تاریخی درجہ حرارت کیا ہے؟",
+    "generator_calls": 1,
+    "model": "qwen2.5:7b",
+    "kind": "generated",
+    "reason": null,
+    "text": "تاریخی اوسط درجہ حرارت: 18.7812 °C.",
+    "latency_ms": 1507,
+    "prompt_bytes": 1684,
+    "evidence_refs": [
+      "NASA_POWER",
+      "climate"
+    ],
+    "numeric_tokens": [
+      "18.7812"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.95,
+    "model_response": "{\"language\":\"ur\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 538709,
+      "total_duration": 1504911959,
+      "prompt_eval_count": 376,
+      "eval_count": 25,
+      "eval_duration": 1324980000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "ur-05",
+    "language": "ur",
+    "question": "فصلوں کی گردش نے درجہ بندی کیوں روکی؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "کھیت کے شواہد. شامل: farm_profile. شامل نہیں: knowledge_base, rotation. فارم کا اندراج: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ کیے گئے ثبوت: knowledge_base, rotation.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.234,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "ur-06",
+    "language": "ur",
+    "question": "معاشی منافع کتنا ہے؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "کھیت کے شواہد. شامل: farm_profile. شامل نہیں: economics. فارم کا اندراج: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ کیے گئے ثبوت: economics.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.263,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "ur-07",
+    "language": "ur",
+    "question": "معاشی پیداواری لاگت کتنی ہے؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "context_budget_exceeded",
+    "text": "کھیت کے شواہد. شامل: farm_profile. شامل نہیں: climate, economics, knowledge_base, rotation. فارم کا اندراج: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ کیے گئے ثبوت: climate, economics, knowledge_base, rotation.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": false,
+    "private_values_absent": true,
+    "script_share": 0.204,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "ur-08",
+    "language": "ur",
+    "question": "معاشی بجٹ کا فرق کتنا ہے؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "کھیت کے شواہد. شامل: farm_profile. شامل نہیں: economics. فارم کا اندراج: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ کیے گئے ثبوت: economics.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.263,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "ur-09",
+    "language": "ur",
+    "question": "معاشی حساسیت سے منافع کیسے بدلتا ہے؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "کھیت کے شواہد. شامل: farm_profile. شامل نہیں: economics. فارم کا اندراج: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ کیے گئے ثبوت: economics.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.263,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "ur-10",
+    "language": "ur",
+    "question": "تاریخی بارش اور درجہ حرارت کیا ہیں؟",
+    "generator_calls": 1,
+    "model": "qwen2.5:7b",
+    "kind": "generated",
+    "reason": null,
+    "text": "تاریخی اوسط بارش: 121.3063 mm.",
+    "latency_ms": 1928,
+    "prompt_bytes": 1702,
+    "evidence_refs": [
+      "NASA_POWER",
+      "climate"
+    ],
+    "numeric_tokens": [
+      "121.3063"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.875,
+    "model_response": "{\"language\":\"ur\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 875791,
+      "total_duration": 1923855375,
+      "prompt_eval_count": 382,
+      "eval_count": 27,
+      "eval_duration": 1593380000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "pa-01",
+    "language": "pa",
+    "question": "کھیت دا رقبہ کنا اے؟",
+    "generator_calls": 1,
+    "model": "qwen2.5:7b",
+    "kind": "generated",
+    "reason": null,
+    "text": "کھیت دا ریکارڈ: district_id=sheikhupura, next_season=rabi.",
+    "latency_ms": 2331,
+    "prompt_bytes": 1215,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.255,
+    "model_response": "{\"language\":\"pa\",\"explanation\":\"farm_profile_record\",\"evidence_refs\":[\"farm_profile\"]}",
+    "metrics": {
+      "load_duration": 1502834,
+      "total_duration": 2327237459,
+      "prompt_eval_count": 259,
+      "eval_count": 26,
+      "eval_duration": 1323348000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "pa-02",
+    "language": "pa",
+    "question": "کھیت دی مٹی تے آبپاشی کیہ درج اے؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "کھیت دے ثبوت. شامل: farm_profile. شامل نئیں: knowledge_base. کھیت دا ریکارڈ: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ تھیے ثبوت: knowledge_base.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.241,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "pa-03",
+    "language": "pa",
+    "question": "پچھلی بارش کنی اے؟",
+    "generator_calls": 1,
+    "model": "qwen2.5:7b",
+    "kind": "generated",
+    "reason": null,
+    "text": "پچھلی اوسط بارش: 121.3063 mm.",
+    "latency_ms": 2946,
+    "prompt_bytes": 1684,
+    "evidence_refs": [
+      "NASA_POWER",
+      "climate"
+    ],
+    "numeric_tokens": [
+      "121.3063"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.867,
+    "model_response": "{\"language\":\"pa\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 476959,
+      "total_duration": 2943942667,
+      "prompt_eval_count": 378,
+      "eval_count": 29,
+      "eval_duration": 1659904000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "pa-04",
+    "language": "pa",
+    "question": "پچھلا درجہ حرارت کیہ اے؟",
+    "generator_calls": 1,
+    "model": "qwen2.5:7b",
+    "kind": "fallback",
+    "reason": "invalid_response",
+    "text": "کھیت دے ثبوت. شامل: climate. شامل نئیں: economics, farm_profile, knowledge_base, rotation. پچھلی اوسط بارش: 121.3063 mm. پچھلا اوسط درجہ حرارت: 18.7812 °C. حدّاں: Descriptive regional reporting window, not crop-specific suitability. حدّاں: Gridded climate exposure is not a measurement at every field. حدّاں: Historical precipitation and temperature do not generate factor scores. حدّاں: Dataset identity, forecast/daily/quality details omitted. شامل نہ تھیے ثبوت: economics, farm_profile, knowledge_base, rotation.",
+    "latency_ms": 1475,
+    "prompt_bytes": 1695,
+    "evidence_refs": [
+      "climate",
+      "NASA_POWER"
+    ],
+    "numeric_tokens": [
+      "18.7812",
+      "121.3063"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.209,
+    "model_response": "{\"language\":\"pa\",\"explanation\":\"climate_temperature\",\"evidence_refs\":[\"NASA_POWER\"]}",
+    "metrics": {
+      "load_duration": 529542,
+      "total_duration": 1472313959,
+      "prompt_eval_count": 379,
+      "eval_count": 23,
+      "eval_duration": 1274997000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "pa-05",
+    "language": "pa",
+    "question": "فصل دی واری نے درجہ بندی کیوں روکی؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "کھیت دے ثبوت. شامل: farm_profile. شامل نئیں: knowledge_base, rotation. کھیت دا ریکارڈ: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ تھیے ثبوت: knowledge_base, rotation.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.223,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "pa-06",
+    "language": "pa",
+    "question": "معاشی منافع کنا اے؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "کھیت دے ثبوت. شامل: farm_profile. شامل نئیں: economics. کھیت دا ریکارڈ: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ تھیے ثبوت: economics.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.251,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "pa-07",
+    "language": "pa",
+    "question": "معاشی پیداواری خرچہ کنا اے؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "کھیت دے ثبوت. شامل: farm_profile. شامل نئیں: economics. کھیت دا ریکارڈ: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ تھیے ثبوت: economics.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.251,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "pa-08",
+    "language": "pa",
+    "question": "معاشی بجٹ دا فرق کنا اے؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "کھیت دے ثبوت. شامل: farm_profile. شامل نئیں: economics. کھیت دا ریکارڈ: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ تھیے ثبوت: economics.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.251,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "pa-09",
+    "language": "pa",
+    "question": "معاشی حساسیت نال منافع کیویں بدلدا اے؟",
+    "generator_calls": 0,
+    "model": null,
+    "kind": "fallback",
+    "reason": "required_evidence_omitted",
+    "text": "کھیت دے ثبوت. شامل: farm_profile. شامل نئیں: economics. کھیت دا ریکارڈ: district_id=sheikhupura, acreage=2.5, previous_crop=rice, next_season=rabi, irrigation_access=limited, soil_texture=loamy, seasonal_budget_pkr=300000. شامل نہ تھیے ثبوت: economics.",
+    "latency_ms": null,
+    "prompt_bytes": 0,
+    "evidence_refs": [
+      "farm_profile"
+    ],
+    "numeric_tokens": [
+      "2.5",
+      "300000"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.251,
+    "model_response": null,
+    "metrics": {}
+  },
+  {
+    "id": "pa-10",
+    "language": "pa",
+    "question": "پچھلی بارش تے درجہ حرارت کیہ نیں؟",
+    "generator_calls": 1,
+    "model": "qwen2.5:7b",
+    "kind": "generated",
+    "reason": null,
+    "text": "پچھلی اوسط بارش: 121.3063 mm.",
+    "latency_ms": 1871,
+    "prompt_bytes": 1711,
+    "evidence_refs": [
+      "NASA_POWER",
+      "climate"
+    ],
+    "numeric_tokens": [
+      "121.3063"
+    ],
+    "numbers_in_context": true,
+    "private_values_absent": true,
+    "script_share": 0.867,
+    "model_response": "{\"language\":\"pa\",\"explanation\":\"climate_precipitation\",\"evidence_refs\":[\"NASA_POWER\",\"climate\"]}",
+    "metrics": {
+      "load_duration": 807584,
+      "total_duration": 1868087709,
+      "prompt_eval_count": 386,
+      "eval_count": 27,
+      "eval_duration": 1520011000,
+      "done_reason": "stop"
+    }
+  }
+]

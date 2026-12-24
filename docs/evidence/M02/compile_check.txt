@@ -1,0 +1,2 @@
+Command: .venv/bin/python -m compileall -q app.py config.py models services storage ui views tests
+exit_status: 0

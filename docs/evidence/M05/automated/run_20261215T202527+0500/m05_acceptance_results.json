@@ -1,0 +1,278 @@
+[
+  {
+    "id": "M05-AC01",
+    "result": "PASS",
+    "criterion": "All approved M01–M04 functionality is preserved.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC02",
+    "result": "PASS",
+    "criterion": "Active farm uses repository context contract.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC03",
+    "result": "PASS",
+    "criterion": "Exact crop IDs and seasonal scope are preserved.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC04",
+    "result": "PASS",
+    "criterion": "Scope exclusions do not imply agronomic impossibility.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC05",
+    "result": "PASS",
+    "criterion": "Intended next crop remains distinct from previous crop.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC06",
+    "result": "PASS",
+    "criterion": "Baseline and alternative transitions are represented.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC07",
+    "result": "PASS",
+    "criterion": "Historical climate uses approved M04 services.",
+    "evidence": "climate_context_verification.json and curated snapshot integrity"
+  },
+  {
+    "id": "M05-AC08",
+    "result": "FAIL",
+    "criterion": "Custom-coordinate data are never silently substituted.",
+    "evidence": "custom-coordinate service tests and M04 privacy browser regression"
+  },
+  {
+    "id": "M05-AC09",
+    "result": "PASS",
+    "criterion": "Historical climate and crop suitability remain separate.",
+    "evidence": "knowledge_restriction_verification.json"
+  },
+  {
+    "id": "M05-AC10",
+    "result": "PASS",
+    "criterion": "M03 computational restrictions remain enforced.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC11",
+    "result": "PASS",
+    "criterion": "Water need, rainfall and irrigation are not conflated.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC12",
+    "result": "PASS",
+    "criterion": "Soil facts do not become unsupported scores/exclusions.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC13",
+    "result": "PASS",
+    "criterion": "Rotation considerations do not become invented benefits.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC14",
+    "result": "PASS",
+    "criterion": "Profitability remains unavailable pending M06.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC15",
+    "result": "PASS",
+    "criterion": "Original factor weights are preserved and validated.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC16",
+    "result": "FAIL",
+    "criterion": "Evidence-first remains the default.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC17",
+    "result": "PASS",
+    "criterion": "Evidence-first abstains from unsupported ranking.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC18",
+    "result": "FAIL",
+    "criterion": "Scenario requires explicit opt-in and acknowledgement.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC19",
+    "result": "PASS",
+    "criterion": "Hypothetical values remain separate from sourced facts.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC20",
+    "result": "FAIL",
+    "criterion": "Scenario values, provenance and limitations are inspectable.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC21",
+    "result": "PASS",
+    "criterion": "Invalid/nonfinite/out-of-range scenario inputs are rejected.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC22",
+    "result": "PASS",
+    "criterion": "Missing values remain unavailable rather than zero.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC23",
+    "result": "PASS",
+    "criterion": "Comparable candidates use one common factor set.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC24",
+    "result": "PASS",
+    "criterion": "Conditional index arithmetic is correct.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC25",
+    "result": "PASS",
+    "criterion": "Original weighted contributions are correct.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC26",
+    "result": "PASS",
+    "criterion": "Coverage categories are distinct.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC27",
+    "result": "PASS",
+    "criterion": "Essential factors and minimum coverage are enforced.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC28",
+    "result": "PASS",
+    "criterion": "Ties/near ties do not claim a definitive ranking.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC29",
+    "result": "PASS",
+    "criterion": "Sensitivity analysis is deterministic and labeled.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC30",
+    "result": "PASS",
+    "criterion": "Sensitive scenarios do not become agricultural advice.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC31",
+    "result": "PASS",
+    "criterion": "Abstention reasons are structured and understandable.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC32",
+    "result": "PASS",
+    "criterion": "Unranked comparisons remain useful.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC33",
+    "result": "PASS",
+    "criterion": "Identical inputs produce deterministic results.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC34",
+    "result": "FAIL",
+    "criterion": "Changed inputs invalidate stale comparisons.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC35",
+    "result": "FAIL",
+    "criterion": "English, Urdu and Punjabi strings are present.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC36",
+    "result": "FAIL",
+    "criterion": "Language changes preserve scenario state.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC37",
+    "result": "FAIL",
+    "criterion": "The approved knowledge library remains available.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC38",
+    "result": "PASS",
+    "criterion": "Engine performs locally without API/Ollama calls.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC39",
+    "result": "PASS",
+    "criterion": "Farm profile and approved climate snapshots remain unchanged.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC40",
+    "result": "PASS",
+    "criterion": "Structured result contract supports M06/M07 integration.",
+    "evidence": "backend/AppTest and focused regression tests; see pytest_results.txt"
+  },
+  {
+    "id": "M05-AC41",
+    "result": "PASS",
+    "criterion": "Independent mathematical cross-check passes.",
+    "evidence": "numerical_cross_check.json"
+  },
+  {
+    "id": "M05-AC42",
+    "result": "FAIL",
+    "criterion": "Backend/AppTest and Chromium suites pass.",
+    "evidence": "pytest_results.txt and browser_test_results.txt"
+  },
+  {
+    "id": "M05-AC43",
+    "result": "FAIL",
+    "criterion": "Required genuine browser screenshots are present.",
+    "evidence": "12 required Chromium screenshots"
+  },
+  {
+    "id": "M05-AC44",
+    "result": "FAIL",
+    "criterion": "Compact inventory identifies included/excluded files.",
+    "evidence": "ZIP packaging and inventory validation are mandatory gates; final archive validation follows criterion calculation"
+  },
+  {
+    "id": "M05-AC45",
+    "result": "PASS",
+    "criterion": "No fabricated agricultural outcome/validation claim was introduced.",
+    "evidence": "synthetic scenario provenance tests and restrictions audit"
+  },
+  {
+    "id": "M05-AC46",
+    "result": "PASS",
+    "criterion": "No M06+ functionality was implemented.",
+    "evidence": "git diff --check and M05 scope review"
+  }
+]

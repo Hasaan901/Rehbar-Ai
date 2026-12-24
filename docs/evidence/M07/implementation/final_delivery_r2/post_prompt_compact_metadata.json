@@ -1,0 +1,12 @@
+{
+  "run_utc": "2026-12-18",
+  "repository_head": "1173cc46d52de3d1587f801be0e0eba8b4c28a66",
+  "production_source_changed_by_diagnostic_agent": false,
+  "implementation_agent_prompt_change_present_during_run": true,
+  "ollama_server_version": "0.40.21",
+  "model": "qwen2.5:7b",
+  "model_details": {"family":"qwen2","parameter_size":"7.6B","format":"gguf","quantization_level":"Q4_K_M"},
+  "inference_options": {"num_ctx":2048,"num_predict":300,"temperature":0,"stream":false,"structured_schema":true},
+  "results": {"genuine_requests":3,"generated":2,"safe_fallbacks":1,"deterministic_mock_generated":15},
+  "cause": "English model candidate cited source ID NASA_POWER but omitted required evidence domain climate; validation rejected it."
+}

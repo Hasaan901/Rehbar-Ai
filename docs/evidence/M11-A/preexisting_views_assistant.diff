@@ -1,0 +1,47 @@
+diff --git a/views/assistant.py b/views/assistant.py
+index 89b2c4e..c915fdc 100644
+--- a/views/assistant.py
++++ b/views/assistant.py
+@@ -84,9 +84,39 @@ def render(language: str, *, owner_id: str | None = None) -> None:
+         scenarios=economics.get("scenarios",{})
+         st.caption(f"{at(language,'context')}: {at(language,'scenario')}: "
+             f"{rotation.get('ranking_status','—')} / {scenarios.get('evaluated_count','—')} of {scenarios.get('scenario_count','—')}")
+-    except AssistantReadinessError:
+-        readiness_error="evidence_unavailable_or_stale"
+-        st.warning(at(language,"evidence_missing"))
++    except AssistantReadinessError as exc:
++        readiness_error = str(exc).split(":", 1)[0]
++        step_hints = {
++            "en": {
++                "no_active_farm": "Missing active farm — open Farm Profile and create or select a farm.",
++                "climate_unavailable": "Climate snapshot unavailable — open Climate Intelligence and load historical data.",
++                "current_rotation_required": "Crop rotation not run yet — open Crop Rotation and click Compare crops.",
++                "stale_rotation": "Crop rotation is stale — open Crop Rotation and click Compare crops again.",
++                "current_farm_economics_required": "Farm economics not run yet for this farm — open Farm Economics (do not use synthetic demo mode) and click Calculate economics.",
++                "stale_economics": "Farm economics is stale — open Farm Economics and click Calculate economics again.",
++                "catalog_evidence_unavailable": "Crop catalog evidence unavailable for the selected crop.",
++            },
++            "ur": {
++                "no_active_farm": "فعال فارم موجود نہیں — فارم پروفائل کھولیں۔",
++                "climate_unavailable": "موسمیاتی ڈیٹا دستیاب نہیں — موسمیاتی معلومات میں جا کر تاریخی ڈیٹا لوڈ کریں۔",
++                "current_rotation_required": "فصلوں کی گردش کا موازنہ ابھی نہیں کیا گیا — فصلوں کی گردش صفحے پر موازنہ چلائیں۔",
++                "stale_rotation": "فصلوں کی گردش کا نتیجہ پرانا ہے — دوبارہ موازنہ چلائیں۔",
++                "current_farm_economics_required": "اس فارم کی معاشی حساب ابھی نہیں ہوئی — فارم معاشیات صفحے پر حساب لگائیں۔",
++                "stale_economics": "معاشی حساب پرانا ہے — دوبارہ حساب لگائیں۔",
++                "catalog_evidence_unavailable": "منتخب فصل کے لیے کیٹلاگ شواہد دستیاب نہیں۔",
++            },
++            "pa": {
++                "no_active_farm": "فعال کھیت موجود نہیں — کھیت پروفائل کھولو۔",
++                "climate_unavailable": "موسمی ڈیٹا دستیاب نہیں — موسمیاتی معلومات وچ جا کے پچھلا ڈیٹا لوڈ کرو۔",
++                "current_rotation_required": "فصل دی واری دا موازنہ حالے نئیں ہویا — فصل دی واری صفحے تے موازنہ چلاؤ۔",
++                "stale_rotation": "فصل دی واری دا نتیجہ پرانا اے — دوبارہ موازنہ چلاؤ۔",
++                "current_farm_economics_required": "اس کھیت دا معاشی حساب حالے نئیں ہویا — فارم معاشیات صفحے تے حساب لاؤ۔",
++                "stale_economics": "معاشی حساب پرانا اے — دوبارہ حساب لاؤ۔",
++                "catalog_evidence_unavailable": "چنی فصل لئی کیٹلاگ ثبوت دستیاب نہیں۔",
++            },
++        }
++        hint = step_hints.get(lang, step_hints["en"]).get(readiness_error)
++        st.warning(f"{at(language, 'evidence_missing')}" + (f"\n\n**Next step:** {hint}" if hint else ""))
+ 
+     previous=st.session_state.get("assistant_explanation")
+     previous_signature=st.session_state.get("assistant_explanation_signature")

@@ -1,0 +1,67 @@
+Command: <PROJECT_ROOT>/.venv/bin/python -m pytest -q tests/e2e --browser chromium --tracing retain-on-failure
+Duration: 97.03s
+
+.......F.                                                                [100%]
+=================================== FAILURES ===================================
+_________ test_m06_economic_workflow_and_review_screenshots[chromium] __________
+
+page = <Page url='http://127.0.0.1:59004/'>
+application = <tests.e2e.conftest.IsolatedApplication object at 0x10708b0e0>
+request = <FixtureRequest for <Function test_m06_economic_workflow_and_review_screenshots[chromium]>>
+
+    def test_m06_economic_workflow_and_review_screenshots(page, application, request):
+        page.goto(application.url, wait_until="domcontentloaded")
+        nav_to(page, "Farm Economics")
+        expect(page.get_by_role("heading", name="Farm economics")).to_be_visible()
+        screenshot(page, SCREENSHOTS_DIR, "economics_no_active_farm.png", full_page=False)
+        screenshot(page, SCREENSHOTS_DIR, "economics_incomplete_inputs.png", full_page=False)
+    
+>       page.get_by_role("checkbox", name="Use synthetic demonstration fixture").check()
+
+tests/e2e/test_m06_economics.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:11079: in check
+    self._sync(
+.venv/lib/python3.13/site-packages/playwright/_impl/locator.py:199: in check
+    return await self._frame.check(
+.venv/lib/python3.13/site-packages/playwright/_impl/frame.py:1117: in check
+    await self._channel.check(
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <playwright._impl.utils.zones.Zone object at 0x108153bb0>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x107cf9ee0>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Locator.check: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for get_by_role("checkbox", name="Use synthetic demonstration fixture")
+E               - locator resolved to <input value="" type="checkbox" aria-checked="false" aria-label="Use synthetic demonstration fixture" class="st-cf st-be st-bf st-di st-dj st-dk st-bk"/>
+E             - attempting click action
+E               2 × waiting for element to be visible, enabled and stable
+E                 - element is not visible
+E               - retrying click action
+E               - waiting 20ms
+E               2 × waiting for element to be visible, enabled and stable
+E                 - element is not visible
+E               - retrying click action
+E                 - waiting 100ms
+E               58 × waiting for element to be visible, enabled and stable
+E                  - element is not visible
+E                - retrying click action
+E                  - waiting 500ms
+
+.venv/lib/python3.13/site-packages/playwright/_impl/utils/zones.py:58: TimeoutError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_m06_economics.py::test_m06_economic_workflow_and_review_screenshots[chromium]
+1 failed, 8 passed in 96.86s (0:01:36)

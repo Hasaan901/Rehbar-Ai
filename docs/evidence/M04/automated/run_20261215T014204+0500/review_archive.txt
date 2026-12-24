@@ -1,0 +1,6 @@
+Archive path: ~/Downloads/Kisan_AI_M04_Review_run_20261215T014204+0500.zip
+Files: 747
+Size: 106969060 bytes
+ZIP integrity: PASS
+SHA-256: ef110ed81a180f5742b6f71ecf53300d21fce1ffcfc8e2a7a4051f97a4aebf75
+Detached checksum: ~/Downloads/Kisan_AI_M04_Review_run_20261215T014204+0500.zip.sha256

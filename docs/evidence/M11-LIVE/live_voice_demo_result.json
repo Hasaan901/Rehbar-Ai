@@ -1,0 +1,12 @@
+{
+  "input_wav": "ur_rain_query.wav",
+  "mocked_providers_used": false,
+  "page_errors": [],
+  "ui_roundtrip_ms": 12357.4,
+  "audio_elements": 3,
+  "has_transcript": true,
+  "has_tts_disclosure": true,
+  "has_response_banner": true,
+  "video_file": "kisan_ai_voice_demo.webm",
+  "video_bytes": 3156550
+}

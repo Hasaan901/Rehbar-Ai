@@ -1,0 +1,10 @@
+Duration: 0.03s
+Exit status: 1
+Traceback (most recent call last):
+  File "/Users/hasaanahmed/Desktop/lums-Hack/scripts/assess_m04.py", line 158, in <module>
+    if __name__=="__main__":raise SystemExit(main())
+                                             ~~~~^^
+  File "/Users/hasaanahmed/Desktop/lums-Hack/scripts/assess_m04.py", line 123, in main
+    "R1-AC13":(browser and shots and all((screenshot_dir/name).is_file() for name in REQUIRED_SCREENSHOTS),"Required screenshot set is present; capture helper waits for reruns and Plotly SVG rendering."),
+                                                                                     ^^^^^^^^^^^^^^^^^^^^
+NameError: name 'REQUIRED_SCREENSHOTS' is not defined

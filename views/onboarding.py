@@ -12,6 +12,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 import config
+from models.voice import resolve_voice_language
 from services.onboarding_service import (
     ONBOARDING_STEPS,
     PUNJAB_TEHSILS,
@@ -24,6 +25,8 @@ from services.onboarding_service import (
     parse_conversational_answer,
     save_onboarding_draft,
 )
+from services.voice.asr import get_default_asr_provider, transcribe_audio
+from services.voice.audio import compute_audio_digest, validate_wav_audio
 from ui.translations import canonical_language, is_rtl
 
 _STEP_PROMPTS = {
@@ -80,31 +83,69 @@ _STEP_PROMPTS = {
 }
 
 
+def _read_audio_bytes(audio_obj: object) -> bytes | None:
+    if audio_obj is None:
+        return None
+    limit = config.VOICE_MAX_BYTES + 1
+    if isinstance(audio_obj, (bytes, bytearray)):
+        return bytes(audio_obj[:limit])
+    if hasattr(audio_obj, "read"):
+        if hasattr(audio_obj, "seek"):
+            try:
+                audio_obj.seek(0)
+            except Exception:
+                pass
+        try:
+            data = audio_obj.read(limit)
+        except TypeError:
+            data = audio_obj.read()
+        return bytes(data[:limit]) if data is not None else None
+    if hasattr(audio_obj, "getvalue"):
+        data = audio_obj.getvalue()
+        return bytes(data[:limit]) if data is not None else None
+    return None
+
+
 def _speak_button(text: str, lang_code: str, key: str) -> None:
     speech_lang = {"en": "en-US", "ur": "ur-PK", "pa": "pa-PK"}.get(lang_code, "en-US")
     safe_text = json.dumps(text).replace("</", "<\\/")
     safe_lang = json.dumps(speech_lang).replace("</", "<\\/")
     lbl = {"en": "Listen", "ur": "سنیں", "pa": "سنو"}.get(lang_code, "Listen")
+    lbl_pause = {"en": "Pause", "ur": "وقفہ", "pa": "روکو"}.get(lang_code, "Pause")
+    lbl_resume = {"en": "Resume", "ur": "جاری", "pa": "چالو"}.get(lang_code, "Resume")
     components.html(
         f"""
-        <div style="display:flex;gap:6px;align-items:center;font-family:system-ui,sans-serif;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:system-ui,sans-serif;">
           <button id="onb_sp_{key}" style="background:#143E30;color:#fff;border:0;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;">🔊 {lbl}</button>
-          <button id="onb_st_{key}" style="background:#EEF3EC;color:#143E30;border:1px solid #C8DAC0;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;">⏹</button>
+          <button id="onb_pa_{key}" style="background:#EEF3EC;color:#143E30;border:1px solid #C8DAC0;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;">⏸ {lbl_pause}</button>
+          <button id="onb_re_{key}" style="background:#EEF3EC;color:#143E30;border:1px solid #C8DAC0;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;">▶ {lbl_resume}</button>
+          <button id="onb_st_{key}" style="background:#FCECEC;color:#9E2A2B;border:1px solid #EBC6C6;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;">⏹</button>
+          <span id="onb_ms_{key}" style="font-size:11px;color:#5A6B61;"></span>
         </div>
         <script>
           const s = document.getElementById("onb_sp_{key}");
+          const p = document.getElementById("onb_pa_{key}");
+          const r = document.getElementById("onb_re_{key}");
           const t = document.getElementById("onb_st_{key}");
+          const m = document.getElementById("onb_ms_{key}");
+          const ok = 'speechSynthesis' in window;
+          if (!ok && m) m.textContent = "Speech playback not supported in this browser.";
           if (s) s.onclick = () => {{
-            if (!('speechSynthesis' in window)) return;
+            if (!ok) return;
             window.speechSynthesis.cancel();
             const u = new SpeechSynthesisUtterance({safe_text});
             u.lang = {safe_lang};
+            u.rate = 0.96;
+            u.onstart = () => {{ if (m) m.textContent = "Speaking..."; }};
+            u.onend = () => {{ if (m) m.textContent = ""; }};
             window.speechSynthesis.speak(u);
           }};
-          if (t) t.onclick = () => {{ if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }};
+          if (p) p.onclick = () => {{ if (ok) window.speechSynthesis.pause(); }};
+          if (r) r.onclick = () => {{ if (ok) window.speechSynthesis.resume(); }};
+          if (t) t.onclick = () => {{ if (ok) window.speechSynthesis.cancel(); if (m) m.textContent = ""; }};
         </script>
         """,
-        height=38,
+        height=42,
     )
 
 
@@ -176,10 +217,61 @@ def render(language: str, *, owner_id: str, on_complete_mode: str = "farmer_plat
     st.markdown(f'<div class="rh-assistant-bubble-ai" style="direction:{"rtl" if rtl else "ltr"};">🌱 {escape(prompt_text)}</div>', unsafe_allow_html=True)
     _speak_button(prompt_text, lang, f"s{step}")
 
-    # Conversational quick reply box (available in conversational mode before review)
+    # Conversational voice + text reply box (available in conversational mode before review)
     if st.session_state["onb_mode"] == "conversational" and step_key != "review":
         with st.container(border=True):
-            st.caption("Type your answer naturally (or write 'skip' if you don't know). You can also edit directly below.")
+            # Real microphone capture wired to local Whisper ASR
+            if getattr(config, "VOICE_ENABLED", True):
+                v_lang = resolve_voice_language(lang)
+                asr_ok = False
+                asr_prov = None
+                try:
+                    asr_prov = get_default_asr_provider(v_lang)
+                    asr_ok = bool(asr_prov.is_available(v_lang))
+                except Exception:
+                    asr_ok = False
+                st.caption("🎙️ Speak your answer (auto-fills & advances when local speech model is ready)")
+                dig_key = f"onb_mic_digest_{step_key}"
+                att_key = f"onb_mic_attempt_{step_key}"
+                att = int(st.session_state.get(att_key, 0))
+                audio = st.audio_input(
+                    "Record your answer",
+                    key=f"onb_audio_input_{step_key}_{att}",
+                    label_visibility="collapsed",
+                )
+                if not asr_ok:
+                    st.caption("○ Local Whisper ASR model not installed on this server; please type your answer below or skip.")
+                raw_audio = _read_audio_bytes(audio)
+                if raw_audio:
+                    digest = compute_audio_digest(raw_audio)
+                    if digest != st.session_state.get(dig_key):
+                        val_res = validate_wav_audio(raw_audio)
+                        if not val_res.is_valid:
+                            st.error(f"Audio could not be processed ({val_res.error_code or 'invalid_audio'}).")
+                        elif not asr_ok or asr_prov is None:
+                            st.warning("Local speech-to-text model is not installed. Please type your reply below.")
+                            st.session_state[dig_key] = digest
+                        else:
+                            with st.spinner("Transcribing your answer..."):
+                                tr = transcribe_audio(raw_audio, v_lang, provider=asr_prov)
+                            st.session_state[dig_key] = digest
+                            st.session_state[att_key] = att + 1
+                            if tr.text and tr.text.strip():
+                                parsed = parse_conversational_answer(step_key, tr.text.strip())
+                                if not parsed.get("_skipped"):
+                                    profile.update(parsed)
+                                save_onboarding_draft(
+                                    owner_id,
+                                    profile,
+                                    current_step=min(len(ONBOARDING_STEPS) - 1, step + 1),
+                                    onboarding_mode="conversational",
+                                )
+                                st.session_state["onb_step"] = min(len(ONBOARDING_STEPS) - 1, step + 1)
+                                st.rerun()
+                            else:
+                                st.warning("Could not hear clearly. Please try again or type below.")
+
+            st.caption("Or type your answer naturally (or write 'skip' if you don't know). You can also edit directly below.")
             conv_reply = st.text_input(
                 "Your answer",
                 key=f"onb_conv_input_{step_key}",

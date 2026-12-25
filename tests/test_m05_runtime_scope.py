@@ -69,6 +69,8 @@ def test_m05_runtime_scope_against_m04():
         "services/schemes_service.py", "services/early_warnings.py", "services/extension_service.py",
         "views/onboarding.py", "views/central_assistant.py", "views/farmer_platform.py",
         "views/extension_portal.py", "views/regional_maps.py",
+        # Shared editorial UI component helpers (escaped page_header, status_pill, editorial_banner).
+        "ui/components.py",
     }
     files = set(ROOT / name for name in ROOT_FILES)
     for prefix in PREFIXES:

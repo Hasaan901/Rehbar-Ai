@@ -73,10 +73,14 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
 
     if "farmer_module" not in st.session_state:
         st.session_state["farmer_module"] = "farm_overview"
+    pending_mod = st.session_state.pop("_pending_farmer_module", None)
+    if pending_mod in dict(FARMER_MODULES):
+        st.session_state["farmer_module"] = pending_mod
+        st.session_state["farmer_module_select"] = pending_mod
 
-    # Top workspace toolbar: Module selector + Profile Readiness pill
+    # Top workspace toolbar: Module selector + Voice Assistant CTA + Profile Readiness
     module = st.session_state["farmer_module"]
-    tb1, tb2 = st.columns([2.6, 1], vertical_alignment="bottom")
+    tb1, tb2, tb3 = st.columns([2.2, 1.1, 0.9], vertical_alignment="bottom")
     with tb1:
         sel = st.selectbox(
             "Farmer Workspace Module (14 Modules)",
@@ -86,6 +90,15 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
             key="farmer_module_select",
         )
     with tb2:
+        if st.button(
+            "🎙️ Speak to AI Assistant",
+            key="fp_toolbar_voice_ai",
+            type="primary" if module != "ai_advisor" else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["_pending_farmer_module"] = "ai_advisor"
+            st.rerun()
+    with tb3:
         if st.button(f"Profile: {pct}% · Edit", key="fp_toolbar_edit_onb", use_container_width=True):
             st.session_state["app_mode"] = "onboarding"
             st.rerun()
@@ -95,7 +108,7 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
 
     # Persistent compact AI Assistant drawer (available across all modules except full AI tab)
     if module != "ai_advisor":
-        with st.expander("🌱 Quick Ask Rehbar AI Assistant (Text & Voice)", expanded=False):
+        with st.expander("🎙️ Quick Voice & Text Ask — Rehbar AI Assistant", expanded=False):
             central_assistant.render(language, owner_id=owner_id, compact=True)
 
     # ------------------------------------------------------------------

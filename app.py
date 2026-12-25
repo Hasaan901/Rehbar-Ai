@@ -1,10 +1,12 @@
 from __future__ import annotations
+from html import escape
 import logging
 import sqlite3
 import streamlit as st
 import config
-from services.auth import clear_per_user_session_state, get_session_user, revoke_session
-from services.rbac import get_effective_role, get_user_role_assignment, localized_role_label
+from services.auth import clear_per_user_session_state, get_session_user, is_demo_user, revoke_session
+from services.demo_loader import DEMO_PAGE_IDS
+from services.rbac import get_effective_role, localized_role_label
 from services.regions import get_default_region_id, get_region_pack, list_region_ids
 from storage.database import InvalidDatabaseSchema, UnsupportedSchemaVersion, initialize_database
 from ui.layout import apply_styles, configure_page, set_page_language
@@ -61,6 +63,21 @@ def main() -> None:
         st.error(message)
 
     current_user = get_session_user(st.session_state) if db_ok else None
+    demo_user = current_user is not None and is_demo_user(current_user)
+    if demo_user and not config.ALLOW_DEMO_LOGIN:
+        revoke_session(st.session_state.get("auth_session_token"))
+        clear_per_user_session_state(st.session_state)
+        current_user = None
+    effective_role = get_effective_role(current_user)
+    if effective_role == "government_officer":
+        available_modes = ("govt_portal",)
+    elif effective_role == "extension_worker":
+        available_modes = ("extension_portal",)
+    elif demo_user:
+        available_modes = ("advanced_tabs",)
+    else:
+        available_modes = ("welcome_assistant", "farmer_platform", "onboarding", "farmer_voice", "advanced_tabs")
+
     with st.sidebar:
         brand_svg = (
             '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">'
@@ -151,35 +168,26 @@ def main() -> None:
                     "pa": "کلاسک ٹولز",
                 }.get(_lang_code, "Classic Tools"),
             }
-            _eff_role = st.session_state.get("effective_role") or get_effective_role(current_user)
-            if config.ALLOW_DEMO_LOGIN:
-                _available_modes = ("welcome_assistant", "farmer_platform", "onboarding", "farmer_voice", "govt_portal", "extension_portal", "advanced_tabs")
-            elif _eff_role == "government_officer":
-                _available_modes = ("govt_portal",)
-            elif _eff_role == "extension_worker":
-                _available_modes = ("extension_portal",)
-            else:
-                _available_modes = ("welcome_assistant", "farmer_platform", "onboarding", "farmer_voice", "advanced_tabs")
             current_mode = st.session_state.app_mode
-            if current_mode not in _available_modes:
-                current_mode = _available_modes[0]
+            if current_mode not in available_modes:
+                current_mode = available_modes[0]
             # The localized option labels change the radio widget identity.
             if current_mode != st.session_state.app_mode or st.session_state.get("_workspace_widget_language") != _lang_code:
                 st.session_state.app_mode = current_mode
                 st.session_state["_workspace_widget_language"] = _lang_code
             st.radio(
                 _role_heading,
-                _available_modes,
+                available_modes,
                 format_func=lambda m: _mode_labels[m],
                 key="app_mode",
             )
-            st.caption(
-                f"Active role: {localized_role_label(_eff_role, _lang_code)}"
-                + (" · Preview switching enabled for demo." if config.ALLOW_DEMO_LOGIN else " · Enforced by RBAC.")
-            )
+            st.caption(f"Active role: {localized_role_label(effective_role, _lang_code)}")
             if st.session_state.app_mode == "advanced_tabs":
                 st.divider()
-                active_page_ids = PAGE_IDS if config.VOICE_ENABLED else tuple(pid for pid in PAGE_IDS if pid != "voice")
+                active_page_ids = tuple(
+                    pid for pid in PAGE_IDS
+                    if (pid != "voice" or config.VOICE_ENABLED) and (not demo_user or pid in DEMO_PAGE_IDS)
+                )
                 if st.session_state.page not in active_page_ids:
                     st.session_state.page = "overview"
                 selected_page = st.radio(
@@ -206,10 +214,10 @@ def main() -> None:
             initials = "".join(part[0].upper() for part in current_user.display_name.split()[:2] if part) or "U"
             st.markdown(
                 f'<div class="sidebar-user-card">'
-                f'<div class="sidebar-avatar">{initials}</div>'
+                f'<div class="sidebar-avatar">{escape(initials)}</div>'
                 f'<div class="sidebar-user-meta">'
-                f'<div class="sidebar-user-name">{current_user.display_name}</div>'
-                f'<div class="sidebar-user-handle">@{current_user.username}</div>'
+                f'<div class="sidebar-user-name">{escape(current_user.display_name)}</div>'
+                f'<div class="sidebar-user-handle">@{escape(current_user.username)}</div>'
                 f'</div></div>',
                 unsafe_allow_html=True,
             )
@@ -230,7 +238,11 @@ def main() -> None:
     owner_id = current_user.id
     st.session_state["_active_owner_id"] = owner_id
     active_region = st.session_state.get("active_region_id", get_default_region_id())
-    active_mode = st.session_state.get("app_mode", "farmer_voice")
+    active_mode = st.session_state.get("app_mode")
+    if active_mode not in available_modes:
+        st.stop()
+    if active_mode == "advanced_tabs" and demo_user and st.session_state.page not in DEMO_PAGE_IDS:
+        st.stop()
     if active_mode in ("welcome_assistant", "onboarding", "farmer_platform", "farmer_voice"):
         floating_voice_agent.render_floating_agent(st.session_state.language, owner_id=owner_id)
     if active_mode == "welcome_assistant":
@@ -243,13 +255,7 @@ def main() -> None:
         farmer_platform.render(st.session_state.language, owner_id=owner_id, user_display_name=current_user.display_name)
         return
     if active_mode == "extension_portal":
-        ra = get_user_role_assignment(owner_id) or {}
-        extension_portal.render(
-            st.session_state.language,
-            worker_user_id=owner_id,
-            worker_name=current_user.display_name,
-            assigned_district=ra.get("assigned_district"),
-        )
+        extension_portal.render(st.session_state.language)
         return
     if active_mode == "farmer_voice":
         copilot_home.render(
@@ -260,9 +266,9 @@ def main() -> None:
         )
         return
     if active_mode == "govt_portal":
-        govt_portal.render(st.session_state.language, officer_name=current_user.display_name, region_id=active_region)
+        govt_portal.render(st.session_state.language, region_id=active_region)
         return
-    if st.session_state.page=="overview": overview.render(st.session_state.language, owner_id=owner_id)
+    if st.session_state.page=="overview": overview.render(st.session_state.language, owner_id=owner_id, demo=demo_user)
     elif st.session_state.page=="season_planner": season_planner.render(st.session_state.language, owner_id=owner_id)
     elif st.session_state.page=="call_session": call_session.render(st.session_state.language, owner_id=owner_id)
     elif st.session_state.page=="farm_profile": farm_profile.render(st.session_state.language, owner_id=owner_id)
@@ -271,7 +277,7 @@ def main() -> None:
     elif st.session_state.page=="economics": economics.render(st.session_state.language, owner_id=owner_id)
     elif st.session_state.page=="assistant": assistant.render(st.session_state.language, owner_id=owner_id)
     elif st.session_state.page=="voice": voice_assistant.render(st.session_state.language, owner_id=owner_id)
-    elif st.session_state.page=="dashboard": dashboard.render(st.session_state.language, owner_id=owner_id)
+    elif st.session_state.page=="dashboard": dashboard.render(st.session_state.language, owner_id=owner_id, demo=demo_user)
     elif st.session_state.page=="report": report.render(st.session_state.language, owner_id=owner_id)
     else: placeholders.render(st.session_state.page,st.session_state.language)
 if __name__ == "__main__": main()

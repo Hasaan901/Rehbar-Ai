@@ -29,14 +29,19 @@ from services.govt_bridge import (
     list_anonymized_tickets,
     list_relief_dispatches,
 )
-from services.rbac import list_users_by_role
+from services.auth import get_session_user
+from services.rbac import get_effective_role, list_users_by_role
 from services.regions import get_region_pack
 from services.schemes_service import SCHEME_CATALOG
 from ui.translations import canonical_language
 from views.regional_maps import render_regional_intelligence_map
 
 
-def render(language: str, officer_name: str, region_id: str) -> None:
+def render(language: str, region_id: str) -> None:
+    officer = get_session_user(st.session_state)
+    if officer is None or get_effective_role(officer) != "government_officer":
+        return
+    officer_name = officer.display_name
     lang = canonical_language(language)
     pack = get_region_pack(region_id)
 
@@ -193,16 +198,20 @@ def render(language: str, officer_name: str, region_id: str) -> None:
             st.dataframe(visits, use_container_width=True, hide_index=True)
         with st.form("gp_assign_ext", clear_on_submit=True):
             st.markdown("#### Assign Extension Worker to District / Farmer Support")
-            ea, eb, ec = st.columns(3)
-            w_name = ea.text_input("Worker Name", value=workers[0]["display_name"] if workers else "")
-            w_id = eb.text_input("Worker User ID", value=workers[0]["id"] if workers else "worker_demo")
+            workers_by_id = {worker["id"]: worker for worker in workers}
+            ea, ec = st.columns(2)
+            worker_id = ea.selectbox(
+                "Extension worker", tuple(workers_by_id),
+                format_func=lambda worker_id: workers_by_id[worker_id]["display_name"],
+                placeholder="No approved extension workers", disabled=not workers,
+            )
             w_dist = ec.selectbox("District", list(config.PILOT_DISTRICTS.keys()), format_func=lambda d: config.PILOT_DISTRICTS[d])
             f_oid = st.text_input("Farmer Account ID (optional reference)", value="district_pool")
-            if st.form_submit_button("Create Assignment", type="primary"):
-                if w_name.strip():
+            if st.form_submit_button("Create Assignment", type="primary", disabled=not workers):
+                if worker_id in workers_by_id:
                     create_extension_assignment(
-                        worker_user_id=w_id.strip() or "worker_demo",
-                        worker_name=w_name.strip(),
+                        worker_user_id=worker_id,
+                        worker_name=workers_by_id[worker_id]["display_name"],
                         farmer_owner_id=f_oid.strip() or "district_pool",
                         district_id=w_dist,
                         assigned_by=officer_name,

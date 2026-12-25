@@ -2,7 +2,16 @@
 from playwright.sync_api import expect
 
 from tests.e2e.conftest import SCREENSHOTS_DIR
-from tests.e2e.helpers import screenshot
+from tests.e2e.helpers import ensure_e2e_user, screenshot
+
+
+def sign_in_farmer(page, application, username):
+    password = "LocalDesignQA!123"
+    ensure_e2e_user(application.database_path, username=username, password=password)
+    sign_in = page.get_by_role("tabpanel", name="Sign in")
+    sign_in.get_by_label("Username", exact=True).fill(username)
+    sign_in.get_by_label("Password", exact=True).fill(password)
+    sign_in.get_by_role("button", name="Continue to workspace").click()
 
 
 def test_public_entry_and_farmer_companion_at_320px(page, application):
@@ -22,7 +31,7 @@ def test_public_entry_and_farmer_companion_at_320px(page, application):
     expect(page.locator("html")).to_have_attribute("lang", "en")
     screenshot(page, SCREENSHOTS_DIR, "workspace_ui_landing_320.png", full_page=False)
 
-    page.get_by_role("button", name="Explore demo").click()
+    sign_in_farmer(page, application, "e2e_companion")
     welcome = page.get_by_role("dialog")
     expect(welcome).to_be_visible(timeout=20_000)
     expect(welcome.locator("audio")).to_have_count(0)
@@ -57,7 +66,8 @@ def test_public_entry_and_farmer_companion_at_320px(page, application):
 
 def test_welcome_language_picker_tracks_sidebar(page, application):
     page.goto(application.url)
-    page.get_by_role("button", name="Explore demo").click(timeout=20_000)
+    expect(page.get_by_role("button", name="Explore demo")).to_be_visible(timeout=20_000)
+    sign_in_farmer(page, application, "e2e_locale")
     welcome = page.get_by_role("dialog")
     welcome.get_by_role("button", name="Open My Dashboard").click()
     sidebar = page.get_by_test_id("stSidebar")
@@ -71,3 +81,14 @@ def test_welcome_language_picker_tracks_sidebar(page, application):
     expect(page.get_by_role("heading", name="بہتر فصلیں۔", exact=False)).to_be_visible()
     sidebar.get_by_text("English", exact=True).click()
     expect(page.get_by_role("heading", name="Plan with evidence.", exact=False)).to_be_visible()
+
+
+
+def test_public_demo_only_exposes_sample_planning_pages(page, application):
+    page.goto(application.url)
+    page.get_by_role("button", name="Explore demo").click(timeout=20_000)
+    expect(page.get_by_role("heading", name="Plan with evidence.", exact=False)).to_be_visible(timeout=20_000)
+    sidebar = page.get_by_test_id("stSidebar")
+    for label in ("Government Officer Portal", "Extension Worker Portal", "Guided Farmer Onboarding", "Farm Profile"):
+        expect(sidebar.get_by_role("radio", name=label, exact=True)).to_have_count(0)
+    expect(sidebar.get_by_role("radio", name="Crop Rotation", exact=True)).to_be_visible()

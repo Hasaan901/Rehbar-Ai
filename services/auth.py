@@ -29,6 +29,8 @@ _SCRYPT_DKLEN = 64
 _GENERIC_AUTH_ERROR = "Invalid username or password."
 _MIN_PASSWORD_LEN = 8
 _MAX_PASSWORD_LEN = 128
+_DEMO_USERNAME = "!rehbar-demo"
+_LEGACY_DEMO_USERNAME = "judge_demo"
 
 
 class AuthError(ValueError):
@@ -137,6 +139,15 @@ def create_user(
 ) -> AuthUser:
     """Provision a new user account with a scrypt-hashed password."""
     clean_username = normalize_username(username)
+    if clean_username.casefold() == _LEGACY_DEMO_USERNAME:
+        raise RegistrationError("This username is reserved.")
+    return _create_user(clean_username, password, display_name, role=role, path=path)
+
+
+def _create_user(
+    clean_username: str, password: str, display_name: str, *,
+    role: str, path: str | Path | None,
+) -> AuthUser:
     clean_display = str(display_name or "").strip()
     if not (1 <= len(clean_display) <= 80) or any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in clean_display):
         raise RegistrationError("Display name must be 1-80 characters without control characters.")
@@ -165,33 +176,37 @@ def create_user(
     return AuthUser(id=user_id, username=clean_username, display_name=clean_display, role=role, is_active=True)
 
 
-def get_or_create_demo_user(
-    *,
-    username: str = "judge_demo",
-    display_name: str = "Judge Demo",
-    path: str | Path | None = None,
-) -> AuthUser:
-    """Return the sandbox demo account, creating it with a random password if absent."""
+def is_demo_user(user: AuthUser) -> bool:
+    return user.username.casefold() in {_DEMO_USERNAME, _LEGACY_DEMO_USERNAME}
+
+
+def get_or_create_demo_user(*, path: str | Path | None = None) -> AuthUser:
+    """Use an internal account name that cannot be claimed by public signup."""
     db_file = _db_path(path)
-    normalized = normalize_username(username)
-    with _connection(db_file) as connection:
-        row = connection.execute(
-            "SELECT id, username, display_name, role, is_active FROM users WHERE username = ?",
-            (normalized,),
-        ).fetchone()
-    if row is not None:
-        if not bool(row[4]):
-            raise AuthError("Demo account is disabled.")
-        return AuthUser(
-            id=str(row[0]),
-            username=str(row[1]),
-            display_name=str(row[2]),
-            role=str(row[3]),
-            is_active=True,
-        )
-    # Random unguessable password: demo access is controlled solely by ALLOW_DEMO_LOGIN.
-    random_password = secrets.token_urlsafe(32)
-    return create_user(normalized, random_password, display_name, role="farmer", path=db_file)
+
+    def stored_demo() -> AuthUser | None:
+        with _connection(db_file) as connection:
+            row = connection.execute(
+                "SELECT id, username, display_name, role, is_active FROM users WHERE username = ?",
+                (_DEMO_USERNAME,),
+            ).fetchone()
+        if row is None:
+            return None
+        if not row[4] or row[3] != "farmer":
+            raise AuthError("Demo account is unavailable.")
+        return AuthUser(id=row[0], username=row[1], display_name=row[2], role=row[3])
+
+    demo = stored_demo()
+    if demo is not None:
+        return demo
+    try:
+        return _create_user(_DEMO_USERNAME, secrets.token_urlsafe(32), "Rehbar Demo", role="farmer", path=db_file)
+    except RegistrationError:
+        # A second request may have provisioned the account while this one waited.
+        demo = stored_demo()
+        if demo is None:
+            raise AuthError("Demo account is unavailable.") from None
+        return demo
 
 
 def authenticate_user(

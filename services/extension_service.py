@@ -96,6 +96,7 @@ def update_support_request_status(
     resolution_note: str | None = None,
     assigned_worker_id: str | None = None,
     assigned_worker_name: str | None = None,
+    only_if_unassigned_or_owned_by: str | None = None,
     db_path: str | Path | None = None,
 ) -> bool:
     if status not in {"open", "assigned", "in_progress", "resolved", "closed"}:
@@ -110,9 +111,10 @@ def update_support_request_status(
                 assigned_worker_id = COALESCE(?, assigned_worker_id),
                 assigned_worker_name = COALESCE(?, assigned_worker_name),
                 updated_at = ?
-            WHERE id = ?
+            WHERE id = ? AND (? IS NULL OR assigned_worker_id IS NULL OR assigned_worker_id = ?)
             """,
-            (status, resolution_note, assigned_worker_id, assigned_worker_name, now, request_id),
+            (status, resolution_note, assigned_worker_id, assigned_worker_name, now, request_id,
+             only_if_unassigned_or_owned_by, only_if_unassigned_or_owned_by),
         )
     return cur.rowcount > 0
 

@@ -34,6 +34,7 @@ from services.rotation_service import (
 )
 from storage.farm_repository import FarmRepository
 
+DEMO_PAGE_IDS = ("overview", "climate", "rotation", "economics", "dashboard", "report")
 DEMO_FARM_NAME = "Demo Farm — Sheikhupura"
 _DEMO_COSTS = {
     CostCategory.SEED: Decimal("8000"),

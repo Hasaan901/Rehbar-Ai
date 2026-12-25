@@ -8,8 +8,10 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from pathlib import Path
 
-from services.auth import AuthUser
+from services.auth import AuthUser, is_demo_user
 from storage.nextgen_tables import NEXTGEN_ROLES, connect_nextgen
+
+STAFF_ASSIGNMENT_SOURCE = "local_admin"
 
 ROLE_LABELS = {
     "farmer": {"en": "Farmer", "ur": "کسان", "pa": "کسان"},
@@ -59,14 +61,14 @@ def get_effective_role(
     db_path: str | Path | None = None,
 ) -> str:
     """Return the user's authoritative Next-Gen role from SQLite."""
-    if user is None:
+    if user is None or not user.is_active or is_demo_user(user):
         return "farmer"
     if user.role == "admin":
         return "government_officer"
     with connect_nextgen(db_path) as conn:
         row = conn.execute(
-            "SELECT role FROM user_role_assignments WHERE user_id = ?",
-            (user.id,),
+            "SELECT role FROM user_role_assignments WHERE user_id = ? AND assigned_by = ?",
+            (user.id, STAFF_ASSIGNMENT_SOURCE),
         ).fetchone()
     if row and row["role"] in NEXTGEN_ROLES:
         return str(row["role"])
@@ -88,13 +90,22 @@ def assign_user_role(
     role: str,
     assigned_district: str | None = None,
     assigned_tehsil: str | None = None,
-    assigned_by: str | None = None,
+    assigned_by: str = STAFF_ASSIGNMENT_SOURCE,
     db_path: str | Path | None = None,
 ) -> str:
+    """Set an assignment from a trusted local operator workflow."""
+    if assigned_by != STAFF_ASSIGNMENT_SOURCE:
+        raise ValueError("Role assignments must use the local administrator workflow.")
     if role not in NEXTGEN_ROLES:
         raise ValueError(f"Unsupported role: {role}")
     now = _utc_now()
     with connect_nextgen(db_path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        user = conn.execute(
+            "SELECT id, username, display_name, role, is_active FROM users WHERE id = ?", (user_id,)
+        ).fetchone()
+        if not user or not user["is_active"] or is_demo_user(AuthUser(**dict(user))):
+            raise ValueError("Choose an active, non-demo account.")
         conn.execute(
             """
             INSERT INTO user_role_assignments(user_id, role, assigned_district, assigned_tehsil, assigned_by, updated_at)
@@ -127,9 +138,13 @@ def list_users_by_role(role: str, *, db_path: str | Path | None = None) -> list[
             SELECT u.id, u.username, u.display_name, a.role, a.assigned_district, a.assigned_tehsil
             FROM user_role_assignments a
             JOIN users u ON u.id = a.user_id
-            WHERE a.role = ? AND u.is_active = 1
+            WHERE a.role = ? AND a.assigned_by = ? AND u.is_active = 1
+              AND (u.role != 'admin' OR a.role = 'government_officer')
             ORDER BY u.display_name COLLATE NOCASE
             """,
-            (role,),
+            (role, STAFF_ASSIGNMENT_SOURCE),
         ).fetchall()
-    return [dict(r) for r in rows]
+    return [
+        dict(row) for row in rows
+        if not is_demo_user(AuthUser(row["id"], row["username"], row["display_name"]))
+    ]

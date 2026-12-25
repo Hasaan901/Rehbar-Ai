@@ -311,16 +311,19 @@ def test_default_landing_is_voice_copilot_and_govt_portal_renders(monkeypatch, t
 
     test = AppTest.from_file(str(Path(app.__file__)))
     # app_mode=None verifies the TRUE default landing experience.
-    provision_and_authenticate_apptest(test, db, app_mode=None)
+    user, _ = provision_and_authenticate_apptest(test, db, app_mode=None)
     test.run()
     assert not test.exception
     assert test.session_state["app_mode"] == "farmer_voice"
     rendered = "\n".join(m.value for m in test.markdown)
     assert "Rehbar Ai Voice-First Agentic Co-Pilot" in rendered
 
-    # Switch to UAE pilot pack & Govt / Co-op Command View
+    # Verify the UAE officer view after an authorized role grant.
+    from services.rbac import assign_user_role
+
+    assign_user_role(user_id=user.id, role="government_officer", db_path=db)
     test.session_state["active_region_id"] = "ae_uae"
-    test.session_state["app_mode"] = "govt_portal"
+    test.session_state["_pending_app_mode"] = "govt_portal"
     test.run()
     assert not test.exception
     rendered_govt = "\n".join(m.value for m in test.markdown)

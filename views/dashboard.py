@@ -155,7 +155,7 @@ def _render_domain(item: Mapping, language: str, copy: dict) -> None:
         _show_list(copy[field], item.get(field, ()))
 
 
-def render(language: str, *, owner_id: str | None = None) -> None:
+def render(language: str, *, owner_id: str | None = None, demo: bool = False) -> None:
     lang = canonical_language(language)
     copy = _COPY[lang]
     if is_rtl(language):
@@ -166,7 +166,7 @@ def render(language: str, *, owner_id: str | None = None) -> None:
     farm = snapshot["farm"]
     if farm is None:
         st.info(copy["no_farm"])
-        if st.button(copy["need_farm_profile"], key="dashboard_open_farm_profile"):
+        if not demo and st.button(copy["need_farm_profile"], key="dashboard_open_farm_profile"):
             st.session_state.pending_navigation_page = "farm_profile"
             st.session_state.page = "farm_profile"
             st.rerun()
@@ -192,6 +192,8 @@ def render(language: str, *, owner_id: str | None = None) -> None:
         st.markdown(f"**{copy['needs']}:** " + ", ".join(copy.get("need_" + key, key) for key in snapshot["needs"]))
         for module, label in (("farm_profile", "need_farm_profile"), ("climate", "need_climate"),
                               ("rotation", "need_rotation"), ("economics", "need_economics")):
+            if demo and module == "farm_profile":
+                continue
             if st.button(copy[label], key=f"dashboard_open_{module}"):
                 st.session_state.pending_navigation_page = module
                 st.session_state.page = module

@@ -16,17 +16,9 @@ from services.auth import (
     get_or_create_demo_user,
 )
 from services.demo_loader import load_full_demo_workspace
-from services.rbac import assign_user_role, get_effective_role
+from services.rbac import get_effective_role
 from ui.components import render_language_picker
 from ui.translations import canonical_language, is_rtl
-
-_ROLE_LABELS = {
-    "farmer": {"en": "Farmer", "ur": "کسان", "pa": "کسان"},
-    "extension_worker": {"en": "Extension worker", "ur": "زرعی کارکن", "pa": "زرعی ورکر"},
-    "government_officer": {"en": "Government officer", "ur": "سرکاری افسر", "pa": "سرکاری افسر"},
-}
-_DEMO_ROLE_LABEL = {"en": "Demo role", "ur": "ڈیمو کا کردار", "pa": "ڈیمو دا کردار"}
-
 
 _COPY = {
     "en": {
@@ -42,7 +34,6 @@ _COPY = {
         "stat_3_lbl": "Private per-account data",
         "form_heading": "Welcome back",
         "form_sub": "Sign in to your farm workspace.",
-        "role_heading": "Workspace role",
         "tab_login": "Sign in",
         "tab_register": "Create account",
         "username": "Username",
@@ -66,7 +57,7 @@ _COPY = {
         ),
         "terms_footer": "By continuing, you agree to the Rehbar Ai Terms & Conditions.",
         "demo_btn": "Explore demo",
-        "demo_note": "Try the workspace with sample data from a 3.5-acre farm in Sheikhupura.",
+        "demo_note": "Explore the planning tools with shared sample data from a 3.5-acre farm in Sheikhupura. Use your own account for private records.",
     },
     "ur": {
         "brand": "Rehbar Ai",
@@ -81,7 +72,6 @@ _COPY = {
         "stat_3_lbl": "صرف آپ کے اکاؤنٹ تک محدود",
         "form_heading": "خوش آمدید",
         "form_sub": "اپنے فارم ورک اسپیس میں داخل ہوں۔",
-        "role_heading": "ورک اسپیس کردار",
         "tab_login": "سائن ان",
         "tab_register": "نیا اکاؤنٹ",
         "username": "صارف نام",
@@ -105,7 +95,7 @@ _COPY = {
         ),
         "terms_footer": "آگے بڑھ کر آپ رہبر کی شرائط و ضوابط سے اتفاق کرتے ہیں۔",
         "demo_btn": "ڈیمو دیکھیں",
-        "demo_note": "شیخوپورہ کے 3.5 ایکڑ مثالی کھیت کا مکمل ڈیمو فوراً کھل جائے گا۔",
+        "demo_note": "شیخوپورہ کے 3.5 ایکڑ مثالی کھیت کے مشترکہ ڈیٹا سے منصوبہ بندی آزمائیں۔ نجی ریکارڈ کے لیے اپنا اکاؤنٹ استعمال کریں۔",
     },
     "pa": {
         "brand": "Rehbar Ai",
@@ -120,7 +110,6 @@ _COPY = {
         "stat_3_lbl": "صرف تہاڈے اکاؤنٹ واسطے",
         "form_heading": "جی آیاں نوں",
         "form_sub": "اپنے کھیت دے ورک اسپیس وچ آؤ۔",
-        "role_heading": "ورک اسپیس کردار",
         "tab_login": "سائن ان",
         "tab_register": "نواں اکاؤنٹ",
         "username": "یوزر نیم",
@@ -144,7 +133,7 @@ _COPY = {
         ),
         "terms_footer": "اگے ودھ کے تسیں رہبر دیاں شرائط نال متفق او۔",
         "demo_btn": "ڈیمو ویکھو",
-        "demo_note": "شیخوپورہ دے 3.5 ایکڑ مثالی کھیت دا مکمل ڈیمو فوراں کھل جائے گا۔",
+        "demo_note": "شیخوپورہ دے 3.5 ایکڑ مثالی کھیت دے سانجھے ڈیٹا نال پلاننگ آزماؤ۔ نجی ریکارڈ لئی اپنا اکاؤنٹ ورتو۔",
     },
 }
 
@@ -155,7 +144,6 @@ def auth_text(language: str, key: str) -> str:
 
 
 def _set_post_login_route(role: str, *, is_new_signup: bool = False) -> None:
-    st.session_state["effective_role"] = role
     st.session_state["page"] = "overview"
     if role == "government_officer":
         st.session_state["app_mode"] = "govt_portal"
@@ -166,10 +154,6 @@ def _set_post_login_route(role: str, *, is_new_signup: bool = False) -> None:
     else:
         st.session_state["app_mode"] = "farmer_platform"
         st.session_state["show_welcome_popup"] = True
-
-
-def _role_picker(label: str, lang: str, key: str) -> str:
-    return st.selectbox(label, tuple(_ROLE_LABELS), format_func=lambda role: _ROLE_LABELS[role][lang], key=key)
 
 
 def _render_sign_in(language: str) -> None:
@@ -188,9 +172,8 @@ def _render_sign_in(language: str) -> None:
                 st.rerun()
 
 
-def _render_registration(language: str, lang: str) -> None:
+def _render_registration(language: str) -> None:
     with st.form("kisan_register_form", clear_on_submit=False, border=False):
-        role = _role_picker(auth_text(language, "role_heading"), lang, "registration_role")
         username = st.text_input(auth_text(language, "username"), key="reg_username", max_chars=32)
         display_name = st.text_input(auth_text(language, "display_name"), key="reg_display_name", max_chars=80)
         password = st.text_input(auth_text(language, "password"), type="password", key="reg_password", max_chars=128)
@@ -204,20 +187,15 @@ def _render_registration(language: str, lang: str) -> None:
             except RegistrationError as exc:
                 st.error(str(exc))
                 return
-            assign_user_role(user_id=user.id, role=role, assigned_by="self_registration")
             clear_per_user_session_state(st.session_state)
             st.session_state["auth_session_token"] = create_session(user.id)
-            _set_post_login_route(role, is_new_signup=True)
+            _set_post_login_route("farmer", is_new_signup=True)
             st.rerun()
 
 
-def _render_demo(language: str, lang: str) -> None:
+def _render_demo(language: str) -> None:
     with st.container(key="landing_demo"):
-        with st.container(horizontal=True, vertical_alignment="center", gap="small"):
-            explore = st.button(auth_text(language, "demo_btn"), key="kisan_demo_login_btn", width="stretch")
-            with st.popover(_DEMO_ROLE_LABEL[lang]):
-                role = _role_picker(_DEMO_ROLE_LABEL[lang], lang, "demo_role")
-        if explore:
+        if st.button(auth_text(language, "demo_btn"), key="kisan_demo_login_btn", width="stretch"):
             try:
                 demo_user = get_or_create_demo_user()
             except AuthError as exc:
@@ -225,7 +203,8 @@ def _render_demo(language: str, lang: str) -> None:
             else:
                 clear_per_user_session_state(st.session_state)
                 st.session_state["auth_session_token"] = create_session(demo_user.id)
-                _set_post_login_route(role)
+                st.session_state["app_mode"] = "advanced_tabs"
+                st.session_state["page"] = "overview"
                 try:
                     load_full_demo_workspace(st.session_state, owner_id=demo_user.id)
                 except Exception:
@@ -257,13 +236,13 @@ def render_login(language: str) -> None:
                 with sign_in:
                     _render_sign_in(language)
                     if config.ALLOW_DEMO_LOGIN:
-                        _render_demo(language, lang)
+                        _render_demo(language)
                 with register:
-                    _render_registration(language, lang)
+                    _render_registration(language)
             else:
                 _render_sign_in(language)
                 if config.ALLOW_DEMO_LOGIN:
-                    _render_demo(language, lang)
+                    _render_demo(language)
                 st.caption(copy["reg_disabled"])
             st.caption(copy["terms_footer"])
             with st.expander(copy["terms_title"]):

@@ -55,7 +55,7 @@ def _status_card(label: str, healthy: bool, detail: str, language: str) -> str:
     )
 
 
-def render(language: str, *, owner_id: str | None = None) -> None:
+def render(language: str, *, owner_id: str | None = None, demo: bool = False) -> None:
     language_id = canonical_language(language)
     is_urdu = language_id == "ur"
     is_rtl = language_id in {"ur", "pa"}
@@ -160,6 +160,9 @@ def render(language: str, *, owner_id: str | None = None) -> None:
         *( (("voice", "nav_voice"),) if config.VOICE_ENABLED else () ),
         ("dashboard", "nav_dashboard"), ("report", "nav_report"),
     )
+    if demo:
+        from services.demo_loader import DEMO_PAGE_IDS
+        destinations = tuple(item for item in destinations if item[0] in DEMO_PAGE_IDS)
     st.subheader({
         "en": "Open a project area", "ur": "متعلقہ صفحہ کھولیں",
         "pa": "متعلقہ صفحہ کھولو",

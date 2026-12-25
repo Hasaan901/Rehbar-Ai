@@ -25,11 +25,19 @@ from services.extension_service import (
     submit_pest_report,
     update_support_request_status,
 )
+from services.auth import get_session_user
 from services.onboarding_service import get_onboarding_profile
+from services.rbac import get_effective_role, get_user_role_assignment
 from ui.translations import canonical_language
 
 
-def render(language: str, *, worker_user_id: str, worker_name: str, assigned_district: str | None = None) -> None:
+def render(language: str) -> None:
+    worker = get_session_user(st.session_state)
+    if worker is None or get_effective_role(worker) != "extension_worker":
+        return
+    worker_user_id, worker_name = worker.id, worker.display_name
+    assignment = get_user_role_assignment(worker_user_id) or {}
+    assigned_district = assignment.get("assigned_district")
     _ = canonical_language(language)
     st.markdown(
         f"""
@@ -45,7 +53,10 @@ def render(language: str, *, worker_user_id: str, worker_name: str, assigned_dis
     assignments = list_extension_assignments(worker_user_id=worker_user_id)
     support_reqs = list_support_requests(assigned_worker_id=worker_user_id)
     if assigned_district and not support_reqs:
-        support_reqs = list_support_requests(district_id=assigned_district)
+        support_reqs = [
+            request for request in list_support_requests(district_id=assigned_district)
+            if not request["assigned_worker_id"]
+        ]
     visits = list_field_visits(worker_user_id=worker_user_id)
 
     k1, k2, k3, k4 = st.columns(4)
@@ -106,9 +117,14 @@ def render(language: str, *, worker_user_id: str, worker_name: str, assigned_dis
                 new_st = c1.selectbox("Update Status", ["open", "assigned", "in_progress", "resolved", "closed"], index=["open", "assigned", "in_progress", "resolved", "closed"].index(r["status"]), key=f"ew_rs_{r['id']}")
                 note = c2.text_input("Resolution / Action Note", value=r.get("resolution_note") or "", key=f"ew_rn_{r['id']}")
                 if c3.button("Update", key=f"ew_ru_{r['id']}", type="primary", use_container_width=True):
-                    update_support_request_status(request_id=r["id"], status=new_st, resolution_note=note, assigned_worker_id=worker_user_id, assigned_worker_name=worker_name)
-                    st.success("Request updated.")
-                    st.rerun()
+                    updated = update_support_request_status(
+                        request_id=r["id"], status=new_st, resolution_note=note,
+                        assigned_worker_id=worker_user_id, assigned_worker_name=worker_name,
+                        only_if_unassigned_or_owned_by=worker_user_id,
+                    )
+                    if updated:
+                        st.rerun()
+                    st.warning("This request is no longer available in your queue.")
 
     with t_visit:
         with st.form("ew_visit_form", clear_on_submit=True):

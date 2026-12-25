@@ -13,7 +13,6 @@ if str(ROOT) not in sys.path:
 import config
 from services.auth import (
     AuthError,
-    RegistrationError,
     claim_legacy_profiles,
     create_user,
     list_legacy_unowned_profiles,
@@ -21,7 +20,9 @@ from services.auth import (
     reset_user_password,
     set_user_active,
 )
+from services.rbac import assign_user_role, get_effective_role, get_user_role_assignment
 from storage.database import initialize_database
+from storage.nextgen_tables import NEXTGEN_ROLES
 
 
 def main() -> int:
@@ -35,6 +36,11 @@ def main() -> int:
     p_create.add_argument("--role", choices=("farmer", "admin"), default="farmer")
 
     sub.add_parser("list-users", help="List provisioned accounts (never displays password hashes).")
+
+    p_role = sub.add_parser("assign-role", help="Verify and set an existing active account's workspace role.")
+    p_role.add_argument("username")
+    p_role.add_argument("role", choices=NEXTGEN_ROLES)
+    p_role.add_argument("--district", choices=tuple(config.PILOT_DISTRICTS))
 
     p_disable = sub.add_parser("disable-user", help="Disable a user and revoke active sessions.")
     p_disable.add_argument("username")
@@ -70,7 +76,26 @@ def main() -> int:
                 print("No users provisioned.")
                 return 0
             for u in users:
-                print(f"{u.username}\trole={u.role}\tactive={u.is_active}\tid={u.id}\tname={u.display_name}")
+                assignment = get_user_role_assignment(u.id, db_path=args.db) or {}
+                effective = get_effective_role(u, db_path=args.db)
+                print(f"{u.username}\trole={u.role}\tworkspace={effective}\t"
+                      f"stored_assignment={assignment.get('role', '-')}\t"
+                      f"assignment_source={assignment.get('assigned_by') or '-'}\t"
+                      f"active={u.is_active}\tid={u.id}\tname={u.display_name}")
+            return 0
+        if args.command == "assign-role":
+            user = next(
+                (u for u in list_users(path=args.db) if u.username.casefold() == args.username.strip().casefold()),
+                None,
+            )
+            if user is None:
+                raise AuthError("User not found.")
+            if user.role == "admin":
+                raise AuthError("Base administrators retain officer access. Disable the account to remove access.")
+            assign_user_role(
+                user_id=user.id, role=args.role, assigned_district=args.district, db_path=args.db,
+            )
+            print(f"Workspace role for '{user.username}' set to {args.role}.")
             return 0
         if args.command == "disable-user":
             ok = set_user_active(args.username, False, path=args.db)
@@ -101,7 +126,7 @@ def main() -> int:
             count = claim_legacy_profiles(args.username, args.profile_id, path=args.db)
             print(f"Assigned {count} legacy farm profile(s) to '{args.username}'.")
             return 0
-    except (AuthError, RegistrationError) as exc:
+    except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     return 1

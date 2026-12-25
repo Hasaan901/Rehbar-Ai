@@ -148,7 +148,19 @@ def auth_text(language: str, key: str) -> str:
     return _COPY.get(lang, _COPY["en"])[key]
 
 
+def _set_post_login_route(role: str) -> None:
+    st.session_state["effective_role"] = role
+    st.session_state["page"] = "overview"
+    if role == "government_officer":
+        st.session_state["app_mode"] = "govt_portal"
+    elif role == "extension_worker":
+        st.session_state["app_mode"] = "extension_portal"
+    else:
+        st.session_state["app_mode"] = "farmer_platform"
+
+
 def render_login(language: str) -> None:
+    lang_code = canonical_language(language)
     rtl = is_rtl(language)
     direction = "rtl" if rtl else "ltr"
     align = "right" if rtl else "left"
@@ -228,15 +240,20 @@ def render_login(language: str) -> None:
         }}
         .form-header {{
             direction: {direction}; text-align: {align}; {font_css}
-            margin: 1.4rem 0 0.9rem;
+            margin: 1.35rem 0 0.85rem;
         }}
         .form-header h2 {{
             color: #143E30 !important; font-size: 1.55rem !important;
             margin: 0 0 0.25rem !important; letter-spacing: {"0" if rtl else "-0.025em"};
         }}
         .form-header p {{ color: #5B6B62; font-size: 0.9rem; margin: 0; }}
+        .role-label {{
+            font-size: 0.74rem; font-weight: 600; color: #4B5D52;
+            margin: 0.2rem 0 0.35rem; direction: {direction}; text-align: {align}; {font_css}
+        }}
         [data-testid="stForm"] {{
-            background: transparent; border: 0; padding: 0.2rem 0 0; box-shadow: none;
+            background: transparent; border: 0; padding: 0.25rem 0 0;
+            margin-bottom: 0.85rem !important; box-shadow: none;
         }}
         [data-testid="stForm"] [data-baseweb="input"] {{
             border: 1px solid #C8D3C6 !important; border-radius: 8px !important;
@@ -245,8 +262,26 @@ def render_login(language: str) -> None:
         [data-testid="stForm"] [data-baseweb="input"]:focus-within {{
             border-color: #143E30 !important; box-shadow: 0 0 0 2px rgba(20,62,48,0.12) !important;
         }}
+        /* Ensure Continue and Judge Demo buttons never clip or overlap */
+        [data-testid="stMain"] button[data-testid="stBaseButton-primary"],
+        [data-testid="stMain"] button[data-testid="stBaseButton-secondary"],
+        [data-testid="stFormSubmitButton"] button {{
+            height: auto !important;
+            min-height: 2.55rem !important;
+            padding: 0.55rem 1rem !important;
+            line-height: 1.3 !important;
+            overflow: visible !important;
+            margin: 0.15rem 0 !important;
+        }}
+        .demo-sep {{
+            display: flex; align-items: center; gap: 0.75rem;
+            margin: 0.85rem 0 0.65rem; color: #6E7E74; font-size: 0.74rem;
+        }}
+        .demo-sep::before, .demo-sep::after {{
+            content: ""; flex: 1; height: 1px; background: #DCE4D8;
+        }}
         .login-terms {{
-            font-size: 0.78rem; color: #65736A; margin-top: 0.7rem;
+            font-size: 0.78rem; color: #65736A; margin-top: 0.75rem;
             direction: {direction}; text-align: {align}; {font_css}
         }}
         {"[data-testid='stMain'] label,[data-testid='stMain'] [data-testid='stAlert'],[data-testid='stMain'] [data-testid='stMarkdownContainer']{direction:rtl;text-align:right;}" if rtl else ""}
@@ -283,7 +318,7 @@ def render_login(language: str) -> None:
 
     with right:
         st.markdown("<div style='height:0.6rem'></div>", unsafe_allow_html=True)
-        lc1, lc2, lc3 = st.columns(3)
+        lc1, lc2, lc3 = st.columns(3, gap="small")
         for col, opt in zip((lc1, lc2, lc3), ("English", "اردو", "پنجابی")):
             if col.button(
                 opt,
@@ -304,68 +339,8 @@ def render_login(language: str) -> None:
             unsafe_allow_html=True,
         )
 
-        # Role entry cards (Farmer / Government Officer / Agricultural Extension Worker)
-        if "landing_selected_role" not in st.session_state:
-            st.session_state["landing_selected_role"] = "farmer"
-        _role_meta = [
-            (
-                "farmer",
-                "🌾",
-                {"en": "Farmer", "ur": "کسان", "pa": "کسان"}.get(canonical_language(language), "Farmer"),
-                {"en": "Onboarding, farm tools & AI advisor.", "ur": "رہنمائی، کھیت ٹولز اور اے آئی مشیر۔", "pa": "رہنمائی، کھیت ٹولز تے اے آئی مشیر۔"}.get(canonical_language(language), ""),
-            ),
-            (
-                "government_officer",
-                "🏛️",
-                {"en": "Govt Officer", "ur": "سرکاری آفیسر", "pa": "سرکاری افسر"}.get(canonical_language(language), "Govt Officer"),
-                {"en": "Regional data, maps & relief.", "ur": "علاقائی ڈیٹا، نقشے اور امداد۔", "pa": "علاقائی ڈیٹا، نقشے تے امداد۔"}.get(canonical_language(language), ""),
-            ),
-            (
-                "extension_worker",
-                "🧑‍🌾",
-                {"en": "Extension Worker", "ur": "توسیعی کارکن", "pa": "توسیعی کارکن"}.get(canonical_language(language), "Extension Worker"),
-                {"en": "Assigned farmers & field visits.", "ur": "مقررہ کسان اور کھیت دورے۔", "pa": "مقررہ کسان تے کھیت دورے۔"}.get(canonical_language(language), ""),
-            ),
-        ]
-        # Render cards in one row and buttons in a separate row so every button
-        # stays locked on the exact same horizontal baseline across all viewports.
-        card_cols = st.columns(3, gap="small")
-        for col, (r_key, r_icon, r_title, r_desc) in zip(card_cols, _role_meta):
-            is_sel = st.session_state["landing_selected_role"] == r_key
-            active_cls = " active" if is_sel else ""
-            col.markdown(
-                f'<div class="rh-role-card{active_cls}" dir="{"rtl" if rtl else "ltr"}">'
-                f'<div class="rh-role-icon">{r_icon}</div>'
-                f'<div class="rh-role-title">{escape(r_title)}</div>'
-                f'<p class="rh-role-desc">{escape(r_desc)}</p>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
-        btn_cols = st.columns(3, gap="small")
-        for col, (r_key, _r_icon, _r_title, _r_desc) in zip(btn_cols, _role_meta):
-            is_sel = st.session_state["landing_selected_role"] == r_key
-            btn_lbl = (
-                {"en": "✓ Selected", "ur": "✓ منتخب", "pa": "✓ چنیا گیا"}[canonical_language(language)]
-                if is_sel
-                else {"en": "Select", "ur": "منتخب کریں", "pa": "چنو"}[canonical_language(language)]
-            )
-            if col.button(
-                btn_lbl,
-                key=f"landing_role_btn_{r_key}",
-                type="primary" if is_sel else "secondary",
-                use_container_width=True,
-            ):
-                st.session_state["landing_selected_role"] = r_key
-                st.rerun()
-
+        # Default to farmer on login; role switcher remains available in sidebar after sign-in.
         selected_role = st.session_state.get("landing_selected_role", "farmer")
-        st.caption(
-            {
-                "en": f"Entering as: {localized_role_label(selected_role, 'en')}. Existing accounts always keep their assigned permissions.",
-                "ur": f"داخلہ بحیثیت: {localized_role_label(selected_role, 'ur')}۔ موجودہ اکاؤنٹس اپنی اصل اجازت برقرار رکھتے ہیں۔",
-                "pa": f"داخلہ بطور: {localized_role_label(selected_role, 'pa')}۔ پرانے اکاؤنٹس دی اجازت اصل ای رہندی اے۔",
-            }[canonical_language(language)]
-        )
 
         if config.ALLOW_SELF_REGISTRATION:
             login_tab, reg_tab = st.tabs([auth_text(language, "tab_login"), auth_text(language, "tab_register")])
@@ -386,17 +361,13 @@ def render_login(language: str) -> None:
                 else:
                     clear_per_user_session_state(st.session_state)
                     st.session_state["auth_session_token"] = create_session(user.id)
-                    eff_role = get_effective_role(user)
-                    st.session_state["effective_role"] = eff_role
-                    st.session_state["page"] = "overview"
-                    if eff_role == "government_officer":
-                        st.session_state["app_mode"] = "govt_portal"
-                    elif eff_role == "extension_worker":
-                        st.session_state["app_mode"] = "extension_portal"
-                    else:
-                        st.session_state["app_mode"] = "farmer_platform"
+                    _set_post_login_route(get_effective_role(user))
                     st.rerun()
             if config.ALLOW_DEMO_LOGIN:
+                st.markdown(
+                    f'<div class="demo-sep">{"یا فوری ڈیمو" if lang_code == "ur" else ("یا فوراں ڈیمو" if lang_code == "pa" else "or try instant demo")}</div>',
+                    unsafe_allow_html=True,
+                )
                 if st.button(auth_text(language, "demo_btn"), key="kisan_demo_login_btn", use_container_width=True):
                     try:
                         demo_user = get_or_create_demo_user()
@@ -405,14 +376,7 @@ def render_login(language: str) -> None:
                     else:
                         clear_per_user_session_state(st.session_state)
                         st.session_state["auth_session_token"] = create_session(demo_user.id)
-                        st.session_state["page"] = "overview"
-                        st.session_state["effective_role"] = selected_role
-                        if selected_role == "government_officer":
-                            st.session_state["app_mode"] = "govt_portal"
-                        elif selected_role == "extension_worker":
-                            st.session_state["app_mode"] = "extension_portal"
-                        else:
-                            st.session_state["app_mode"] = "farmer_platform"
+                        _set_post_login_route(selected_role)
                         try:
                             load_full_demo_workspace(st.session_state, owner_id=demo_user.id)
                         except Exception:
@@ -440,14 +404,7 @@ def render_login(language: str) -> None:
                             assign_user_role(user_id=user.id, role=selected_role, assigned_by="self_registration")
                             clear_per_user_session_state(st.session_state)
                             st.session_state["auth_session_token"] = create_session(user.id)
-                            st.session_state["effective_role"] = selected_role
-                            st.session_state["page"] = "overview"
-                            if selected_role == "government_officer":
-                                st.session_state["app_mode"] = "govt_portal"
-                            elif selected_role == "extension_worker":
-                                st.session_state["app_mode"] = "extension_portal"
-                            else:
-                                st.session_state["app_mode"] = "farmer_platform"
+                            _set_post_login_route(selected_role)
                             st.success(auth_text(language, "reg_success"))
                             st.rerun()
         else:

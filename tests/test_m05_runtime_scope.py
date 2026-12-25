@@ -71,12 +71,17 @@ def test_m05_runtime_scope_against_m04():
         "views/extension_portal.py", "views/regional_maps.py",
         # Shared editorial UI component helpers (escaped page_header, status_pill, editorial_banner).
         "ui/components.py",
+        # Free cloud + local speech foundation (Groq Whisper + edge-tts).
+        "services/voice/cloud_speech.py",
+        # Step 1 Welcome Assistant (tour_guide).
+        "views/tour_guide.py",
     }
     files = set(ROOT / name for name in ROOT_FILES)
     for prefix in PREFIXES:
         files.update(path for path in (ROOT / prefix).rglob("*") if path.is_file()
                      and "__pycache__" not in path.parts
                      and path.suffix not in {".pyc", ".pyo"}
+                     and path.relative_to(ROOT).as_posix() != ".streamlit/secrets.toml"
                      and not (prefix == "data" and
                               path.relative_to(ROOT).parts[1] in {"cache", "runtime"}
                               and path.name != ".gitkeep"))

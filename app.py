@@ -9,7 +9,7 @@ from services.regions import get_default_region_id, get_region_pack, list_region
 from storage.database import InvalidDatabaseSchema, UnsupportedSchemaVersion, initialize_database
 from ui.layout import apply_styles,configure_page
 from ui.translations import canonical_language, is_rtl, t
-from views import assistant, auth, call_session, climate, copilot_home, dashboard, economics, extension_portal, farm_profile, farmer_platform, govt_portal, onboarding, overview, placeholders, report, rotation, season_planner, voice_assistant
+from views import assistant, auth, call_session, climate, copilot_home, dashboard, economics, extension_portal, farm_profile, farmer_platform, govt_portal, onboarding, overview, placeholders, report, rotation, season_planner, tour_guide, voice_assistant
 logging.basicConfig(level=logging.INFO,format="%(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("kisan_ai")
 PAGE_IDS = ("overview", "season_planner", "call_session", "farm_profile", "climate", "rotation", "economics", "assistant", "voice", "dashboard", "report")
@@ -105,6 +105,9 @@ def main() -> None:
             )
             if "app_mode" not in st.session_state:
                 st.session_state.app_mode = "farmer_voice"
+            _pending_app_mode = st.session_state.pop("_pending_app_mode", None)
+            if _pending_app_mode:
+                st.session_state.app_mode = _pending_app_mode
             _role_heading = {
                 "en": "Workspace View",
                 "ur": "ورک اسپیس کا انتخاب",
@@ -116,6 +119,11 @@ def main() -> None:
                     "ur": "کسان ڈیش بورڈ (14 ماڈیول)",
                     "pa": "کسان ڈیش بورڈ (14 ماڈیول)",
                 }.get(_lang_code, "Farmer Dashboard (14 Modules)"),
+                "welcome_assistant": {
+                    "en": "Welcome Assistant",
+                    "ur": "خوش آمدید معاون",
+                    "pa": "جی آیاں نوں معاون",
+                }.get(_lang_code, "Welcome Assistant"),
                 "onboarding": {
                     "en": "Guided Farmer Onboarding",
                     "ur": "کسان پروفائل رہنمائی",
@@ -144,13 +152,13 @@ def main() -> None:
             }
             _eff_role = st.session_state.get("effective_role") or get_effective_role(current_user)
             if config.ALLOW_DEMO_LOGIN:
-                _available_modes = ("farmer_platform", "onboarding", "farmer_voice", "govt_portal", "extension_portal", "advanced_tabs")
+                _available_modes = ("welcome_assistant", "farmer_platform", "onboarding", "farmer_voice", "govt_portal", "extension_portal", "advanced_tabs")
             elif _eff_role == "government_officer":
                 _available_modes = ("govt_portal",)
             elif _eff_role == "extension_worker":
                 _available_modes = ("extension_portal",)
             else:
-                _available_modes = ("farmer_platform", "onboarding", "farmer_voice", "advanced_tabs")
+                _available_modes = ("welcome_assistant", "farmer_platform", "onboarding", "farmer_voice", "advanced_tabs")
             if st.session_state.app_mode not in _available_modes:
                 st.session_state.app_mode = _available_modes[0]
             st.radio(
@@ -217,6 +225,9 @@ def main() -> None:
     st.session_state["_active_owner_id"] = owner_id
     active_region = st.session_state.get("active_region_id", get_default_region_id())
     active_mode = st.session_state.get("app_mode", "farmer_voice")
+    if active_mode == "welcome_assistant":
+        tour_guide.render(st.session_state.language, user_display_name=current_user.display_name)
+        return
     if active_mode == "onboarding":
         onboarding.render(st.session_state.language, owner_id=owner_id, on_complete_mode="farmer_platform")
         return

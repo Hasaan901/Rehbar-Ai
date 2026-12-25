@@ -215,13 +215,15 @@ def auth_text(language: str, key: str) -> str:
     return _COPY.get(lang, _COPY["en"])[key]
 
 
-def _set_post_login_route(role: str) -> None:
+def _set_post_login_route(role: str, *, is_new_signup: bool = False) -> None:
     st.session_state["effective_role"] = role
     st.session_state["page"] = "overview"
     if role == "government_officer":
         st.session_state["app_mode"] = "govt_portal"
     elif role == "extension_worker":
         st.session_state["app_mode"] = "extension_portal"
+    elif is_new_signup:
+        st.session_state["app_mode"] = "welcome_assistant"
     else:
         st.session_state["app_mode"] = "farmer_platform"
 
@@ -742,7 +744,7 @@ def render_login(language: str) -> None:
                             assign_user_role(user_id=user.id, role=selected_role, assigned_by="self_registration")
                             clear_per_user_session_state(st.session_state)
                             st.session_state["auth_session_token"] = create_session(user.id)
-                            _set_post_login_route(selected_role)
+                            _set_post_login_route(selected_role, is_new_signup=True)
                             st.success(auth_text(language, "reg_success"))
                             st.rerun()
         else:

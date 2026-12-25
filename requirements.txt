@@ -5,3 +5,4 @@ plotly==6.5.0
 playwright==1.66.0
 PyYAML==6.0.2
 pytest==9.0.2
+edge-tts==7.4.2

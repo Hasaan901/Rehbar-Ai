@@ -226,6 +226,7 @@ def _set_post_login_route(role: str, *, is_new_signup: bool = False) -> None:
         st.session_state["app_mode"] = "welcome_assistant"
     else:
         st.session_state["app_mode"] = "farmer_platform"
+        st.session_state["show_welcome_popup"] = True
 
 
 def render_login(language: str) -> None:

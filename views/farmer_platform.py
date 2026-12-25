@@ -30,7 +30,7 @@ from services.onboarding_service import (
 from services.regions import get_region_pack
 from services.schemes_service import list_schemes_for_farmer, save_scheme_bookmark
 from ui.translations import canonical_language
-from views import central_assistant, climate, economics, farm_profile, report, rotation, season_planner
+from views import central_assistant, climate, economics, farm_profile, report, rotation, season_planner, tour_guide
 
 FARMER_MODULES = (
     ("farm_overview", "1. Farm Overview"),
@@ -77,6 +77,10 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
     if pending_mod in dict(FARMER_MODULES):
         st.session_state["farmer_module"] = pending_mod
         st.session_state["farmer_module_select"] = pending_mod
+
+    # Welcome Assistant modal popup on first entry (login / Judge Demo)
+    if st.session_state.pop("show_welcome_popup", False) and not st.session_state.get("welcome_completed"):
+        tour_guide.open_welcome_popup(language, user_display_name=profile.get("full_name") or user_display_name)
 
     # Top workspace toolbar: Module selector + Voice Assistant CTA + Profile Readiness
     module = st.session_state["farmer_module"]

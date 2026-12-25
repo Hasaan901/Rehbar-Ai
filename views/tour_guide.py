@@ -209,3 +209,54 @@ def render(language: str, *, user_display_name: str = "") -> None:
 
     if st.button(c["skip_btn"], key="tg_skip_btn", use_container_width=False):
         _go("farmer_platform")
+
+
+@st.dialog("Rehbar AI Assistant", width="large")
+def open_welcome_popup(language: str, *, user_display_name: str = "") -> None:
+    """Modal popup welcome assistant triggered on first dashboard entry."""
+    lang_code = canonical_language(language)
+    rtl = is_rtl(language)
+    c = _COPY.get(lang_code, _COPY["en"])
+    direction = "rtl" if rtl else "ltr"
+    name_part = f" {escape(user_display_name)}" if user_display_name else ""
+
+    st.markdown(
+        f'<div style="direction:{direction};text-align:{"right" if rtl else "left"};">'
+        f'<div class="rh-banner-kicker">{escape(c["kicker"])}</div>'
+        f'<h2 style="margin:0.15rem 0 0.3rem;color:#143E30;">{escape(c["title"])}{name_part}</h2>'
+        f'<p style="font-size:1.08rem;font-weight:600;color:#1B2821;margin:0 0 0.3rem;">{escape(c["question"])}</p>'
+        f'<p style="font-size:0.88rem;color:#5A6B61;margin:0 0 0.7rem;">{escape(c["sub"])}</p>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    l1, l2, l3 = st.columns(3, gap="small")
+    for col, opt in zip((l1, l2, l3), ("English", "اردو", "پنجابی")):
+        if col.button(
+            opt,
+            key=f"tg_pop_lang_{opt}",
+            type="primary" if st.session_state.get("language") == opt else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["pending_language"] = opt
+            st.session_state["show_welcome_popup"] = True
+            st.rerun()
+
+    spoken = f"{c['title']} {user_display_name}. {c['question']}" if user_display_name else f"{c['title']} {c['question']}"
+    tts_res = synthesize_speech_edge(spoken, lang_code)
+    if tts_res.status == "ok" and tts_res.audio_bytes:
+        st.audio(tts_res.audio_bytes, format=tts_res.mime_type, autoplay=True)
+        if tts_res.warning:
+            st.caption(f"ℹ️ {tts_res.warning}")
+
+    b1, b2, b3 = st.columns(3, gap="small")
+    if b1.button(f"📝 {c['opt_details']}", key="tg_pop_details", type="primary", use_container_width=True):
+        st.session_state.pop("show_welcome_popup", None)
+        _go("onboarding")
+    if b2.button(f"🎙️ {c['opt_ask']}", key="tg_pop_ask", use_container_width=True):
+        st.session_state.pop("show_welcome_popup", None)
+        _go("ai_advisor")
+    if b3.button(f"🏡 {c['opt_dashboard']}", key="tg_pop_dash", use_container_width=True):
+        st.session_state.pop("show_welcome_popup", None)
+        st.session_state["welcome_completed"] = True
+        st.rerun()

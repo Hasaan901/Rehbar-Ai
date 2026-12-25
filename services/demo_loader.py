@@ -210,10 +210,74 @@ def load_full_demo_workspace(
         "budget_source": "farm_profile",
         "fingerprint": econ_fp,
     }
+    try:
+        extension_seeded = seed_demo_extension_data(owner_id=owner_id)
+    except Exception:
+        extension_seeded = {"alerts": 0, "tickets": 0, "demands": 0}
     return {
         "farm_id": profile.id,
         "farm_name": profile.farm_name,
         "climate_available": bool(climate.get("available")),
         "rotation_status": rotation.get("ranking_status"),
         "economics_status": econ_result.get("status"),
+        "extension_seeded": extension_seeded,
     }
+
+
+def seed_demo_extension_data(
+    *,
+    owner_id: str,
+    region_id: str = "pk_punjab",
+    district_id: str = "sheikhupura",
+) -> dict[str, int]:
+    """Idempotently seed sample alert, demand, and scrubbed ticket for live demo views."""
+    from services.alert_engine import list_owner_alerts, trigger_outbound_alert
+    from services.govt_bridge import (
+        list_anonymized_tickets,
+        get_district_demand_summary,
+        submit_crisis_ticket,
+        submit_demand_signal,
+    )
+
+    seeded = {"alerts": 0, "tickets": 0, "demands": 0}
+    if not list_owner_alerts(owner_id=owner_id, limit=1):
+        created = trigger_outbound_alert(
+            owner_id=owner_id,
+            region_id=region_id,
+            district_id=district_id,
+            forecast_max_temp_c=44.0,
+            forecast_rain_24h_mm=0.0,
+        )
+        if created:
+            seeded["alerts"] = 1
+
+    if not get_district_demand_summary(region_id=region_id):
+        submit_demand_signal(
+            owner_id=owner_id,
+            region_id=region_id,
+            district_id=district_id,
+            crop_id="wheat",
+            urea_bags_needed=7.0,
+            dap_bags_needed=3.5,
+            legume_interest=True,
+            stress_flag="amber",
+        )
+        seeded["demands"] = 1
+
+    if not list_anonymized_tickets(region_id=region_id):
+        submit_crisis_ticket(
+            owner_id=owner_id,
+            region_id=region_id,
+            district_id=district_id,
+            crisis_type="heatwave",
+            description=(
+                "Demo report: High heat stress near canal fields affecting wheat grain filling. "
+                "Call 0300-1234567 at 31.7167, 73.9850."
+            ),
+            severity="high",
+            strip_names=("Judge Demo",),
+            forecast_temp_c=44.0,
+        )
+        seeded["tickets"] = 1
+
+    return seeded

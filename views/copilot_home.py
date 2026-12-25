@@ -186,6 +186,63 @@ def render(language: str, owner_id: str, region_id: str, strip_names: tuple[str,
                 unsafe_allow_html=True,
             )
 
+        # Complete All-in-One Final Recommendation & Next Steps
+        crop_label = str(pack.crop_reference_rates[crop_id].get("name", crop_id))
+        dist_label = pack.district_name(district_id, lang)
+        heat_c = pack.thresholds.get("heatwave_c", 42)
+        flood_mm = pack.thresholds.get("flood_rain_mm_24h", 65)
+        legume_name = report.green_impact.recommended_legume.replace("_", " ").title() if report.green_impact else "Legume"
+        urea_saved = f"{report.green_impact.estimated_urea_saved_bags:g}" if report.green_impact else "0"
+        diesel_saved = f"{report.green_impact.estimated_diesel_saved_liters:g}" if report.green_impact else "0"
+        irrig_saved = report.green_impact.estimated_irrigation_events_saved if report.green_impact else 0
+
+        rec_title = {
+            "en": "Complete Recommendation & Next Steps (All-in-One Advice)",
+            "ur": "مکمل سفارش اور اگلے اقدامات (ایک ہی جگہ تمام رہنمائی)",
+            "pa": "مکمل مشورہ تے اگلے قدم (اکو تھاں ساری رہنمائی)",
+        }[lang]
+        rec_items = {
+            "en": [
+                f"Crop & Soil: Plan {acreage:g} {pack.area_unit} of {crop_label} in {dist_label}. Rotate with {legume_name} next cycle to cut urea by ~{urea_saved} bags.",
+                f"Money & Safety: Estimated gross revenue is {settlement.gross_revenue:,.0f} {pack.currency} and net profit is {settlement.farmer_net_income:,.0f} {pack.currency}. Always compare dealer/mandi quotes against official reference rates before paying.",
+                f"Weather & Water: Watch for heatwave ≥ {heat_c:.0f}°C or heavy rain ≥ {flood_mm:.0f} mm/24h. Saving {irrig_saved} irrigation event(s) and ~{diesel_saved} L diesel helps protect both soil and cash.",
+                f"Support & Backup: If weather danger hits, open Tab 2 (Weather Alert) and press 2 to send a privacy-scrubbed request to {pack.localized_agency(lang)} — no personal phone, CNIC, or GPS is ever shared.",
+            ],
+            "ur": [
+                f"فصل اور مٹی: {dist_label} میں {acreage:g} {pack.area_unit} پر {crop_label} کا منصوبہ رکھیں۔ اگلی باری {legume_name} لگانے سے تقریباً {urea_saved} بوری یوریا کی بچت ہو سکتی ہے۔",
+                f"بجٹ اور حفاظت: متوقع کل آمدن {settlement.gross_revenue:,.0f} {pack.currency} اور خالص منافع {settlement.farmer_net_income:,.0f} {pack.currency} ہے۔ خریداری یا فروخت سے پہلے سرکاری حوالہ نرخ ضرور ملائیں۔",
+                f"موسم اور پانی: {heat_c:.0f}°C سے زیادہ گرمی یا {flood_mm:.0f} ملی میٹر بارش پر نظر رکھیں۔ تقریباً {diesel_saved} لیٹر ڈیزل اور {irrig_saved} آبپاشی کی بچت ممکن ہے۔",
+                f"مدد اور ایمرجنسی: خطرے کی صورت میں ٹیب 2 کھولیں اور بٹن 2 دبائیں تاکہ {pack.localized_agency(lang)} کو پرائیویسی محفوظ شکایت بھیجی جا سکے۔",
+            ],
+            "pa": [
+                f"فصل تے مٹی: {dist_label} وچ {acreage:g} {pack.area_unit} تے {crop_label} دا پلان رکھو۔ اگلی واری {legume_name} لان نال تقریباً {urea_saved} بوری یوریا دی بچت ہو سکدی اے۔",
+                f"بجٹ تے بچاؤ: متوقع آمدن {settlement.gross_revenue:,.0f} {pack.currency} تے خالص منافع {settlement.farmer_net_income:,.0f} {pack.currency} اے۔ لین دین توں پہلے سرکاری حوالہ ریٹ ضرور ملاؤ۔",
+                f"موسم تے پانی: {heat_c:.0f}°C توں ودھ گرمی یا {flood_mm:.0f} ملی میٹر مینہ تے نظر رکھو۔ تقریباً {diesel_saved} لیٹر ڈیزل تے {irrig_saved} پانی دی بچت ممکن اے۔",
+                f"مدد تے ایمرجنسی: خطرے ویلے ٹیب 2 کھولو تے بٹن 2 دباؤ تاکہ {pack.localized_agency(lang)} نوں پرائیویسی محفوظ شکایت گھلی جا سکے۔",
+            ],
+        }[lang]
+        rec_note = {
+            "en": "Based on verified climate & reference data in Rehbar Ai. Confirm local field conditions before major spending.",
+            "ur": "یہ مشورہ مستند موسمی اور حوالہ ڈیٹا پر مبنی ہے۔ بڑے اخراجات سے پہلے مقامی کھیت کی حالت ضرور چیک کریں۔",
+            "pa": "ایہہ مشورہ پکے موسمی تے حوالہ ڈیٹا تے مبنی اے۔ وڈے خرچے توں پہلے اپنے کھیت دی حالت ضرور ویکھو۔",
+        }[lang]
+
+        items_html = "".join(f"<li style='margin-bottom:6px;'>{line}</li>" for line in rec_items)
+        st.markdown(
+            f"""
+            <div style="background:#f4f8f5;border:1px solid #b7c9be;border-left:5px solid #163A2E;
+                        padding:14px 18px;border-radius:10px;margin:12px 0;direction:{'rtl' if rtl else 'ltr'};">
+              <div style="font-size:15px;font-weight:700;color:#163A2E;margin-bottom:8px;">📋 {rec_title}</div>
+              <ul style="margin:0;padding-{'right' if rtl else 'left'}:18px;color:#1D2A23;font-size:13.5px;line-height:1.55;">
+                {items_html}
+              </ul>
+              <div style="font-size:11.5px;color:#5B6B62;margin-top:8px;">{rec_note}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        _speak_controls(" ".join(rec_items), lang, "final_recommendation")
+
         # Human Oversight Gate: Confirm before locking / sharing anonymized demand
         st.markdown("##### Human Oversight Gate — Confirm Plan & Optional Anonymized Demand")
         opt_in_share = st.checkbox(

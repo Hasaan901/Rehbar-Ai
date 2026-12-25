@@ -20,7 +20,7 @@ def test_public_entry_and_farmer_companion_at_320px(page, application):
     expect(page.locator("html")).to_have_attribute("lang", "pa-Arab")
     picker.get_by_text("English", exact=True).click()
     expect(page.locator("html")).to_have_attribute("lang", "en")
-    screenshot(page, SCREENSHOTS_DIR, "workspace_ui_landing_320.png")
+    screenshot(page, SCREENSHOTS_DIR, "workspace_ui_landing_320.png", full_page=False)
 
     page.get_by_role("button", name="Explore demo").click()
     welcome = page.get_by_role("dialog")
@@ -43,7 +43,7 @@ def test_public_entry_and_farmer_companion_at_320px(page, application):
     bounds = dialog.bounding_box()
     assert bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= 320
     assert bounds["y"] >= 0 and bounds["y"] + bounds["height"] <= 720
-    screenshot(page, SCREENSHOTS_DIR, "workspace_ui_voice_320.png")
+    screenshot(page, SCREENSHOTS_DIR, "workspace_ui_voice_320.png", full_page=False)
 
     page.keyboard.press("Escape")
     expect(dialog).to_have_count(0)

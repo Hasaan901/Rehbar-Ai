@@ -19,6 +19,7 @@ from services.auth import (
     get_or_create_demo_user,
 )
 from services.demo_loader import load_full_demo_workspace
+from services.rbac import assign_user_role, get_effective_role, localized_role_label
 from ui.translations import canonical_language, is_rtl
 
 _HERO_PATH = Path(__file__).resolve().parents[1] / "assets" / "login_hero.jpg"
@@ -303,6 +304,59 @@ def render_login(language: str) -> None:
             unsafe_allow_html=True,
         )
 
+        # Role entry cards (Farmer / Government Officer / Agricultural Extension Worker)
+        if "landing_selected_role" not in st.session_state:
+            st.session_state["landing_selected_role"] = "farmer"
+        _role_meta = [
+            (
+                "farmer",
+                "🌾",
+                {"en": "Farmer", "ur": "کسان", "pa": "کسان"}.get(canonical_language(language), "Farmer"),
+                {"en": "Guided onboarding, personalized farm tools & AI advisor.", "ur": "رہنمائی، ذاتی کھیت ڈیش بورڈ اور اے آئی مشیر۔", "pa": "رہنمائی، کھیت ڈیش بورڈ تے اے آئی مشیر۔"}.get(canonical_language(language), ""),
+            ),
+            (
+                "government_officer",
+                "🏛️",
+                {"en": "Government Officer", "ur": "سرکاری آفیسر", "pa": "سرکاری افسر"}.get(canonical_language(language), "Government Officer"),
+                {"en": "Regional intelligence, maps, relief & reports.", "ur": "علاقائی اعداد و شمار، نقشے، امداد اور رپورٹیں۔", "pa": "علاقائی ڈیٹا، نقشے، امداد تے رپورٹاں۔"}.get(canonical_language(language), ""),
+            ),
+            (
+                "extension_worker",
+                "🧑‍🌾",
+                {"en": "Extension Worker", "ur": "توسیعی کارکن", "pa": "توسیعی کارکن"}.get(canonical_language(language), "Extension Worker"),
+                {"en": "Assigned farmers, field visits & outbreak reports.", "ur": "مقررہ کسان، کھیت دورے اور وبائی رپورٹس۔", "pa": "مقررہ کسان، کھیت دورے تے بیماری رپورٹاں۔"}.get(canonical_language(language), ""),
+            ),
+        ]
+        rc1, rc2, rc3 = st.columns(3)
+        for col, (r_key, r_icon, r_title, r_desc) in zip((rc1, rc2, rc3), _role_meta):
+            is_sel = st.session_state["landing_selected_role"] == r_key
+            active_cls = " active" if is_sel else ""
+            col.markdown(
+                f'<div class="rh-role-card{active_cls}">'
+                f'<div style="font-size:1.3rem;">{r_icon}</div>'
+                f'<div class="rh-role-title">{escape(r_title)}</div>'
+                f'<p class="rh-role-desc">{escape(r_desc)}</p>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+            if col.button(
+                f"{'✓ ' if is_sel else ''}{r_title}",
+                key=f"landing_role_btn_{r_key}",
+                type="primary" if is_sel else "secondary",
+                use_container_width=True,
+            ):
+                st.session_state["landing_selected_role"] = r_key
+                st.rerun()
+
+        selected_role = st.session_state.get("landing_selected_role", "farmer")
+        st.caption(
+            {
+                "en": f"Entering as: {localized_role_label(selected_role, 'en')}. Existing accounts always keep their assigned permissions.",
+                "ur": f"داخلہ بحیثیت: {localized_role_label(selected_role, 'ur')}۔ موجودہ اکاؤنٹس اپنی اصل اجازت برقرار رکھتے ہیں۔",
+                "pa": f"داخلہ بطور: {localized_role_label(selected_role, 'pa')}۔ پرانے اکاؤنٹس دی اجازت اصل ای رہندی اے۔",
+            }[canonical_language(language)]
+        )
+
         if config.ALLOW_SELF_REGISTRATION:
             login_tab, reg_tab = st.tabs([auth_text(language, "tab_login"), auth_text(language, "tab_register")])
         else:
@@ -322,7 +376,15 @@ def render_login(language: str) -> None:
                 else:
                     clear_per_user_session_state(st.session_state)
                     st.session_state["auth_session_token"] = create_session(user.id)
+                    eff_role = get_effective_role(user)
+                    st.session_state["effective_role"] = eff_role
                     st.session_state["page"] = "overview"
+                    if eff_role == "government_officer":
+                        st.session_state["app_mode"] = "govt_portal"
+                    elif eff_role == "extension_worker":
+                        st.session_state["app_mode"] = "extension_portal"
+                    else:
+                        st.session_state["app_mode"] = "farmer_platform"
                     st.rerun()
             if config.ALLOW_DEMO_LOGIN:
                 if st.button(auth_text(language, "demo_btn"), key="kisan_demo_login_btn", use_container_width=True):
@@ -334,6 +396,13 @@ def render_login(language: str) -> None:
                         clear_per_user_session_state(st.session_state)
                         st.session_state["auth_session_token"] = create_session(demo_user.id)
                         st.session_state["page"] = "overview"
+                        st.session_state["effective_role"] = selected_role
+                        if selected_role == "government_officer":
+                            st.session_state["app_mode"] = "govt_portal"
+                        elif selected_role == "extension_worker":
+                            st.session_state["app_mode"] = "extension_portal"
+                        else:
+                            st.session_state["app_mode"] = "farmer_platform"
                         try:
                             load_full_demo_workspace(st.session_state, owner_id=demo_user.id)
                         except Exception:
@@ -358,9 +427,17 @@ def render_login(language: str) -> None:
                         except RegistrationError as exc:
                             st.error(str(exc))
                         else:
+                            assign_user_role(user_id=user.id, role=selected_role, assigned_by="self_registration")
                             clear_per_user_session_state(st.session_state)
                             st.session_state["auth_session_token"] = create_session(user.id)
+                            st.session_state["effective_role"] = selected_role
                             st.session_state["page"] = "overview"
+                            if selected_role == "government_officer":
+                                st.session_state["app_mode"] = "govt_portal"
+                            elif selected_role == "extension_worker":
+                                st.session_state["app_mode"] = "extension_portal"
+                            else:
+                                st.session_state["app_mode"] = "farmer_platform"
                             st.success(auth_text(language, "reg_success"))
                             st.rerun()
         else:

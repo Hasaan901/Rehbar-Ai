@@ -290,3 +290,266 @@ div[data-testid="stMetric"] {
   .voice-step { padding: .65rem .8rem; }
   .voice-meta-value { font-size: 1.05rem; }
 }
+
+/* ==========================================================================
+   Rehbar AI Next-Gen Design System (Forest Green, Ivory, Sage, Earthy)
+   Tasteful, calm, agricultural-grade motion and responsive layouts.
+   ========================================================================== */
+:root {
+  --rh-forest: #143E30;
+  --rh-forest-deep: #0F2F24;
+  --rh-forest-mid: #1F5140;
+  --rh-sage: #E8F0E3;
+  --rh-sage-mid: #C8DAC0;
+  --rh-sage-border: #D5E1D0;
+  --rh-ivory: #FAF8F3;
+  --rh-surface: #FFFFFF;
+  --rh-bg: #F6F7F2;
+  --rh-earth: #8C6A43;
+  --rh-earth-soft: #F6EFE6;
+  --rh-amber: #A66E1B;
+  --rh-amber-soft: #FDF5E6;
+  --rh-red: #9E2A2B;
+  --rh-red-soft: #FCECEC;
+  --rh-text: #1B2821;
+  --rh-muted: #5A6B61;
+  --rh-radius-sm: 8px;
+  --rh-radius-md: 12px;
+  --rh-radius-lg: 18px;
+  --rh-shadow-sm: 0 2px 8px rgba(20, 62, 48, 0.04);
+  --rh-shadow-md: 0 8px 24px rgba(20, 62, 48, 0.07);
+}
+
+.stApp {
+  background: var(--rh-bg);
+  color: var(--rh-text);
+}
+
+@keyframes rhFadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rhProgressFill {
+  from { width: 0; }
+}
+
+.rh-animate-in {
+  animation: rhFadeInUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Landing / Role Entry */
+.rh-landing-hero {
+  background: linear-gradient(135deg, #103326 0%, #1B4B39 58%, #265D46 100%);
+  border-radius: var(--rh-radius-lg);
+  padding: 2.2rem 2.4rem;
+  color: #FFFFFF;
+  box-shadow: var(--rh-shadow-md);
+  animation: rhFadeInUp 0.4s ease both;
+}
+.rh-landing-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #D9E8D3;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.26rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.8rem;
+}
+.rh-landing-title {
+  font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+  font-weight: 750;
+  line-height: 1.14;
+  letter-spacing: -0.028em;
+  color: #FFFFFF;
+  margin: 0 0 0.65rem;
+}
+.rh-landing-sub {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(246, 249, 244, 0.9);
+  max-width: 56ch;
+  margin: 0 0 1.25rem;
+}
+.rh-role-card {
+  background: var(--rh-surface);
+  border: 1.5px solid var(--rh-sage-border);
+  border-radius: var(--rh-radius-md);
+  padding: 1.05rem 1.15rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--rh-shadow-sm);
+  height: 100%;
+}
+.rh-role-card:hover {
+  border-color: var(--rh-forest);
+  transform: translateY(-2px);
+  box-shadow: var(--rh-shadow-md);
+}
+.rh-role-card.active {
+  border-color: var(--rh-forest);
+  background: linear-gradient(180deg, #F3F8F1 0%, #FFFFFF 100%);
+  box-shadow: 0 0 0 2px rgba(20, 62, 48, 0.12);
+}
+.rh-role-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--rh-forest);
+  margin: 0.35rem 0 0.25rem;
+}
+.rh-role-desc {
+  font-size: 0.82rem;
+  color: var(--rh-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+/* Onboarding Progress Bar & Step Cards */
+.rh-onb-shell {
+  background: var(--rh-surface);
+  border: 1px solid var(--rh-sage-border);
+  border-radius: var(--rh-radius-lg);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--rh-shadow-sm);
+  animation: rhFadeInUp 0.32s ease both;
+}
+.rh-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--rh-sage);
+  overflow: hidden;
+  margin: 0.65rem 0 0.5rem;
+}
+.rh-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rh-forest) 0%, #2F6F54 100%);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: rhProgressFill 0.5s ease;
+}
+.rh-step-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-top: 0.55rem;
+}
+.rh-step-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--rh-sage-border);
+  background: var(--rh-ivory);
+  color: var(--rh-muted);
+}
+.rh-step-pill.done {
+  background: var(--rh-sage);
+  border-color: var(--rh-sage-mid);
+  color: var(--rh-forest);
+}
+.rh-step-pill.active {
+  background: var(--rh-forest);
+  border-color: var(--rh-forest);
+  color: #FFFFFF;
+}
+
+/* Dashboard Header & Metric Cards */
+.rh-page-banner {
+  background: linear-gradient(125deg, #143E30 0%, #1F5140 72%, #2B654E 100%);
+  color: #FFFFFF;
+  border-radius: var(--rh-radius-lg);
+  padding: 1.35rem 1.6rem;
+  margin-bottom: 1.05rem;
+  box-shadow: var(--rh-shadow-sm);
+  animation: rhFadeInUp 0.3s ease both;
+}
+.rh-page-banner h2 {
+  color: #FFFFFF !important;
+  margin: 0.2rem 0 0.25rem !important;
+  font-size: 1.4rem !important;
+}
+.rh-page-banner p {
+  color: rgba(246, 249, 244, 0.88);
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.rh-banner-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #D2E5CA;
+}
+.rh-card {
+  background: var(--rh-surface);
+  border: 1px solid var(--rh-sage-border);
+  border-radius: var(--rh-radius-md);
+  padding: 1.05rem 1.2rem;
+  box-shadow: var(--rh-shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  margin-bottom: 0.7rem;
+}
+.rh-card:hover {
+  border-color: #9FB59B;
+  box-shadow: var(--rh-shadow-md);
+}
+.rh-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.18rem 0.56rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.rh-badge-green { background: #E6F3E2; color: #1B4D36; }
+.rh-badge-amber { background: var(--rh-amber-soft); color: var(--rh-amber); }
+.rh-badge-red { background: var(--rh-red-soft); color: var(--rh-red); }
+.rh-badge-earth { background: var(--rh-earth-soft); color: var(--rh-earth); }
+.rh-badge-neutral { background: #EFF1ED; color: #546159; }
+
+.rh-assistant-bubble-user {
+  background: var(--rh-forest);
+  color: #FFFFFF;
+  border-radius: 14px 14px 4px 14px;
+  padding: 0.72rem 1rem;
+  margin: 0.45rem 0 0.45rem auto;
+  max-width: 82%;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.rh-assistant-bubble-ai {
+  background: var(--rh-ivory);
+  border: 1px solid var(--rh-sage-border);
+  color: var(--rh-text);
+  border-radius: 14px 14px 14px 4px;
+  padding: 0.78rem 1rem;
+  margin: 0.45rem auto 0.45rem 0;
+  max-width: 88%;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.rh-source-note {
+  background: var(--rh-ivory);
+  border-left: 3px solid var(--rh-earth);
+  padding: 0.55rem 0.8rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.78rem;
+  color: var(--rh-muted);
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+  [data-testid="stMainBlockContainer"] { padding: 2rem 1.4rem 1.8rem !important; }
+  .rh-landing-hero { padding: 1.6rem 1.5rem; }
+}
+@media (max-width: 640px) {
+  .rh-landing-hero { padding: 1.3rem 1.1rem; border-radius: 14px; }
+  .rh-page-banner { padding: 1.05rem 1.1rem; border-radius: 12px; }
+  .rh-assistant-bubble-user, .rh-assistant-bubble-ai { max-width: 96%; }
+}

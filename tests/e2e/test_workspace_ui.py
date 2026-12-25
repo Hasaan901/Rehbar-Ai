@@ -51,3 +51,18 @@ def test_public_entry_and_farmer_companion_at_320px(page, application):
     page.get_by_role("button", name="Profile: 0% · Edit").click()
     expect(page.get_by_role("heading", name="Personal Information")).to_be_visible()
     expect(page.get_by_test_id("stException")).to_have_count(0)
+
+
+
+def test_welcome_language_picker_tracks_sidebar(page, application):
+    page.goto(application.url)
+    page.get_by_role("button", name="Explore demo").click(timeout=20_000)
+    welcome = page.get_by_role("dialog")
+    welcome.get_by_role("button", name="Open My Dashboard").click()
+    sidebar = page.get_by_test_id("stSidebar")
+    sidebar.get_by_text("Welcome Assistant", exact=True).click()
+    sidebar.get_by_text("اردو", exact=True).click()
+    expect(page.locator("html")).to_have_attribute("lang", "ur")
+    picker = page.locator(".st-key-welcome_language")
+    expect(picker.get_by_role("radio", name="اردو")).to_be_checked()
+    expect(page.get_by_role("button", name="سوال پوچھیں", exact=True)).to_be_visible()

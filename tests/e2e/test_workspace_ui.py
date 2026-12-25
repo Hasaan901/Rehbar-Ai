@@ -30,9 +30,11 @@ def test_public_entry_and_farmer_companion_at_320px(page, application):
 
     launcher = page.get_by_role("button", name="Ask Rehbar")
     expect(launcher).to_be_visible()
-    main = page.get_by_test_id("stMain")
-    main_bounds = main.bounding_box()
-    assert main_bounds["y"] + main_bounds["height"] <= launcher.bounding_box()["y"]
+    page.wait_for_function("""() => {
+        const main = document.querySelector('[data-testid="stMain"]');
+        const launcher = document.querySelector('.st-key-voice_launcher button');
+        return main && launcher && main.getBoundingClientRect().bottom <= launcher.getBoundingClientRect().top;
+    }""")
 
     launcher.focus()
     page.keyboard.press("Enter")

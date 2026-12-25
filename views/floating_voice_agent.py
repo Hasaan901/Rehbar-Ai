@@ -4,6 +4,7 @@ from __future__ import annotations
 from html import escape
 import streamlit as st
 
+from services.auth import get_session_user
 from services.onboarding_service import get_onboarding_profile
 from services.voice.audio import compute_audio_digest
 from services.voice.cloud_speech import (
@@ -158,6 +159,10 @@ def _on_dismiss() -> None:
 
 
 def _render_panel(language: str, owner_id: str) -> None:
+    # Dialog widget interactions can rerun this fragment without running app.main.
+    user = get_session_user(st.session_state)
+    if user is None or user.id != owner_id:
+        st.rerun()
     lang = canonical_language(language)
     direction = "rtl" if is_rtl(language) else "ltr"
     c = _COPY[lang]

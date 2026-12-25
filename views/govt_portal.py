@@ -54,14 +54,15 @@ def render(language: str, officer_name: str, region_id: str) -> None:
         unsafe_allow_html=True,
     )
 
-    # Global Filters
-    f1, f2, f3, f4 = st.columns(4)
-    dist_choices = ["all"] + list(config.PILOT_DISTRICTS.keys())
-    f_dist = f1.selectbox("Filter District", dist_choices, format_func=lambda d: "All Districts" if d == "all" else config.PILOT_DISTRICTS[d], key="gp_f_dist")
-    f_tehsil = f2.text_input("Filter Tehsil (optional)", key="gp_f_tehsil").strip() or None
-    crop_choices = ["all", "wheat", "rice", "cotton", "maize", "sugarcane", "chickpea", "mung_bean", "potato"]
-    f_crop = f3.selectbox("Filter Crop", crop_choices, format_func=lambda c: "All Crops" if c == "all" else c.replace("_", " ").title(), key="gp_f_crop")
-    f_season = f4.selectbox("Season Scope", ["All Seasons", "Rabi", "Kharif"], key="gp_f_season")
+    # Global Filters inside an aligned toolbar card
+    with st.container(border=True):
+        f1, f2, f3, f4 = st.columns(4, gap="small")
+        dist_choices = ["all"] + list(config.PILOT_DISTRICTS.keys())
+        f_dist = f1.selectbox("District", dist_choices, format_func=lambda d: "All Districts" if d == "all" else config.PILOT_DISTRICTS[d], key="gp_f_dist")
+        f_tehsil = f2.text_input("Tehsil (optional)", placeholder="e.g., Muridke", key="gp_f_tehsil").strip() or None
+        crop_choices = ["all", "wheat", "rice", "cotton", "maize", "sugarcane", "chickpea", "mung_bean", "potato"]
+        f_crop = f3.selectbox("Crop", crop_choices, format_func=lambda c: "All Crops" if c == "all" else c.replace("_", " ").title(), key="gp_f_crop")
+        f_season = f4.selectbox("Season Scope", ["All Seasons", "Rabi", "Kharif"], key="gp_f_season")
 
     dist_arg = None if f_dist == "all" else f_dist
     crop_arg = None if f_crop == "all" else f_crop

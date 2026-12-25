@@ -74,15 +74,21 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
     if "farmer_module" not in st.session_state:
         st.session_state["farmer_module"] = "farm_overview"
 
-    # Module selector in top strip
+    # Top workspace toolbar: Module selector + Profile Readiness pill
     module = st.session_state["farmer_module"]
-    sel = st.selectbox(
-        "Farmer Workspace Module (14 Modules)",
-        [m[0] for m in FARMER_MODULES],
-        index=[m[0] for m in FARMER_MODULES].index(module) if module in [m[0] for m in FARMER_MODULES] else 0,
-        format_func=lambda mid: dict(FARMER_MODULES)[mid],
-        key="farmer_module_select",
-    )
+    tb1, tb2 = st.columns([2.6, 1], vertical_alignment="bottom")
+    with tb1:
+        sel = st.selectbox(
+            "Farmer Workspace Module (14 Modules)",
+            [m[0] for m in FARMER_MODULES],
+            index=[m[0] for m in FARMER_MODULES].index(module) if module in [m[0] for m in FARMER_MODULES] else 0,
+            format_func=lambda mid: dict(FARMER_MODULES)[mid],
+            key="farmer_module_select",
+        )
+    with tb2:
+        if st.button(f"Profile: {pct}% · Edit", key="fp_toolbar_edit_onb", use_container_width=True):
+            st.session_state["app_mode"] = "onboarding"
+            st.rerun()
     if sel != module:
         st.session_state["farmer_module"] = sel
         module = sel

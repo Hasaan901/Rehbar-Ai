@@ -327,20 +327,25 @@ def render_login(language: str) -> None:
                 {"en": "Assigned farmers, field visits & outbreak reports.", "ur": "مقررہ کسان، کھیت دورے اور وبائی رپورٹس۔", "pa": "مقررہ کسان، کھیت دورے تے بیماری رپورٹاں۔"}.get(canonical_language(language), ""),
             ),
         ]
-        rc1, rc2, rc3 = st.columns(3)
+        rc1, rc2, rc3 = st.columns(3, gap="small")
         for col, (r_key, r_icon, r_title, r_desc) in zip((rc1, rc2, rc3), _role_meta):
             is_sel = st.session_state["landing_selected_role"] == r_key
             active_cls = " active" if is_sel else ""
             col.markdown(
-                f'<div class="rh-role-card{active_cls}">'
-                f'<div style="font-size:1.3rem;">{r_icon}</div>'
+                f'<div class="rh-role-card{active_cls}" dir="{"rtl" if rtl else "ltr"}">'
+                f'<div class="rh-role-icon">{r_icon}</div>'
                 f'<div class="rh-role-title">{escape(r_title)}</div>'
                 f'<p class="rh-role-desc">{escape(r_desc)}</p>'
                 f'</div>',
                 unsafe_allow_html=True,
             )
+            btn_lbl = (
+                {"en": "✓ Selected", "ur": "✓ منتخب", "pa": "✓ چنیا گیا"}[canonical_language(language)]
+                if is_sel
+                else {"en": "Select", "ur": "منتخب کریں", "pa": "چنو"}[canonical_language(language)]
+            )
             if col.button(
-                f"{'✓ ' if is_sel else ''}{r_title}",
+                btn_lbl,
                 key=f"landing_role_btn_{r_key}",
                 type="primary" if is_sel else "secondary",
                 use_container_width=True,

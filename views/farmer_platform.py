@@ -11,7 +11,6 @@ import streamlit as st
 
 import config
 from services.demo_loader import DEMO_FARM_NAME
-from services.rotation_service import get_validated_active_farm
 from services.early_warnings import generate_location_warnings
 from services.extension_service import (
     create_support_request,
@@ -31,6 +30,7 @@ from services.onboarding_service import (
 )
 from services.regions import get_region_pack
 from services.schemes_service import list_schemes_for_farmer, save_scheme_bookmark
+from storage.farm_repository import get_active_farm_context
 from ui.translations import canonical_language
 from views import central_assistant, climate, economics, farm_profile, report, rotation, season_planner, tour_guide
 
@@ -136,7 +136,7 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
         k4.metric("Profile Readiness", f"{pct}%")
 
         if not profile.get("total_land_acres"):
-            active_farm = get_validated_active_farm(owner_id=owner_id)
+            active_farm = get_active_farm_context(owner_id=owner_id)
             if active_farm is not None and active_farm.farm_name == DEMO_FARM_NAME:
                 st.caption(
                     f"Classic Tools has a {active_farm.acreage:g}-acre sample farm. "

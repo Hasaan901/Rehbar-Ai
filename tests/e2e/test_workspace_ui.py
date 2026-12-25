@@ -66,3 +66,7 @@ def test_welcome_language_picker_tracks_sidebar(page, application):
     picker = page.locator(".st-key-welcome_language")
     expect(picker.get_by_role("radio", name="اردو")).to_be_checked()
     expect(page.get_by_role("button", name="سوال پوچھیں", exact=True)).to_be_visible()
+    sidebar.get_by_text("کلاسک ٹولز", exact=True).click()
+    expect(page.get_by_role("heading", name="بہتر فصلیں۔", exact=False)).to_be_visible()
+    sidebar.get_by_text("English", exact=True).click()
+    expect(page.get_by_role("heading", name="Plan with evidence.", exact=False)).to_be_visible()

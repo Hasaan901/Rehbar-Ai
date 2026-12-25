@@ -160,8 +160,13 @@ def main() -> None:
                 _available_modes = ("extension_portal",)
             else:
                 _available_modes = ("welcome_assistant", "farmer_platform", "onboarding", "farmer_voice", "advanced_tabs")
-            if st.session_state.app_mode not in _available_modes:
-                st.session_state.app_mode = _available_modes[0]
+            current_mode = st.session_state.app_mode
+            if current_mode not in _available_modes:
+                current_mode = _available_modes[0]
+            # The localized option labels change the radio widget identity.
+            if current_mode != st.session_state.app_mode or st.session_state.get("_workspace_widget_language") != _lang_code:
+                st.session_state.app_mode = current_mode
+                st.session_state["_workspace_widget_language"] = _lang_code
             st.radio(
                 _role_heading,
                 _available_modes,

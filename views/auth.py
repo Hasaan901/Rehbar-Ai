@@ -312,23 +312,25 @@ def render_login(language: str) -> None:
                 "farmer",
                 "🌾",
                 {"en": "Farmer", "ur": "کسان", "pa": "کسان"}.get(canonical_language(language), "Farmer"),
-                {"en": "Guided onboarding, personalized farm tools & AI advisor.", "ur": "رہنمائی، ذاتی کھیت ڈیش بورڈ اور اے آئی مشیر۔", "pa": "رہنمائی، کھیت ڈیش بورڈ تے اے آئی مشیر۔"}.get(canonical_language(language), ""),
+                {"en": "Onboarding, farm tools & AI advisor.", "ur": "رہنمائی، کھیت ٹولز اور اے آئی مشیر۔", "pa": "رہنمائی، کھیت ٹولز تے اے آئی مشیر۔"}.get(canonical_language(language), ""),
             ),
             (
                 "government_officer",
                 "🏛️",
-                {"en": "Government Officer", "ur": "سرکاری آفیسر", "pa": "سرکاری افسر"}.get(canonical_language(language), "Government Officer"),
-                {"en": "Regional intelligence, maps, relief & reports.", "ur": "علاقائی اعداد و شمار، نقشے، امداد اور رپورٹیں۔", "pa": "علاقائی ڈیٹا، نقشے، امداد تے رپورٹاں۔"}.get(canonical_language(language), ""),
+                {"en": "Govt Officer", "ur": "سرکاری آفیسر", "pa": "سرکاری افسر"}.get(canonical_language(language), "Govt Officer"),
+                {"en": "Regional data, maps & relief.", "ur": "علاقائی ڈیٹا، نقشے اور امداد۔", "pa": "علاقائی ڈیٹا، نقشے تے امداد۔"}.get(canonical_language(language), ""),
             ),
             (
                 "extension_worker",
                 "🧑‍🌾",
                 {"en": "Extension Worker", "ur": "توسیعی کارکن", "pa": "توسیعی کارکن"}.get(canonical_language(language), "Extension Worker"),
-                {"en": "Assigned farmers, field visits & outbreak reports.", "ur": "مقررہ کسان، کھیت دورے اور وبائی رپورٹس۔", "pa": "مقررہ کسان، کھیت دورے تے بیماری رپورٹاں۔"}.get(canonical_language(language), ""),
+                {"en": "Assigned farmers & field visits.", "ur": "مقررہ کسان اور کھیت دورے۔", "pa": "مقررہ کسان تے کھیت دورے۔"}.get(canonical_language(language), ""),
             ),
         ]
-        rc1, rc2, rc3 = st.columns(3, gap="small")
-        for col, (r_key, r_icon, r_title, r_desc) in zip((rc1, rc2, rc3), _role_meta):
+        # Render cards in one row and buttons in a separate row so every button
+        # stays locked on the exact same horizontal baseline across all viewports.
+        card_cols = st.columns(3, gap="small")
+        for col, (r_key, r_icon, r_title, r_desc) in zip(card_cols, _role_meta):
             is_sel = st.session_state["landing_selected_role"] == r_key
             active_cls = " active" if is_sel else ""
             col.markdown(
@@ -339,6 +341,9 @@ def render_login(language: str) -> None:
                 f'</div>',
                 unsafe_allow_html=True,
             )
+        btn_cols = st.columns(3, gap="small")
+        for col, (r_key, _r_icon, _r_title, _r_desc) in zip(btn_cols, _role_meta):
+            is_sel = st.session_state["landing_selected_role"] == r_key
             btn_lbl = (
                 {"en": "✓ Selected", "ur": "✓ منتخب", "pa": "✓ چنیا گیا"}[canonical_language(language)]
                 if is_sel

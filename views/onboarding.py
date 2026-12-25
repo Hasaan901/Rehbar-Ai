@@ -182,7 +182,10 @@ def render(language: str, *, owner_id: str, on_complete_mode: str = "farmer_plat
             </div>
             <span class="rh-badge rh-badge-green">{pct}% complete</span>
           </div>
-          <div class="rh-progress-track"><div class="rh-progress-fill" style="width:{pct}%;"></div></div>
+          <div class="rh-progress-track" role="progressbar" aria-label="{escape(step_label)}"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="{pct}">
+            <div class="rh-progress-fill" style="width:{pct}%;"></div>
+          </div>
           <div class="rh-step-pills">{pills_html}</div>
         </div>
         """,
@@ -271,7 +274,7 @@ def render(language: str, *, owner_id: str, on_complete_mode: str = "farmer_plat
                             else:
                                 st.warning("Could not hear clearly. Please try again or type below.")
 
-            st.caption("Or type your answer naturally (or write 'skip' if you don't know). You can also edit directly below.")
+            st.caption("Or type your answer naturally (or write 'skip' if you don't know). You can also open the form to edit individual details.")
             conv_reply = st.text_input(
                 "Your answer",
                 key=f"onb_conv_input_{step_key}",
@@ -290,9 +293,12 @@ def render(language: str, *, owner_id: str, on_complete_mode: str = "farmer_plat
                 st.session_state["onb_step"] = min(len(ONBOARDING_STEPS) - 1, step + 1)
                 st.rerun()
 
-    # Step form fields (always rendered so farmers can inspect/edit parsed or manual values)
+    # Keep direct edits available alongside the guided answer.
     updates: dict = {}
-    with st.container(border=True):
+    fields = (st.expander("Enter or edit details by form")
+              if st.session_state["onb_mode"] == "conversational" and step_key != "review"
+              else st.container(border=True))
+    with fields:
         if step_key == "personal":
             c1, c2 = st.columns(2)
             updates["full_name"] = c1.text_input("Full Name", value=profile.get("full_name") or "", key="onb_full_name")
@@ -597,8 +603,8 @@ def render(language: str, *, owner_id: str, on_complete_mode: str = "farmer_plat
                     except Exception as exc:
                         st.error(f"Could not complete onboarding: {exc}")
                     else:
-                        st.session_state["app_mode"] = on_complete_mode
-                        st.session_state["farmer_module"] = "farm_overview"
+                        st.session_state["_pending_app_mode"] = on_complete_mode
+                        st.session_state["_pending_farmer_module"] = "farm_overview"
                         st.success("Your personalized Rehbar AI farm dashboard is ready!")
                         st.rerun()
 

@@ -10,6 +10,8 @@ from html import escape
 import streamlit as st
 
 import config
+from services.demo_loader import DEMO_FARM_NAME
+from services.rotation_service import get_validated_active_farm
 from services.early_warnings import generate_location_warnings
 from services.extension_service import (
     create_support_request,
@@ -33,20 +35,20 @@ from ui.translations import canonical_language
 from views import central_assistant, climate, economics, farm_profile, report, rotation, season_planner, tour_guide
 
 FARMER_MODULES = (
-    ("farm_overview", "1. Farm Overview"),
-    ("field_management", "2. Field Management"),
-    ("soil_intelligence", "3. Soil Intelligence"),
-    ("crop_planning", "4. Crop Planning"),
-    ("crop_health", "5. Crop Health & Disease"),
-    ("weather_climate", "6. Weather & Climate"),
-    ("smart_irrigation", "7. Smart Irrigation"),
-    ("fertilizer_mgmt", "8. Fertilizer Management"),
-    ("financial_mgmt", "9. Financial Management"),
-    ("market_intel", "10. Market Intelligence"),
-    ("govt_schemes", "11. Government Schemes"),
-    ("ai_advisor", "12. AI Agricultural Advisor"),
-    ("extension_support", "13. Extension Worker Support"),
-    ("reports_history", "14. Reports & History"),
+    ("farm_overview", "Farm Overview"),
+    ("field_management", "Field Management"),
+    ("soil_intelligence", "Soil Intelligence"),
+    ("crop_planning", "Crop Planning"),
+    ("crop_health", "Crop Health & Disease"),
+    ("weather_climate", "Weather & Climate"),
+    ("smart_irrigation", "Smart Irrigation"),
+    ("fertilizer_mgmt", "Fertilizer Management"),
+    ("financial_mgmt", "Financial Management"),
+    ("market_intel", "Market Intelligence"),
+    ("govt_schemes", "Government Schemes"),
+    ("ai_advisor", "AI Agricultural Advisor"),
+    ("extension_support", "Extension Worker Support"),
+    ("reports_history", "Reports & History"),
 )
 
 
@@ -87,7 +89,7 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
     tb1, tb2, tb3 = st.columns([2.2, 1.1, 0.9], vertical_alignment="bottom")
     with tb1:
         sel = st.selectbox(
-            "Farmer Workspace Module (14 Modules)",
+            "Farm tools",
             [m[0] for m in FARMER_MODULES],
             index=[m[0] for m in FARMER_MODULES].index(module) if module in [m[0] for m in FARMER_MODULES] else 0,
             format_func=lambda mid: dict(FARMER_MODULES)[mid],
@@ -95,7 +97,7 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
         )
     with tb2:
         if st.button(
-            "🎙️ Speak to AI Assistant",
+            "Open full advisor",
             key="fp_toolbar_voice_ai",
             type="primary" if module != "ai_advisor" else "secondary",
             use_container_width=True,
@@ -104,7 +106,7 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
             st.rerun()
     with tb3:
         if st.button(f"Profile: {pct}% · Edit", key="fp_toolbar_edit_onb", use_container_width=True):
-            st.session_state["app_mode"] = "onboarding"
+            st.session_state["_pending_app_mode"] = "onboarding"
             st.rerun()
     if sel != module:
         st.session_state["farmer_module"] = sel
@@ -112,7 +114,7 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
 
     # Persistent compact AI Assistant drawer (available across all modules except full AI tab)
     if module != "ai_advisor":
-        with st.expander("🎙️ Quick Voice & Text Ask — Rehbar AI Assistant", expanded=False):
+        with st.expander("Quick question in this workspace", expanded=False):
             central_assistant.render(language, owner_id=owner_id, compact=True)
 
     # ------------------------------------------------------------------
@@ -131,10 +133,18 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
         k3.metric("Seasonal Budget", f"PKR {int(profile.get('farming_budget_pkr') or 0):,}")
         k4.metric("Profile Readiness", f"{pct}%")
 
+        if not profile.get("total_land_acres"):
+            active_farm = get_validated_active_farm(owner_id=owner_id)
+            if active_farm is not None and active_farm.farm_name == DEMO_FARM_NAME:
+                st.caption(
+                    f"Classic Tools has a {active_farm.acreage:g}-acre sample farm. "
+                    "The totals above reflect your guided farmer profile."
+                )
+
         if missing:
             st.info(f"You can strengthen personalized advice by completing: {', '.join(missing)}.")
         if st.button("✏️ Edit / Resume Guided Onboarding", key="fp_edit_onb"):
-            st.session_state["app_mode"] = "onboarding"
+            st.session_state["_pending_app_mode"] = "onboarding"
             st.rerun()
 
         st.subheader("Active Alerts & Advisories")

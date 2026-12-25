@@ -44,26 +44,29 @@ def ensure_signed_in(
     """Sign in through the real browser login UI and return the user's owner_id."""
     owner_id = ensure_e2e_user(application.database_path, username=username, password=password, display_name=display_name)
     page.goto(application.url, wait_until="domcontentloaded")
-    # Wait for either the login heading or the authenticated Overview heading.
-    login_heading = page.get_by_role("heading", name="Sign in to Rehbar Ai", exact=False)
+    login_heading = page.get_by_role("heading", name="Welcome back", exact=True)
     logout_btn = page.get_by_role("button", name="Sign out", exact=True)
-    page.wait_for_function("""() => {
-      const text = document.body?.innerText || '';
-      return text.includes('Sign in to Rehbar Ai') || text.includes('Sign out');
-    }""", timeout=30_000)
-    if login_heading.is_visible():
+    expect(login_heading.or_(logout_btn).first).to_be_visible(timeout=30_000)
+    signed_in_here = login_heading.is_visible()
+    if signed_in_here:
         panel = page.get_by_role("tabpanel", name="Sign in")
         panel.get_by_label("Username", exact=True).fill(username)
         panel.get_by_label("Password", exact=True).fill(password)
-        panel.get_by_role("button", name="Sign in", exact=True).click()
+        panel.get_by_role("button", name="Continue to workspace", exact=True).click()
         expect(logout_btn).to_be_visible(timeout=20_000)
+    classic_tools = page.get_by_text("Classic Tools", exact=True)
+    welcome = page.get_by_role("dialog")
+    if signed_in_here:
+        expect(welcome).to_be_visible(timeout=15_000)
+    if welcome.is_visible():
+        welcome.get_by_role("button", name="Close", exact=True).click()
+    classic_tools.click()
+    expect(page.locator(".st-key-navigation_page")).to_be_visible(timeout=15_000)
     return owner_id
 
 
 def nav_to(page: Page, name: str) -> None:
-    # Language is the first sidebar radio group; navigation is the second and its
-    # accessible group label is localized with the selected language.
-    group = page.get_by_role("radiogroup").nth(1)
+    group = page.locator(".st-key-navigation_page").get_by_role("radiogroup")
     group.get_by_text(name, exact=True).click()
     expect(group.get_by_role("radio", name=name, exact=True)).to_be_checked(timeout=10_000)
 

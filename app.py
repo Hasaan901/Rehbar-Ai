@@ -7,7 +7,7 @@ from services.auth import clear_per_user_session_state, get_session_user, revoke
 from services.rbac import get_effective_role, get_user_role_assignment, localized_role_label
 from services.regions import get_default_region_id, get_region_pack, list_region_ids
 from storage.database import InvalidDatabaseSchema, UnsupportedSchemaVersion, initialize_database
-from ui.layout import apply_styles,configure_page
+from ui.layout import apply_styles, configure_page, set_page_language
 from ui.translations import canonical_language, is_rtl, t
 from views import assistant, auth, call_session, climate, copilot_home, dashboard, economics, extension_portal, farm_profile, farmer_platform, floating_voice_agent, govt_portal, onboarding, overview, placeholders, report, rotation, season_planner, tour_guide, voice_assistant
 logging.basicConfig(level=logging.INFO,format="%(levelname)s %(name)s: %(message)s")
@@ -43,6 +43,7 @@ def main() -> None:
         # Widget state may only be set before its keyed widget is created.
         st.session_state.navigation_page = pending_page
     language = st.session_state.language
+    set_page_language(language)
     db_ok = True
     try:
         initialize_database(config.DATABASE_PATH)
@@ -115,10 +116,10 @@ def main() -> None:
             }.get(_lang_code, "Workspace View")
             _mode_labels = {
                 "farmer_platform": {
-                    "en": "Farmer Dashboard (14 Modules)",
-                    "ur": "کسان ڈیش بورڈ (14 ماڈیول)",
-                    "pa": "کسان ڈیش بورڈ (14 ماڈیول)",
-                }.get(_lang_code, "Farmer Dashboard (14 Modules)"),
+                    "en": "Farmer Dashboard",
+                    "ur": "کسان ڈیش بورڈ",
+                    "pa": "کسان ڈیش بورڈ",
+                }.get(_lang_code, "Farmer Dashboard"),
                 "welcome_assistant": {
                     "en": "Welcome Assistant",
                     "ur": "خوش آمدید معاون",
@@ -145,10 +146,10 @@ def main() -> None:
                     "pa": "زرعی توسیعی کارکن پورٹل",
                 }.get(_lang_code, "Extension Worker Portal"),
                 "advanced_tabs": {
-                    "en": "Classic Tools (M01–M11)",
+                    "en": "Classic Tools",
                     "ur": "کلاسک ٹولز",
                     "pa": "کلاسک ٹولز",
-                }.get(_lang_code, "Classic Tools (M01–M11)"),
+                }.get(_lang_code, "Classic Tools"),
             }
             _eff_role = st.session_state.get("effective_role") or get_effective_role(current_user)
             if config.ALLOW_DEMO_LOGIN:

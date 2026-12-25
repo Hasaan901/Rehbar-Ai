@@ -622,12 +622,6 @@ div[data-testid="stMetric"] {
   box-shadow: var(--rh-shadow-sm) !important;
   transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
-div[data-testid="stMetric"]:hover {
-  border-color: var(--rh-sage-mid) !important;
-  border-top-color: var(--rh-forest-mid) !important;
-  box-shadow: var(--rh-shadow-md) !important;
-  transform: translateY(-1px);
-}
 div[data-testid="stMetric"] label {
   font-size: 0.72rem !important;
   font-weight: 700 !important;
@@ -683,7 +677,7 @@ div[data-testid="stMetricValue"] {
 [data-testid="stMain"] button[data-testid="stBaseButton-secondary"] p {
   font-size: 0.86rem !important;
   font-weight: 600 !important;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 /* Expander header refinement */
@@ -943,97 +937,230 @@ div[data-testid="stMetricValue"] {
   display: inline-block;
 }
 
-/* ==========================================================================
-   Floating Bottom-Right Voice AI Agent (Waveform Bubble + Round Mic Button)
-   ========================================================================== */
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) {
-  height: 0 !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
+
+/* Keep workspace controls legible as the navigation rail takes up space. */
+[data-testid="stMainBlockContainer"] { container-type: inline-size; }
+
+[data-testid="stMain"] [data-testid="stColumn"] { min-width: 0; }
+[data-testid="stMain"] [data-testid="stMetricLabel"] p,
+[data-testid="stMain"] [data-testid="stMetricValue"] > div {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] {
+[data-testid="stMain"] [data-testid="stMetricLabel"] label { overflow: visible; text-overflow: clip; }
+[data-testid="stMain"] button p { overflow-wrap: anywhere; }
+[data-testid="stMain"] button[data-testid="stBaseButton-primary"],
+[data-testid="stMain"] button[data-testid="stBaseButton-secondary"],
+[data-testid="stFormSubmitButton"] button { min-height: 2.75rem; }
+button:focus-visible, summary:focus-visible, [role="tab"]:focus-visible {
+  outline: 2px solid var(--rh-gold) !important;
+  outline-offset: 2px;
+}
+@container (max-width: 690px) {
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3)) {
+    flex-wrap: wrap;
+  }
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3)) > [data-testid="stColumn"] {
+    flex: 1 1 calc(50% - 1rem);
+    width: auto;
+  }
+  .kisan-overview .scope-grid, .kisan-overview .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rh-step-pills { display: none; }
+}
+@container (max-width: 420px) {
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3)) > [data-testid="stColumn"] {
+    flex-basis: 100%;
+  }
+  .kisan-overview .scope-grid, .kisan-overview .feature-grid, .kisan-overview .readiness-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Public entry. Keep the evidence after the account controls in reading order. */
+.stApp:has(.st-key-landing) [data-testid="stSidebar"],
+.stApp:has(.st-key-landing) [data-testid="stHeader"] { display: none; }
+[data-testid="stMainBlockContainer"]:has(.st-key-landing) {
+  max-width: 1240px !important;
+  padding: clamp(.75rem, 3vw, 2.25rem) clamp(.75rem, 3vw, 2.25rem) 1.5rem !important;
+}
+.st-key-landing > [data-testid="stVerticalBlock"],
+[data-testid="stVerticalBlock"].st-key-landing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-areas: "hero account" "evidence account";
+  align-content: start;
+  align-items: start;
+  gap: 1rem clamp(1rem, 3vw, 3rem);
+}
+.st-key-landing_hero { grid-area: hero; }
+.st-key-landing_account { grid-area: account; }
+.st-key-landing_evidence { grid-area: evidence; }
+.st-key-landing [data-testid="stLayoutWrapper"]:has(> .st-key-landing_hero) { grid-area: hero; }
+.st-key-landing [data-testid="stLayoutWrapper"]:has(> .st-key-landing_account) { grid-area: account; }
+.st-key-landing [data-testid="stLayoutWrapper"]:has(> .st-key-landing_evidence) { grid-area: evidence; }
+html:is([lang="ur"], [lang="pa-Arab"]) .st-key-landing_account {
+  direction: rtl;
+  text-align: start;
+  font-family: var(--rh-font-rtl);
+}
+.st-key-landing_account input { direction: ltr; }
+.st-key-landing_account .st-key-reg_display_name input { direction: inherit; }
+.landing-hero {
+  min-height: clamp(25rem, 59vh, 38rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  position: relative;
+  padding: clamp(1rem, 4vw, 2.6rem);
+  border-radius: var(--rh-radius-lg);
+  background: linear-gradient(180deg, #102e22a8, #122c2060 40%, #10291eea),
+    #143e30 url("app/static/rehbar-field.jpg") center / cover no-repeat;
+  color: #fff;
+}
+.landing-brand {
+  position: absolute;
+  inset-block-start: clamp(1rem, 4vw, 2.6rem);
+  inset-inline: clamp(1rem, 4vw, 2.6rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .125rem 1rem;
+  font: 600 1.28rem/1.35 var(--rh-font-display);
+}
+.landing-brand span { font: 600 .78rem/1.4 var(--rh-font-sans); }
+.landing-hero h1 {
+  color: #fff !important;
+  font-size: clamp(2.1rem, 4vw, 3.75rem) !important;
+  text-wrap: balance;
+  max-width: 18ch;
+}
+.landing-description { max-width: 48ch; margin: 0; line-height: 1.55; }
+.landing-account-title h2 { font: 600 clamp(1.6rem, 3vw, 2.25rem)/1.26 var(--rh-font-display) !important; }
+.landing-account-title p { margin: .1rem 0 0; color: var(--rh-muted); }
+.landing-hero[dir="rtl"] h1, .landing-hero[dir="rtl"] span, .landing-hero[dir="rtl"] .landing-description,
+.landing-evidence[dir="rtl"] dt, .landing-account-title[dir="rtl"] h2 {
+  font-family: var(--rh-font-rtl) !important;
+  letter-spacing: normal !important;
+  line-height: 1.55 !important;
+}
+.landing-evidence {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem;
+  background: var(--rh-sage);
+  border-radius: var(--rh-radius-md);
+}
+.landing-evidence dt { font: 600 1.12rem/1.35 var(--rh-font-display); }
+.landing-evidence dd { margin: .25rem 0 0; font-size: .86rem; color: var(--rh-muted); }
+.st-key-landing_account [data-testid="stForm"] { padding: 0; box-shadow: none !important; }
+.st-key-landing_account [data-testid="stTabs"] [data-baseweb="tab-list"] { margin-bottom: .1rem; }
+.st-key-landing_account .st-key-public_language button { min-height: 2.75rem; }
+.st-key-landing_demo { padding-top: .4rem; border-top: 1px solid var(--rh-sage-border); }
+@media (max-width: 900px) {
+  .st-key-landing > [data-testid="stVerticalBlock"],
+  [data-testid="stVerticalBlock"].st-key-landing {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "hero" "account" "evidence";
+    gap: 1rem;
+  }
+  .landing-hero {
+    min-height: 0;
+    justify-content: start;
+    padding: 1rem;
+    background-image: linear-gradient(110deg, #10291ef2, #10291e88), url("app/static/rehbar-field-small.jpg");
+  }
+  .landing-brand { position: static; margin: 0 0 .75rem; }
+  .landing-hero h1 { font-size: clamp(1.5rem, 5vw, 2.15rem) !important; max-width: 24ch; }
+  .landing-description { font-size: .86rem; }
+}
+@media (max-width: 480px) {
+  .landing-evidence { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Voice companion. The dock sits outside the scroll viewport. */
+:root { --rh-voice-dock: calc(4rem + env(safe-area-inset-bottom, 0px)); }
+[data-testid="stMain"]:has(.st-key-voice_launcher) { max-height: calc(100% - var(--rh-voice-dock)); }
+[data-testid="stElementContainer"].st-key-voice_launcher {
+  position: fixed;
+  inset-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+  inset-block-end: calc(.5rem + env(safe-area-inset-bottom, 0px));
+  width: max-content !important;
+  z-index: 50;
+}
+.st-key-voice_launcher button { border-radius: 999px !important; }
+[role="dialog"]:has(.voice-panel-intro) {
   position: fixed !important;
-  right: 24px !important;
-  bottom: 64px !important;
-  z-index: 9999 !important;
-  width: auto !important;
+  transform: none !important;
+  min-width: 0 !important;
   margin: 0 !important;
+  inset: auto max(1rem, env(safe-area-inset-right, 0px)) var(--rh-voice-dock) auto !important;
+  width: min(28rem, calc(100vw - 2rem)) !important;
+  overflow-y: auto;
+  max-height: calc(100dvh - var(--rh-voice-dock) - 1rem) !important;
 }
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopover"] {
-  width: auto !important;
+.voice-panel-intro { display: flex; align-items: start; gap: .8rem; }
+.voice-panel-intro strong { display: block; line-height: 1.45; }
+.voice-panel-intro p { color: var(--rh-muted); margin: .15rem 0 0; }
+.voice-panel-mascot {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--rh-sage);
+  color: var(--rh-forest);
 }
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopover"] > button,
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopoverButton"] {
-  background: linear-gradient(135deg, #143E30 0%, #1E5240 100%) !important;
-  color: #FAF8F3 !important;
-  border: 2px solid #D9C498 !important;
-  border-radius: 999px !important;
-  padding: 0.72rem 1.32rem !important;
-  min-height: 54px !important;
-  font-weight: 700 !important;
-  font-size: 0.96rem !important;
-  box-shadow: 0 12px 32px rgba(14, 43, 33, 0.36) !important;
-  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
-  white-space: nowrap !important;
+.voice-panel-reply { white-space: pre-wrap; overflow-wrap: anywhere; }
+[role="dialog"]:has(.voice-panel-intro[dir="rtl"]) [data-testid="stVerticalBlock"] {
+  direction: rtl;
+  text-align: start;
 }
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopover"] > button p,
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopoverButton"] p,
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopover"] svg {
-  color: #FAF8F3 !important;
-  fill: #FAF8F3 !important;
+@media (max-width: 600px) {
+  [role="dialog"]:has(.voice-panel-intro) {
+    inset: auto .5rem max(.5rem, env(safe-area-inset-bottom, 0px)) .5rem !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 1rem - env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopover"] > button:hover,
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopoverButton"]:hover {
-  transform: translateY(-2px) scale(1.03) !important;
-  box-shadow: 0 16px 38px rgba(14, 43, 33, 0.44) !important;
+@media (prefers-reduced-motion: reduce) {
+  .stApp *, [data-testid="stDialog"] * {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
-[data-testid="stPopoverBody"] {
-  max-height: 74vh !important;
-  overflow-y: auto !important;
-  padding-bottom: 1.1rem !important;
+.landing-account-title h2 { margin: 0 0 .2rem !important; padding: 0; }
+.landing-account-title p { margin: 0; font-size: .94rem; }
+@media (min-width: 901px) {
+  [data-testid="stVerticalBlock"].st-key-landing { grid-template-rows: max-content 1fr; }
 }
-.rh-fab-card {
-  padding: 0.35rem 0 0.5rem;
+@media (max-width: 600px) {
+  [data-testid="stMainBlockContainer"]:has(.st-key-landing) {
+    padding-top: .15rem !important;
+  }
+  .landing-description { line-height: 1.45; }
+  .landing-hero h1 { margin: 0 0 .35rem !important; }
 }
-.rh-fab-wave-bubble {
-  display: inline-flex;
-  align-items: center;
+.st-key-public_language [role="radiogroup"] { flex-wrap: nowrap; gap: .35rem; }
+.st-key-public_language [role="radiogroup"] label {
+  flex: 1 1 0;
   justify-content: center;
-  gap: 5px;
-  background: #143E30;
-  border-radius: 16px 16px 16px 4px;
-  padding: 0.65rem 1.05rem;
-  margin-bottom: 0.5rem;
-  border: 1px solid rgba(217, 196, 152, 0.4);
+  min-height: 2.75rem;
+  margin: 0;
+  padding: .25rem .35rem;
+  border: 1px solid var(--rh-sage-border);
+  border-radius: var(--rh-radius-md);
 }
-.rh-wbar {
-  display: inline-block;
-  width: 4px;
-  border-radius: 999px;
-  background: #FAF8F3;
-  animation: rhWave 1.4s ease-in-out infinite;
+.st-key-public_language [role="radiogroup"] label:has(input:checked) {
+  background: var(--rh-sage);
+  border-color: var(--rh-forest);
 }
-.rh-wbar.b1 { height: 10px; animation-delay: 0.0s; }
-.rh-wbar.b2 { height: 18px; animation-delay: 0.12s; background: #D9C498; }
-.rh-wbar.b3 { height: 26px; animation-delay: 0.24s; }
-.rh-wbar.b4 { height: 32px; animation-delay: 0.36s; background: #D9C498; }
-.rh-wbar.b5 { height: 24px; animation-delay: 0.48s; }
-.rh-wbar.b6 { height: 16px; animation-delay: 0.6s; background: #D9C498; }
-.rh-wbar.b7 { height: 10px; animation-delay: 0.72s; }
-@keyframes rhWave {
-  0%, 100% { transform: scaleY(0.55); opacity: 0.75; }
-  50% { transform: scaleY(1.05); opacity: 1; }
-}
-.rh-fab-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #143E30;
-  line-height: 1.25;
-}
-.rh-fab-sub {
-  font-size: 0.78rem;
-  color: #5A6B61;
-  margin-top: 2px;
+.st-key-public_language [role="radiogroup"] label:has(input:focus-visible) {
+  outline: 2px solid var(--rh-gold);
+  outline-offset: 2px;
 }

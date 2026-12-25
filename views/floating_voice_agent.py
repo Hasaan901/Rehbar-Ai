@@ -1,16 +1,4 @@
-"""Floating bottom-right Voice AI Agent widget (Rehbar Ai).
-
-Renders a calm, refined floating voice launcher pinned to the bottom-right
-corner across farmer workspaces using native Streamlit st.popover so voice
-capture (st.audio_input -> Groq Whisper), edge-tts playback (st.audio), and
-navigation buttons all interact directly with Python state (no iframe limits).
-
-Inspired by the voice-first waveform-bubble + round-mic pattern:
-- Deep forest green (#143E30) speech bubble with animated waveform bars
-- Round microphone trigger (real Groq Whisper STT with privacy notice)
-- Automatic spoken reply via free edge-tts (with honest browser fallback)
-- Zero Ollama dependency; optional text fallback always available
-"""
+"""Floating voice companion using native Streamlit recording and playback."""
 from __future__ import annotations
 
 from html import escape
@@ -25,15 +13,16 @@ from services.voice.cloud_speech import (
     synthesize_speech_edge,
     transcribe_audio_cloud_or_local,
 )
+from ui.components import render_language_picker
 from ui.translations import canonical_language, is_rtl
 from views.central_assistant import _generate_evidence_reply
 
 _COPY = {
     "en": {
-        "btn": "🎙️ Talk",
+        "btn": "Ask Rehbar",
         "title": "Rehbar Voice Agent",
-        "subtitle": "Tap the mic below and speak naturally.",
-        "greeting": "Assalam-o-Alaikum! I'm listening. Ask about your farm, weather, crops, or say 'fill farm details'.",
+        "subtitle": "Record a question or type it below.",
+        "greeting": "Assalam-o-Alaikum! Ask me about your farm, crops, or local weather.",
         "rec_label": "Tap to record your question",
         "type_label": "Or type a quick question",
         "ask_btn": "Send",
@@ -42,10 +31,10 @@ _COPY = {
         "go_full": "Full Voice Advisor",
     },
     "ur": {
-        "btn": "🎙️ بولیں",
+        "btn": "رہبر سے پوچھیں",
         "title": "رہبر وائس ایجنٹ",
-        "subtitle": "نیچے مائیک دبائیں اور آرام سے بولیں۔",
-        "greeting": "السلام علیکم! میں سن رہا ہوں۔ کھیت، موسم یا فصل کے بارے میں پوچھیں۔",
+        "subtitle": "سوال ریکارڈ کریں یا نیچے لکھیں۔",
+        "greeting": "السلام علیکم! مجھ سے کھیت، موسم یا فصل کے بارے میں پوچھیں۔",
         "rec_label": "سوال ریکارڈ کرنے کے لیے دبائیں",
         "type_label": "یا لکھ کر سوال پوچھیں",
         "ask_btn": "بھیجیں",
@@ -54,10 +43,10 @@ _COPY = {
         "go_full": "مکمل وائس مشیر",
     },
     "pa": {
-        "btn": "🎙️ بولو",
+        "btn": "رہبر توں پچھو",
         "title": "رہبر وائس ایجنٹ",
-        "subtitle": "تھلے مائیک دباؤ تے آرام نال بولو۔",
-        "greeting": "السلام علیکم! میں سن رہیا آں۔ کھیت، موسم یا فصل بارے پچھو۔",
+        "subtitle": "سوال ریکارڈ کرو یا تھلے لکھو۔",
+        "greeting": "السلام علیکم! میرے کولوں کھیت، موسم یا فصل بارے پچھو۔",
         "rec_label": "سوال ریکارڈ کرن لئی دباؤ",
         "type_label": "یا لکھ کے سوال پچھو",
         "ask_btn": "بھیجو",
@@ -123,127 +112,138 @@ def _navigate_from_agent(target: str) -> None:
     st.rerun()
 
 
-def render_floating_agent(language: str, *, owner_id: str) -> None:
-    """Render the pinned bottom-right floating voice assistant popover."""
-    lang_code = canonical_language(language)
-    rtl = is_rtl(language)
-    c = _COPY.get(lang_code, _COPY["en"])
-    direction = "rtl" if rtl else "ltr"
 
-    st.markdown('<div class="rh-fab-anchor"></div>', unsafe_allow_html=True)
-    with st.popover(c["btn"], help=c["title"]):
-        # Waveform speech-bubble visual (right-side voice agent pattern)
-        st.markdown(
-            f"""
-            <div class="rh-fab-card" style="direction:{direction};text-align:{'right' if rtl else 'left'};">
-              <div class="rh-fab-wave-bubble" aria-hidden="true">
-                <span class="rh-wbar b1"></span>
-                <span class="rh-wbar b2"></span>
-                <span class="rh-wbar b3"></span>
-                <span class="rh-wbar b4"></span>
-                <span class="rh-wbar b5"></span>
-                <span class="rh-wbar b6"></span>
-                <span class="rh-wbar b7"></span>
-              </div>
-              <div class="rh-fab-title">{escape(c['title'])}</div>
-              <div class="rh-fab-sub">{escape(c['subtitle'])}</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+_GREETING_PLAYBACK = {"en": "Listen to greeting", "ur": "خوش آمدید کا پیغام سنیں", "pa": "جی آیاں نوں دا پیغام سنو"}
+_PLAYBACK = {"en": "Listen to reply", "ur": "جواب سنیں", "pa": "جواب سنو"}
+_PROCESSING = {"en": "Processing recording…", "ur": "ریکارڈنگ پر کارروائی جاری ہے…", "pa": "ریکارڈنگ تے کم ہو رہیا اے…"}
+_THINKING = {"en": "Preparing your reply…", "ur": "جواب تیار ہو رہا ہے…", "pa": "جواب تیار ہو رہیا اے…"}
+_MIC_HELP = {
+    "en": "If the mic is blocked, allow microphone access in your browser or type below.",
+    "ur": "اگر مائیک بند ہے تو براؤزر میں اجازت دیں یا نیچے لکھیں۔",
+    "pa": "جے مائیک بند اے، براؤزر وچ اجازت دیو یا تھلے لکھو۔",
+}
+_CLOUD_ANSWER = {
+    "en": "Groq may also process your question and relevant farm context to write a reply.",
+    "ur": "جواب تیار کرنے کے لیے Groq آپ کے سوال اور متعلقہ کھیت کی معلومات کو بھی استعمال کر سکتا ہے۔",
+    "pa": "جواب لکھن لئی Groq تہاڈا سوال تے کھیت دی متعلقہ معلومات وی ورت سکدا اے۔",
+}
+_CLOUD_PLAYBACK = {
+    "en": "Online speech sends the reply text to Microsoft for playback.",
+    "ur": "آواز میں جواب سنانے کے لیے جواب کا متن Microsoft کو بھیجا جاتا ہے۔",
+    "pa": "جواب آواز وچ سناؤن لئی جواب دی لکھائی Microsoft نوں گھلی جاندی اے۔",
+}
+_STT_UNAVAILABLE = {
+    "en": "Speech-to-text is unavailable. You can still type a question.",
+    "ur": "آواز کو متن میں بدلنے کی سہولت دستیاب نہیں۔ آپ سوال لکھ سکتے ہیں۔",
+    "pa": "آواز نوں لکھائی وچ بدلن دی سہولت موجود نہیں۔ تسی سوال لکھ سکدے او۔",
+}
 
-        # Compact language picker
-        lc1, lc2, lc3 = st.columns(3, gap="small")
-        for col, opt in zip((lc1, lc2, lc3), ("English", "اردو", "پنجابی")):
-            if col.button(
-                opt,
-                key=f"fab_lang_{opt}",
-                type="primary" if st.session_state.get("language") == opt else "secondary",
-                use_container_width=True,
-            ):
-                st.session_state["pending_language"] = opt
-                st.rerun()
 
-        # Quick status + privacy disclosure
-        status_info = speech_backend_status(lang_code)
-        if status_info["sends_audio_externally"]:
-            st.caption(stt_privacy_notice(lang_code))
+def _answer(query: str, owner_id: str, lang: str) -> None:
+    profile = get_onboarding_profile(owner_id)
+    evidence, source, update = _generate_evidence_reply(query, owner_id, profile, lang)
+    reply = _ask_groq_llm_grounded(query, evidence, lang)
+    st.session_state["fab_last_reply"] = reply
+    st.session_state["fab_last_source"] = source
+    st.session_state.setdefault("ca_chat_history", []).extend([
+        {"role": "user", "text": query},
+        {"role": "assistant", "text": evidence, "source": source},
+    ])
+    if update:
+        st.session_state["ca_pending_profile_update"] = update
 
-        # Show last reply + spoken MP3 playback
-        align = "right" if rtl else "left"
-        last_reply = st.session_state.get("fab_last_reply") or c["greeting"]
-        last_source = st.session_state.get("fab_last_source")
-        st.markdown(
-            f'<div class="rh-assistant-bubble-ai" style="max-width:100%;direction:{direction};text-align:{align};">'
-            f'{escape(last_reply)}</div>',
-            unsafe_allow_html=True,
+
+def _on_dismiss() -> None:
+    st.session_state["fab_restore_focus"] = True
+
+
+def _render_panel(language: str, owner_id: str) -> None:
+    lang = canonical_language(language)
+    direction = "rtl" if is_rtl(language) else "ltr"
+    c = _COPY[lang]
+    st.html(
+        f'<div class="voice-panel-intro" lang="{lang}" dir="{direction}">'
+        '<span class="voice-panel-mascot" aria-hidden="true">✦</span>'
+        f'<div><strong>{escape(c["greeting"])}</strong><p>{escape(c["subtitle"])}</p></div></div>'
+    )
+    status = speech_backend_status(lang)
+    if status["sends_audio_externally"]:
+        st.caption(stt_privacy_notice(lang))
+        st.caption(_CLOUD_ANSWER[lang])
+    elif status["stt_provider"] == "none":
+        st.caption(_STT_UNAVAILABLE[lang])
+
+    if status["edge_tts_available"]:
+        st.caption(_CLOUD_PLAYBACK[lang])
+
+    attempt = st.session_state.get("fab_mic_attempt", 0)
+    audio = st.audio_input(c["rec_label"], key=f"fab_audio_input_{attempt}",
+                           disabled=status["stt_provider"] == "none")
+    if status["stt_provider"] != "none":
+        st.caption(_MIC_HELP[lang])
+
+    play_reply = False
+    if audio is not None:
+        raw = audio.getvalue()
+        digest = compute_audio_digest(raw)
+        # Process each widget's clip once, but accept a new recording with identical bytes.
+        if (attempt, digest) != st.session_state.get("fab_mic_digest"):
+            st.session_state["fab_mic_digest"] = (attempt, digest)
+            st.session_state["fab_mic_attempt"] = attempt + 1
+            with st.spinner(_PROCESSING[lang]):
+                result = transcribe_audio_cloud_or_local(raw, lang)
+            if result.status == "ok" and result.text:
+                with st.spinner(_THINKING[lang]):
+                    _answer(result.text, owner_id, lang)
+                play_reply = True
+            elif result.error_message:
+                st.warning(result.error_message)
+
+    with st.form("fab_text_form", clear_on_submit=True, border=False):
+        typed = st.text_input(c["type_label"], key="fab_text_q")
+        if st.form_submit_button(c["ask_btn"], type="primary", width="stretch") and typed.strip():
+            with st.spinner(_THINKING[lang]):
+                _answer(typed.strip(), owner_id, lang)
+            play_reply = True
+
+    last_reply = st.session_state.get("fab_last_reply")
+    last_source = st.session_state.get("fab_last_source")
+    if last_reply:
+        st.html(
+            f'<div class="rh-assistant-bubble-ai voice-panel-reply" dir="auto">'
+            f'{escape(last_reply)}</div>'
         )
         if last_source:
             st.caption(last_source)
+    listen = _PLAYBACK[lang] if last_reply else _GREETING_PLAYBACK[lang]
+    if st.button(listen, key="fab_play_btn") or play_reply:
+        spoken = synthesize_speech_edge(last_reply or c["greeting"], lang)
+        if spoken.status == "ok" and spoken.audio_bytes:
+            st.audio(spoken.audio_bytes, format=spoken.mime_type, autoplay=True)
+            if spoken.warning:
+                st.caption(spoken.warning)
+        elif spoken.error_message:
+            st.warning(spoken.error_message)
 
-        should_play = bool(st.session_state.pop("fab_autoplay", False))
-        play_req = st.button("🔊 " + {"en": "Listen", "ur": "سنیں", "pa": "سنو"}.get(lang_code, "Listen"), key="fab_play_btn", use_container_width=False)
-        if should_play or play_req:
-            tts_res = synthesize_speech_edge(last_reply, lang_code)
-            if tts_res.status == "ok" and tts_res.audio_bytes:
-                st.audio(tts_res.audio_bytes, format=tts_res.mime_type, autoplay=True)
-                if tts_res.warning:
-                    st.caption(f"ℹ️ {tts_res.warning}")
-            elif tts_res.error_message:
-                st.caption(f"ℹ️ {tts_res.error_message}")
+    with st.expander({"en": "More options", "ur": "مزید اختیارات", "pa": "ہور چوناں"}[lang]):
+        render_language_picker(language, "fab_language")
+        for target, label in (("onboarding", "go_details"), ("weather", "go_weather"), ("ai_advisor", "go_full")):
+            if st.button(c[label], key=f"fab_nav_{target}", width="stretch"):
+                _navigate_from_agent(target)
 
-        # Real microphone capture -> Groq Whisper STT -> grounded reply
-        attempt = int(st.session_state.get("fab_mic_attempt", 0))
-        audio = st.audio_input(
-            c["rec_label"],
-            key=f"fab_audio_input_{attempt}",
-            label_visibility="visible",
+
+def render_floating_agent(language: str, *, owner_id: str) -> None:
+    """Keep the launcher outside the workspace scroll area and open a native dialog."""
+    copy = _COPY[canonical_language(language)]
+    opened = st.button(copy["btn"], icon=":material/mic:", key="voice_launcher", type="primary", width="content")
+    if st.session_state.pop("fab_restore_focus", False):
+        st.html(
+            """<script>
+            requestAnimationFrame(() => {
+                document.querySelector(".st-key-voice_launcher button")?.focus({preventScroll: true});
+            });
+            </script>""",
+            unsafe_allow_javascript=True,
         )
-        if audio is not None:
-            raw = audio.getvalue() if hasattr(audio, "getvalue") else audio.read()
-            digest = compute_audio_digest(raw)
-            if digest != st.session_state.get("fab_mic_digest"):
-                st.session_state["fab_mic_digest"] = digest
-                st.session_state["fab_mic_attempt"] = attempt + 1
-                with st.spinner("Processing voice..."):
-                    stt = transcribe_audio_cloud_or_local(raw, lang_code)
-                if stt.status == "ok" and stt.text:
-                    profile = get_onboarding_profile(owner_id)
-                    ev_reply, src, upd = _generate_evidence_reply(stt.text, owner_id, profile, lang_code)
-                    spoken_reply = _ask_groq_llm_grounded(stt.text, ev_reply, lang_code)
-                    st.session_state["fab_last_reply"] = spoken_reply
-                    st.session_state["fab_last_source"] = src
-                    st.session_state["fab_autoplay"] = True
-                    st.session_state.setdefault("ca_chat_history", []).append({"role": "user", "text": stt.text})
-                    st.session_state["ca_chat_history"].append({"role": "assistant", "text": ev_reply, "source": src})
-                    if upd:
-                        st.session_state["ca_pending_profile_update"] = upd
-                    st.rerun()
-                elif stt.error_message:
-                    st.warning(stt.error_message)
-
-        # Optional quick text input
-        with st.form("fab_text_form", clear_on_submit=True):
-            tc1, tc2 = st.columns([3.5, 1], vertical_alignment="bottom")
-            typed = tc1.text_input(c["type_label"], key="fab_text_q", label_visibility="collapsed", placeholder=c["type_label"])
-            if tc2.form_submit_button(c["ask_btn"], use_container_width=True) and typed.strip():
-                profile = get_onboarding_profile(owner_id)
-                ev_reply, src, upd = _generate_evidence_reply(typed.strip(), owner_id, profile, lang_code)
-                spoken_reply = _ask_groq_llm_grounded(typed.strip(), ev_reply, lang_code)
-                st.session_state["fab_last_reply"] = spoken_reply
-                st.session_state["fab_last_source"] = src
-                st.session_state["fab_autoplay"] = True
-                st.session_state.setdefault("ca_chat_history", []).append({"role": "user", "text": typed.strip()})
-                st.session_state["ca_chat_history"].append({"role": "assistant", "text": ev_reply, "source": src})
-                if upd:
-                    st.session_state["ca_pending_profile_update"] = upd
-                st.rerun()
-
-        # Quick navigation buttons
-        n1, n2, n3 = st.columns(3, gap="small")
-        if n1.button(c["go_details"], key="fab_nav_details", use_container_width=True):
-            _navigate_from_agent("onboarding")
-        if n2.button(c["go_weather"], key="fab_nav_weather", use_container_width=True):
-            _navigate_from_agent("weather")
-        if n3.button(c["go_full"], key="fab_nav_full", type="primary", use_container_width=True):
-            _navigate_from_agent("ai_advisor")
+    if opened:
+        st.dialog(copy["title"], width="medium", on_dismiss=_on_dismiss)(_render_panel)(language, owner_id)

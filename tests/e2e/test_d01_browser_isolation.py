@@ -22,7 +22,7 @@ def test_d01_two_independent_browser_sessions_cannot_view_or_delete_each_others_
     page_b = ctx_b.new_page()
     try:
         page_a.goto(application.url, wait_until="domcontentloaded")
-        expect(page_a.get_by_role("heading", name="Sign in to Rehbar Ai", exact=False)).to_be_visible(timeout=20_000)
+        expect(page_a.get_by_role("heading", name="Welcome back", exact=True)).to_be_visible(timeout=20_000)
         expect(page_a.get_by_role("button", name="Sign out", exact=True)).to_have_count(0)
         screenshot(page_a, SCREENSHOTS_DIR, "d01_login_gate.png", full_page=True)
 
@@ -69,7 +69,7 @@ def test_d01_two_independent_browser_sessions_cannot_view_or_delete_each_others_
 
         # Verify logout invalidates User A's session and returns to login gate.
         page_a.get_by_role("button", name="Sign out", exact=True).click()
-        expect(page_a.get_by_role("heading", name="Sign in to Rehbar Ai", exact=False)).to_be_visible(timeout=15_000)
+        expect(page_a.get_by_role("heading", name="Welcome back", exact=True)).to_be_visible(timeout=15_000)
         expect(page_a.get_by_text("User A Secret Farm", exact=False)).to_have_count(0)
     finally:
         ctx_a.close()

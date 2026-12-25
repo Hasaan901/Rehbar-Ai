@@ -1,6 +1,9 @@
 """Reusable Refined Agri-Tech Editorial interface components."""
+from collections.abc import Callable
 from html import escape
 import streamlit as st
+
+from ui.translations import canonical_language
 
 
 def page_header(eyebrow: str, title: str, description: str) -> None:
@@ -31,3 +34,22 @@ def editorial_banner(kicker: str, title: str, subtitle: str) -> None:
         f'</div>',
         unsafe_allow_html=True,
     )
+
+
+def render_language_picker(language: str, key: str, *, before_rerun: Callable[[], None] | None = None) -> None:
+    options = {"en": "English", "ur": "اردو", "pa": "پنجابی"}
+    current = options[canonical_language(language)]
+    selected = st.radio(
+        {"English": "Language", "اردو": "زبان", "پنجابی": "زبان"}[current],
+        tuple(options.values()),
+        index=tuple(options.values()).index(current),
+        horizontal=True,
+        key=key,
+        label_visibility="collapsed",
+        width="stretch",
+    )
+    if selected != current:
+        st.session_state["pending_language"] = selected
+        if before_rerun is not None:
+            before_rerun()
+        st.rerun()

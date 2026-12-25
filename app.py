@@ -9,7 +9,7 @@ from services.regions import get_default_region_id, get_region_pack, list_region
 from storage.database import InvalidDatabaseSchema, UnsupportedSchemaVersion, initialize_database
 from ui.layout import apply_styles,configure_page
 from ui.translations import canonical_language, is_rtl, t
-from views import assistant, auth, call_session, climate, copilot_home, dashboard, economics, extension_portal, farm_profile, farmer_platform, govt_portal, onboarding, overview, placeholders, report, rotation, season_planner, tour_guide, voice_assistant
+from views import assistant, auth, call_session, climate, copilot_home, dashboard, economics, extension_portal, farm_profile, farmer_platform, floating_voice_agent, govt_portal, onboarding, overview, placeholders, report, rotation, season_planner, tour_guide, voice_assistant
 logging.basicConfig(level=logging.INFO,format="%(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("kisan_ai")
 PAGE_IDS = ("overview", "season_planner", "call_session", "farm_profile", "climate", "rotation", "economics", "assistant", "voice", "dashboard", "report")
@@ -225,6 +225,8 @@ def main() -> None:
     st.session_state["_active_owner_id"] = owner_id
     active_region = st.session_state.get("active_region_id", get_default_region_id())
     active_mode = st.session_state.get("app_mode", "farmer_voice")
+    if active_mode in ("welcome_assistant", "onboarding", "farmer_platform", "farmer_voice"):
+        floating_voice_agent.render_floating_agent(st.session_state.language, owner_id=owner_id)
     if active_mode == "welcome_assistant":
         tour_guide.render(st.session_state.language, user_display_name=current_user.display_name)
         return

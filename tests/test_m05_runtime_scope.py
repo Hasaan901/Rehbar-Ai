@@ -75,6 +75,8 @@ def test_m05_runtime_scope_against_m04():
         "services/voice/cloud_speech.py",
         # Step 1 Welcome Assistant (tour_guide).
         "views/tour_guide.py",
+        # Floating bottom-right Voice AI Agent widget.
+        "views/floating_voice_agent.py",
     }
     files = set(ROOT / name for name in ROOT_FILES)
     for prefix in PREFIXES:

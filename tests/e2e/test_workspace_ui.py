@@ -27,6 +27,7 @@ def test_public_entry_and_farmer_companion_at_320px(page, application):
     expect(welcome).to_be_visible(timeout=20_000)
     expect(welcome.locator("audio")).to_have_count(0)
     welcome.get_by_role("button", name="Open My Dashboard").click()
+    expect(welcome).to_have_count(0)
 
     launcher = page.get_by_role("button", name="Ask Rehbar")
     expect(launcher).to_be_visible()
@@ -37,7 +38,8 @@ def test_public_entry_and_farmer_companion_at_320px(page, application):
     }""")
 
     launcher.focus()
-    page.keyboard.press("Enter")
+    expect(launcher).to_be_focused()
+    launcher.press("Enter")
     dialog = page.get_by_role("dialog")
     expect(dialog.get_by_label("Or type a quick question")).to_be_attached()
     bounds = dialog.bounding_box()
@@ -51,7 +53,6 @@ def test_public_entry_and_farmer_companion_at_320px(page, application):
     page.get_by_role("button", name="Profile: 0% · Edit").click()
     expect(page.get_by_role("heading", name="Personal Information")).to_be_visible()
     expect(page.get_by_test_id("stException")).to_have_count(0)
-
 
 
 def test_welcome_language_picker_tracks_sidebar(page, application):

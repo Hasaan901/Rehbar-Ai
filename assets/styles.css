@@ -946,31 +946,53 @@ div[data-testid="stMetricValue"] {
 /* ==========================================================================
    Floating Bottom-Right Voice AI Agent (Waveform Bubble + Round Mic Button)
    ========================================================================== */
-[data-testid="stVerticalBlock"]:has(> .element-container .rh-fab-anchor) {
-  position: relative;
+div[data-testid="stElementContainer"]:has(.rh-fab-anchor) {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
 }
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stElementContainer"] [data-testid="stPopover"] {
+div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] {
   position: fixed !important;
-  right: 22px !important;
-  bottom: 22px !important;
+  right: 24px !important;
+  bottom: 64px !important;
   z-index: 9999 !important;
   width: auto !important;
+  margin: 0 !important;
 }
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stElementContainer"] [data-testid="stPopover"] > button {
+div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopover"] {
+  width: auto !important;
+}
+div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopover"] > button,
+div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopoverButton"] {
   background: linear-gradient(135deg, #143E30 0%, #1E5240 100%) !important;
   color: #FAF8F3 !important;
   border: 2px solid #D9C498 !important;
   border-radius: 999px !important;
-  padding: 0.78rem 1.28rem !important;
+  padding: 0.72rem 1.32rem !important;
   min-height: 54px !important;
   font-weight: 700 !important;
-  font-size: 0.95rem !important;
-  box-shadow: 0 12px 32px rgba(14, 43, 33, 0.34) !important;
+  font-size: 0.96rem !important;
+  box-shadow: 0 12px 32px rgba(14, 43, 33, 0.36) !important;
   transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+  white-space: nowrap !important;
 }
-div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stElementContainer"] [data-testid="stPopover"] > button:hover {
+div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopover"] > button p,
+div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopoverButton"] p,
+div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopover"] svg {
+  color: #FAF8F3 !important;
+  fill: #FAF8F3 !important;
+}
+div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopover"] > button:hover,
+div[data-testid="stElementContainer"]:has(.rh-fab-anchor) + div[data-testid="stLayoutWrapper"] [data-testid="stPopoverButton"]:hover {
   transform: translateY(-2px) scale(1.03) !important;
-  box-shadow: 0 16px 38px rgba(14, 43, 33, 0.42) !important;
+  box-shadow: 0 16px 38px rgba(14, 43, 33, 0.44) !important;
+}
+[data-testid="stPopoverBody"] {
+  max-height: 74vh !important;
+  overflow-y: auto !important;
+  padding-bottom: 1.1rem !important;
 }
 .rh-fab-card {
   padding: 0.35rem 0 0.5rem;

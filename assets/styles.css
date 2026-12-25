@@ -717,3 +717,228 @@ div[data-testid="stExpander"] {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Refined Agri-Tech Editorial System (v2 Redesign Layer)
+   Deep Forest #143E30 · Warm Ivory #FAF8F3 · Sage #E8F0E3 · Harvest Gold #B0894C
+   ========================================================================== */
+:root {
+  --rh-forest: #143E30;
+  --rh-forest-deep: #0E2B21;
+  --rh-forest-mid: #1E5240;
+  --rh-sage: #E8F0E3;
+  --rh-sage-soft: #F2F6EE;
+  --rh-sage-mid: #C7D8C0;
+  --rh-sage-border: #D6DFD1;
+  --rh-ivory: #FAF8F3;
+  --rh-ivory-warm: #F4F0E7;
+  --rh-surface: #FFFFFF;
+  --rh-bg: #FAF8F3;
+  --rh-gold: #B0894C;
+  --rh-gold-soft: #F7F1E5;
+  --rh-earth: #8C6A43;
+  --rh-text: #1B2821;
+  --rh-text-soft: #4F6056;
+  --rh-muted: #66756C;
+  --rh-border-subtle: rgba(20, 62, 48, 0.09);
+  --rh-shadow-xs: 0 1px 2px rgba(14, 43, 33, 0.04);
+  --rh-shadow-sm: 0 2px 10px rgba(14, 43, 33, 0.045);
+  --rh-shadow-md: 0 10px 30px rgba(14, 43, 33, 0.075);
+  --rh-shadow-lg: 0 22px 54px rgba(14, 43, 33, 0.14);
+  --rh-font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --rh-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
+  --rh-font-rtl: "Noto Nastaliq Urdu", "Geeza Pro", Tahoma, sans-serif;
+}
+
+html, body, .stApp {
+  background: var(--rh-ivory) !important;
+  color: var(--rh-text) !important;
+  font-family: var(--rh-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial typography polish */
+h1, .kisan-overview h1 {
+  font-family: var(--rh-font-display) !important;
+  color: var(--rh-forest) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+h2, .kisan-overview h2 {
+  color: var(--rh-forest) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.015em !important;
+}
+.locale-urdu h1, .locale-punjabi h1,
+.farm-page[lang="ur"] h1, .farm-page[lang="pa"] h1 {
+  font-family: var(--rh-font-rtl) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+.eyebrow, .rh-banner-kicker {
+  color: var(--rh-earth) !important;
+  letter-spacing: 0.11em !important;
+  font-weight: 700 !important;
+}
+.rh-page-banner .rh-banner-kicker {
+  color: #E3CE9E !important;
+}
+
+/* Sidebar — deep botanical editorial rail */
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, #0E2B21 0%, #143E30 58%, #0B231B 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+[data-testid="stSidebar"] .brand {
+  padding: 0.45rem 0 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 0.85rem;
+}
+[data-testid="stSidebar"] .brand-name {
+  font-family: var(--rh-font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+[data-testid="stSidebar"] .brand-sub {
+  color: #D9C498 !important;
+  opacity: 0.9;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+  background: rgba(232, 240, 227, 0.14) !important;
+  border: 1px solid rgba(176, 137, 76, 0.55) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+}
+[data-testid="stSidebar"] .sidebar-avatar {
+  background: linear-gradient(135deg, #D9C498 0%, #B0894C 100%) !important;
+  color: #0E2B21 !important;
+}
+
+/* Editorial Cards & Surfaces */
+.scope-card, .feature-card, .status-card, .placeholder-card, .rh-card {
+  background: var(--rh-surface) !important;
+  border: 1px solid var(--rh-sage-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--rh-shadow-xs) !important;
+  transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
+}
+.scope-card:hover, .feature-card:hover, .status-card:hover, .rh-card:hover {
+  border-color: #B7C9AF !important;
+  box-shadow: var(--rh-shadow-sm) !important;
+  transform: translateY(-1px);
+}
+.hero, .kisan-overview .hero {
+  background: linear-gradient(125deg, #FFFFFF 0%, #F4F7F1 68%, #F7F1E5 100%) !important;
+  border: 1px solid var(--rh-sage-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--rh-shadow-sm) !important;
+}
+.tag {
+  background: var(--rh-gold-soft) !important;
+  border: 1px solid rgba(176, 137, 76, 0.35) !important;
+  color: #6B4F24 !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* Refined Banners */
+.rh-page-banner {
+  background: linear-gradient(128deg, #0E2B21 0%, #143E30 62%, #1E5240 100%) !important;
+  border: 1px solid rgba(176, 137, 76, 0.22);
+  border-radius: 16px !important;
+  box-shadow: var(--rh-shadow-sm) !important;
+}
+.rh-page-banner h2 {
+  font-family: var(--rh-font-display) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  font-size: 1.55rem !important;
+}
+
+/* Crisp Editorial Metrics */
+div[data-testid="stMetric"] {
+  background: var(--rh-surface) !important;
+  border: 1px solid var(--rh-sage-border) !important;
+  border-top: 2.5px solid var(--rh-gold) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--rh-shadow-xs) !important;
+}
+div[data-testid="stMetricValue"] {
+  font-family: var(--rh-font-display) !important;
+  color: var(--rh-forest) !important;
+  font-weight: 600 !important;
+}
+
+/* Inputs, Selects & Buttons */
+[data-testid="stMain"] [data-baseweb="input"],
+[data-testid="stMain"] [data-baseweb="textarea"] {
+  border: 1px solid #CFD7CA !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  box-shadow: inset 0 1px 2px rgba(14, 43, 33, 0.02);
+}
+[data-testid="stMain"] [data-baseweb="input"]:focus-within,
+[data-testid="stMain"] [data-baseweb="textarea"]:focus-within {
+  border-color: var(--rh-forest) !important;
+  box-shadow: 0 0 0 3px rgba(20, 62, 48, 0.10) !important;
+}
+[data-testid="stMain"] button[data-testid="stBaseButton-primary"],
+[data-testid="stFormSubmitButton"] button {
+  background: var(--rh-forest) !important;
+  border: 1px solid var(--rh-forest) !important;
+  color: #FFFFFF !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(20, 62, 48, 0.16) !important;
+  transition: background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease !important;
+}
+[data-testid="stMain"] button[data-testid="stBaseButton-primary"]:hover,
+[data-testid="stFormSubmitButton"] button:hover {
+  background: var(--rh-forest-mid) !important;
+  border-color: var(--rh-forest-mid) !important;
+  box-shadow: 0 4px 14px rgba(20, 62, 48, 0.22) !important;
+}
+[data-testid="stMain"] button[data-testid="stBaseButton-secondary"] {
+  background: #FFFFFF !important;
+  border: 1px solid #CFD7CA !important;
+  color: var(--rh-forest) !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: border-color 0.16s ease, background 0.16s ease !important;
+}
+[data-testid="stMain"] button[data-testid="stBaseButton-secondary"]:hover {
+  border-color: var(--rh-forest) !important;
+  background: var(--rh-sage-soft) !important;
+}
+
+/* Editorial Tabs */
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+  background: var(--rh-surface) !important;
+  color: var(--rh-forest) !important;
+  border-bottom: 2px solid var(--rh-gold) !important;
+}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+  background-color: var(--rh-gold) !important;
+}
+
+/* Reusable editorial helper */
+.rh-section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rh-earth);
+  margin-bottom: 0.4rem;
+}
+.rh-section-kicker::before {
+  content: "";
+  width: 18px;
+  height: 1.5px;
+  background: var(--rh-gold);
+  display: inline-block;
+}

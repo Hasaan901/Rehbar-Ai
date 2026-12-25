@@ -215,6 +215,10 @@ def load_full_demo_workspace(
         extension_seeded = seed_demo_extension_data(owner_id=owner_id)
     except Exception:
         extension_seeded = {"alerts": 0, "tickets": 0, "demands": 0}
+    try:
+        _seed_demo_onboarding_profile(owner_id=owner_id, linked_farm_profile_id=profile.id)
+    except Exception:
+        pass
     return {
         "farm_id": profile.id,
         "farm_name": profile.farm_name,
@@ -223,6 +227,55 @@ def load_full_demo_workspace(
         "economics_status": econ_result.get("status"),
         "extension_seeded": extension_seeded,
     }
+
+
+def _seed_demo_onboarding_profile(*, owner_id: str, linked_farm_profile_id: str) -> None:
+    """Populate farmer_onboarding_profiles for Judge Demo so dashboard shows 3.5 ac, not 0 ac."""
+    from services.onboarding_service import (
+        add_field,
+        get_onboarding_profile,
+        list_fields,
+        save_onboarding_draft,
+    )
+
+    existing = get_onboarding_profile(owner_id)
+    if existing and existing.get("total_land_acres"):
+        return
+    save_onboarding_draft(
+        owner_id,
+        {
+            "full_name": "Judge Demo",
+            "district_id": "sheikhupura",
+            "tehsil": "Sheikhupura",
+            "village": "Demo Chak (Synthetic)",
+            "total_land_acres": 3.5,
+            "land_ownership": "owner",
+            "soil_type": "loamy",
+            "water_source": "canal_and_tubewell",
+            "water_availability": "limited",
+            "irrigation_method": "flood_furrow",
+            "previous_crops": ["rice"],
+            "current_crops": ["wheat"],
+            "planned_crops": ["wheat", "chickpea"],
+            "farming_budget_pkr": 300000,
+            "challenges": ["water_shortage", "heatwave"],
+            "goals_priorities": "Compare wheat vs chickpea profit for 3.5 acres (synthetic demo data).",
+            "linked_farm_profile_id": linked_farm_profile_id,
+        },
+        onboarding_status="in_progress",
+    )
+    if not list_fields(owner_id):
+        add_field(
+            owner_id,
+            field_name="Main Canal Plot (Demo)",
+            acreage=3.5,
+            ownership_type="owner",
+            soil_type="loamy",
+            current_crop="wheat",
+            previous_crop="rice",
+            crop_stage="vegetative",
+            boundary_note="Synthetic demo plot — Sheikhupura",
+        )
 
 
 def seed_demo_extension_data(

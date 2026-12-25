@@ -118,6 +118,10 @@ def get_historical_dataset(location: ClimateLocation, *, offline: bool = False, 
                            consent_location: str | None = None, request_audit: list[str] | None = None) -> dict[str, Any]:
     cache_dir = Path(cache_dir) if cache_dir else Path(os.environ.get("KISAN_CLIMATE_CACHE_DIR",config.DATA_DIR / "cache/climate"))
     key = historical_key(location, start, end)
+    if offline and not refresh:
+        snapshot = load_curated_snapshot(location, start=start, end=end)
+        if snapshot is not None:
+            return snapshot
     if not refresh:
         try:
             records, manifest = load_cache(cache_dir, key)

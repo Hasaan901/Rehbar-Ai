@@ -597,8 +597,8 @@ def render(language: str, *, owner_id: str, on_complete_mode: str = "farmer_plat
                     except Exception as exc:
                         st.error(f"Could not complete onboarding: {exc}")
                     else:
-                        st.session_state["app_mode"] = on_complete_mode
-                        st.session_state["farmer_module"] = "farm_overview"
+                        st.session_state["_pending_app_mode"] = on_complete_mode
+                        st.session_state["_pending_farmer_module"] = "farm_overview"
                         st.success("Your personalized Rehbar AI farm dashboard is ready!")
                         st.rerun()
 

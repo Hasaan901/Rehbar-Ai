@@ -1,622 +1,402 @@
-"""Guided Farmer Onboarding — Conversational AI & Manual Form Modes.
+"""Personalized 14-Module Farmer Dashboard (Stage 3).
 
-Allows farmers to skip unknown questions (including soil), go back, edit previous
-answers, save progress & resume later, review everything, and explicitly grant
-permission before saving and activating the farm profile.
+Connects every module directly to the farmer's saved onboarding profile and
+reuses existing authoritative Rehbar AI engines (rotation, season_planner,
+climate, economics, report, farm_profile).
 """
 from __future__ import annotations
 
 from html import escape
-import json
 import streamlit as st
-import streamlit.components.v1 as components
 
 import config
-from models.voice import resolve_voice_language
+from services.early_warnings import generate_location_warnings
+from services.extension_service import (
+    create_support_request,
+    list_anonymized_pest_reports,
+    list_extension_assignments,
+    list_support_messages,
+    list_support_requests,
+    send_support_message,
+    submit_pest_report,
+)
 from services.onboarding_service import (
-    ONBOARDING_STEPS,
-    PUNJAB_TEHSILS,
-    SOIL_TYPE_OPTIONS,
     add_field,
-    complete_onboarding,
+    calculate_profile_completeness,
     delete_field,
     get_onboarding_profile,
     list_fields,
-    parse_conversational_answer,
-    save_onboarding_draft,
 )
-from services.voice.asr import get_default_asr_provider, transcribe_audio
-from services.voice.audio import compute_audio_digest, validate_wav_audio
-from ui.translations import canonical_language, is_rtl
+from services.regions import get_region_pack
+from services.schemes_service import list_schemes_for_farmer, save_scheme_bookmark
+from ui.translations import canonical_language
+from views import central_assistant, climate, economics, farm_profile, report, rotation, season_planner, tour_guide
 
-_STEP_PROMPTS = {
-    "personal": {
-        "en": "Assalam-o-Alaikum! Let's start with your name, contact info (optional), and years of farming experience.",
-        "ur": "السلام علیکم! آئیے آپ کا نام، رابطہ (اختیاری) اور کاشتکاری کے تجربے سے شروع کریں۔",
-        "pa": "السلام علیکم! آؤ تہاڈا ناں، رابطہ (مرضی نال) تے کھیتی تجربے توں شروع کریے۔",
-    },
-    "location": {
-        "en": "Which district, tehsil, and village is your farm in? GPS coordinates are optional and only saved with your permission.",
-        "ur": "آپ کا کھیت کس ضلع، تحصیل اور گاؤں میں ہے؟ GPS صرف آپ کی اجازت سے محفوظ ہوگا۔",
-        "pa": "تہاڈا کھیت کس ضلعے، تحصیل تے پنڈ وچ اے؟ GPS صرف تہاڈی اجازت نال محفوظ ہووے گا۔",
-    },
-    "land": {
-        "en": "How many acres do you farm in total, and is the land owned, leased, or tenant/batai? You can also add individual fields below.",
-        "ur": "آپ کل کتنے ایکڑ زمین کاشت کرتے ہیں اور ملکیت کی نوعیت کیا ہے؟",
-        "pa": "تسیں کل کنے ایکڑ واہندے او تے زمین اپنی اے، ٹھیکے تے یا بٹائی تے؟",
-    },
-    "soil": {
-        "en": "Tell me about your soil (type, pH, fertility, drainage). It is completely okay to skip or mark 'unknown' if you haven't tested your soil.",
-        "ur": "اپنی مٹی کی قسم، پی ایچ اور زرخیزی بتائیں۔ اگر معلوم نہ ہو تو 'نامعلوم' منتخب کریں یا چھوڑ دیں۔",
-        "pa": "اپنی مٹی دی قسم، پی ایچ تے طاقت دسو۔ پتہ ناں ہووے تے 'نامعلوم' چنو یا چھڈ دیو۔",
-    },
-    "water": {
-        "en": "What is your main water source (canal, tubewell, rainfed), irrigation method, frequency, and any water shortages?",
-        "ur": "آپ کے پانی کا بنیادی ذریعہ کیا ہے اور آبپاشی میں کوئی مشکل تو نہیں؟",
-        "pa": "تہاڈے پانی دا وڈا ذریعہ کی اے تے آبپاشی وچ کوئی مسئلہ تے نئیں؟",
-    },
-    "crops": {
-        "en": "Which crops are you currently growing, what did you grow previously, and what do you plan next?",
-        "ur": "اس وقت کون سی فصلیں لگی ہیں، پچھلی فصل کون سی تھی اور آئندہ کیا منصوبہ ہے؟",
-        "pa": "ہن کیہڑیاں فصلاں لگیاں نیں، پچھلی فصل کی سی تے اگلی واری کی پلان اے؟",
-    },
-    "resources": {
-        "en": "What resources do you have available (seeds, fertilizers, tractor/machinery, labour, livestock)?",
-        "ur": "آپ کے پاس کون سے وسائل دستیاب ہیں (بیج، کھاد، مشینری، مزدور، مویشی)؟",
-        "pa": "تہاڈے کول کیہڑے وسائل نیں (بیج، کھاد، مشینری، کامے، ڈنگر)؟",
-    },
-    "financial": {
-        "en": "What is your approximate seasonal farming budget (PKR), key input costs, and any financial limitations?",
-        "ur": "آپ کا اندازاً موسمی بجٹ (روپے)، بڑے اخراجات اور مالی مشکلات کیا ہیں؟",
-        "pa": "تہاڈا اندازاً موسمی بجٹ، وڈے خرچے تے مالی مسئلے کی نیں؟",
-    },
-    "challenges": {
-        "en": "What are your biggest challenges (pests, water, soil, weather, market) and top goals for this season?",
-        "ur": "آپ کے بڑے مسائل (کیڑے، پانی، مٹی، موسم، منڈی) اور اس سیزن کے اہداف کیا ہیں؟",
-        "pa": "تہاڈے وڈے مسئلے (کیڑے، پانی، مٹی، موسم، منڈی) تے اس سیزن دے مقصد کی نیں؟",
-    },
-    "review": {
-        "en": "Please review your farm profile carefully. You can go back to edit any section. Give permission below to save and unlock your personalized dashboard.",
-        "ur": "برائے مہربانی اپنے فارم پروفائل کا جائزہ لیں۔ محفوظ کرنے اور ڈیش بورڈ کھولنے کے لیے نیچے اجازت دیں۔",
-        "pa": "اپنے کھیت پروفائل دا جائزہ لو۔ محفوظ کرن تے ڈیش بورڈ کھولن لئی تھلے اجازت دیو۔",
-    },
-}
+FARMER_MODULES = (
+    ("farm_overview", "1. Farm Overview"),
+    ("field_management", "2. Field Management"),
+    ("soil_intelligence", "3. Soil Intelligence"),
+    ("crop_planning", "4. Crop Planning"),
+    ("crop_health", "5. Crop Health & Disease"),
+    ("weather_climate", "6. Weather & Climate"),
+    ("smart_irrigation", "7. Smart Irrigation"),
+    ("fertilizer_mgmt", "8. Fertilizer Management"),
+    ("financial_mgmt", "9. Financial Management"),
+    ("market_intel", "10. Market Intelligence"),
+    ("govt_schemes", "11. Government Schemes"),
+    ("ai_advisor", "12. AI Agricultural Advisor"),
+    ("extension_support", "13. Extension Worker Support"),
+    ("reports_history", "14. Reports & History"),
+)
 
 
-def _read_audio_bytes(audio_obj: object) -> bytes | None:
-    if audio_obj is None:
-        return None
-    limit = config.VOICE_MAX_BYTES + 1
-    if isinstance(audio_obj, (bytes, bytearray)):
-        return bytes(audio_obj[:limit])
-    if hasattr(audio_obj, "read"):
-        if hasattr(audio_obj, "seek"):
-            try:
-                audio_obj.seek(0)
-            except Exception:
-                pass
-        try:
-            data = audio_obj.read(limit)
-        except TypeError:
-            data = audio_obj.read()
-        return bytes(data[:limit]) if data is not None else None
-    if hasattr(audio_obj, "getvalue"):
-        data = audio_obj.getvalue()
-        return bytes(data[:limit]) if data is not None else None
-    return None
-
-
-def _speak_button(text: str, lang_code: str, key: str) -> None:
-    speech_lang = {"en": "en-US", "ur": "ur-PK", "pa": "pa-PK"}.get(lang_code, "en-US")
-    safe_text = json.dumps(text).replace("</", "<\\/")
-    safe_lang = json.dumps(speech_lang).replace("</", "<\\/")
-    lbl = {"en": "Listen", "ur": "سنیں", "pa": "سنو"}.get(lang_code, "Listen")
-    lbl_pause = {"en": "Pause", "ur": "وقفہ", "pa": "روکو"}.get(lang_code, "Pause")
-    lbl_resume = {"en": "Resume", "ur": "جاری", "pa": "چالو"}.get(lang_code, "Resume")
-    components.html(
-        f"""
-        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:system-ui,sans-serif;">
-          <button id="onb_sp_{key}" style="background:#143E30;color:#fff;border:0;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;">🔊 {lbl}</button>
-          <button id="onb_pa_{key}" style="background:#EEF3EC;color:#143E30;border:1px solid #C8DAC0;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;">⏸ {lbl_pause}</button>
-          <button id="onb_re_{key}" style="background:#EEF3EC;color:#143E30;border:1px solid #C8DAC0;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;">▶ {lbl_resume}</button>
-          <button id="onb_st_{key}" style="background:#FCECEC;color:#9E2A2B;border:1px solid #EBC6C6;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;">⏹</button>
-          <span id="onb_ms_{key}" style="font-size:11px;color:#5A6B61;"></span>
-        </div>
-        <script>
-          const s = document.getElementById("onb_sp_{key}");
-          const p = document.getElementById("onb_pa_{key}");
-          const r = document.getElementById("onb_re_{key}");
-          const t = document.getElementById("onb_st_{key}");
-          const m = document.getElementById("onb_ms_{key}");
-          const ok = 'speechSynthesis' in window;
-          if (!ok && m) m.textContent = "Speech playback not supported in this browser.";
-          if (s) s.onclick = () => {{
-            if (!ok) return;
-            window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance({safe_text});
-            u.lang = {safe_lang};
-            u.rate = 0.96;
-            u.onstart = () => {{ if (m) m.textContent = "Speaking..."; }};
-            u.onend = () => {{ if (m) m.textContent = ""; }};
-            window.speechSynthesis.speak(u);
-          }};
-          if (p) p.onclick = () => {{ if (ok) window.speechSynthesis.pause(); }};
-          if (r) r.onclick = () => {{ if (ok) window.speechSynthesis.resume(); }};
-          if (t) t.onclick = () => {{ if (ok) window.speechSynthesis.cancel(); if (m) m.textContent = ""; }};
-        </script>
-        """,
-        height=42,
-    )
-
-
-def render(language: str, *, owner_id: str, on_complete_mode: str = "farmer_platform") -> None:
-    lang = canonical_language(language)
-    rtl = is_rtl(language)
-    profile = get_onboarding_profile(owner_id) or {}
-
-    if "onb_step" not in st.session_state:
-        st.session_state["onb_step"] = int(profile.get("current_step", 0))
-    if "onb_mode" not in st.session_state:
-        st.session_state["onb_mode"] = profile.get("onboarding_mode", "conversational")
-
-    step = max(0, min(len(ONBOARDING_STEPS) - 1, int(st.session_state["onb_step"])))
-    step_key, step_en, step_ur, step_pa = ONBOARDING_STEPS[step]
-    step_label = step_ur if lang == "ur" else (step_pa if lang == "pa" else step_en)
-    pct = int(round(((step + 1) / len(ONBOARDING_STEPS)) * 100))
-
-    # Animated Header & Progress
-    pills_html = "".join(
-        f'<span class="rh-step-pill {"active" if i == step else ("done" if i < step else "")}">'
-        f'{i + 1}. {escape(s[2] if lang == "ur" else (s[3] if lang == "pa" else s[1]))}</span>'
-        for i, s in enumerate(ONBOARDING_STEPS)
-    )
+def _banner(kicker: str, title: str, subtitle: str) -> None:
     st.markdown(
         f"""
-        <div class="rh-onb-shell" style="direction:{'rtl' if rtl else 'ltr'};">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-            <div>
-              <div class="rh-banner-kicker" style="color:#4A614F;">
-                {'FARMER ONBOARDING · STEP ' + str(step + 1) + ' OF ' + str(len(ONBOARDING_STEPS))}
-              </div>
-              <h2 style="margin:2px 0 0;color:#143E30;">{escape(step_label)}</h2>
-            </div>
-            <span class="rh-badge rh-badge-green">{pct}% complete</span>
-          </div>
-          <div class="rh-progress-track"><div class="rh-progress-fill" style="width:{pct}%;"></div></div>
-          <div class="rh-step-pills">{pills_html}</div>
+        <div class="rh-page-banner">
+          <div class="rh-banner-kicker">{escape(kicker)}</div>
+          <h2>{escape(title)}</h2>
+          <p>{escape(subtitle)}</p>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    # Mode switcher: AI-Guided Conversation vs Manual Form
-    mc1, mc2, mc3 = st.columns([1.2, 1.2, 1])
-    if mc1.button(
-        "💬 AI-Guided Conversation",
-        key="onb_mode_conv",
-        type="primary" if st.session_state["onb_mode"] == "conversational" else "secondary",
-        use_container_width=True,
-    ):
-        st.session_state["onb_mode"] = "conversational"
-        save_onboarding_draft(owner_id, profile, current_step=step, onboarding_mode="conversational")
-        st.rerun()
-    if mc2.button(
-        "📝 Manual Form",
-        key="onb_mode_manual",
-        type="primary" if st.session_state["onb_mode"] == "manual" else "secondary",
-        use_container_width=True,
-    ):
-        st.session_state["onb_mode"] = "manual"
-        save_onboarding_draft(owner_id, profile, current_step=step, onboarding_mode="manual")
-        st.rerun()
-    if mc3.button("💾 Save & Continue Later", key="onb_save_later", use_container_width=True):
-        save_onboarding_draft(owner_id, profile, current_step=step, onboarding_mode=st.session_state["onb_mode"])
-        st.success("Progress saved! You can return anytime and resume from this step.")
 
-    prompt_text = _STEP_PROMPTS[step_key][lang]
-    st.markdown(f'<div class="rh-assistant-bubble-ai" style="direction:{"rtl" if rtl else "ltr"};">🌱 {escape(prompt_text)}</div>', unsafe_allow_html=True)
-    _speak_button(prompt_text, lang, f"s{step}")
+def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -> None:
+    lang = canonical_language(language)
+    profile = get_onboarding_profile(owner_id) or {}
+    pct, missing = calculate_profile_completeness(profile)
+    district_id = profile.get("district_id") or "sheikhupura"
+    district_name = config.PILOT_DISTRICTS.get(district_id, district_id.title())
+    pack = get_region_pack("pk_punjab")
 
-    # Conversational voice + text reply box (available in conversational mode before review)
-    if st.session_state["onb_mode"] == "conversational" and step_key != "review":
-        with st.container(border=True):
-            # Real microphone capture wired to local Whisper ASR
-            if getattr(config, "VOICE_ENABLED", True):
-                v_lang = resolve_voice_language(lang)
-                asr_ok = False
-                asr_prov = None
-                try:
-                    asr_prov = get_default_asr_provider(v_lang)
-                    asr_ok = bool(asr_prov.is_available(v_lang))
-                except Exception:
-                    asr_ok = False
-                st.caption("🎙️ Speak your answer (auto-fills & advances when local speech model is ready)")
-                dig_key = f"onb_mic_digest_{step_key}"
-                att_key = f"onb_mic_attempt_{step_key}"
-                att = int(st.session_state.get(att_key, 0))
-                audio = st.audio_input(
-                    "Record your answer",
-                    key=f"onb_audio_input_{step_key}_{att}",
-                    label_visibility="collapsed",
-                )
-                if not asr_ok:
-                    st.caption("○ Local Whisper ASR model not installed on this server; please type your answer below or skip.")
-                raw_audio = _read_audio_bytes(audio)
-                if raw_audio:
-                    digest = compute_audio_digest(raw_audio)
-                    if digest != st.session_state.get(dig_key):
-                        val_res = validate_wav_audio(raw_audio)
-                        if not val_res.is_valid:
-                            st.error(f"Audio could not be processed ({val_res.error_code or 'invalid_audio'}).")
-                        elif not asr_ok or asr_prov is None:
-                            st.warning("Local speech-to-text model is not installed. Please type your reply below.")
-                            st.session_state[dig_key] = digest
-                        else:
-                            with st.spinner("Transcribing your answer..."):
-                                tr = transcribe_audio(raw_audio, v_lang, provider=asr_prov)
-                            st.session_state[dig_key] = digest
-                            st.session_state[att_key] = att + 1
-                            if tr.text and tr.text.strip():
-                                parsed = parse_conversational_answer(step_key, tr.text.strip())
-                                if not parsed.get("_skipped"):
-                                    profile.update(parsed)
-                                save_onboarding_draft(
-                                    owner_id,
-                                    profile,
-                                    current_step=min(len(ONBOARDING_STEPS) - 1, step + 1),
-                                    onboarding_mode="conversational",
-                                )
-                                st.session_state["onb_step"] = min(len(ONBOARDING_STEPS) - 1, step + 1)
-                                st.rerun()
-                            else:
-                                st.warning("Could not hear clearly. Please try again or type below.")
+    if "farmer_module" not in st.session_state:
+        st.session_state["farmer_module"] = "farm_overview"
+    pending_mod = st.session_state.pop("_pending_farmer_module", None)
+    if pending_mod in dict(FARMER_MODULES):
+        st.session_state["farmer_module"] = pending_mod
+        st.session_state["farmer_module_select"] = pending_mod
 
-            st.caption("Or type your answer naturally (or write 'skip' if you don't know). You can also edit directly below.")
-            conv_reply = st.text_input(
-                "Your answer",
-                key=f"onb_conv_input_{step_key}",
-                placeholder="e.g., 5 acres canal irrigated loamy soil" if step_key == "land" else "Type your reply or 'skip'",
-            )
-            c_sub, c_skip = st.columns([2, 1])
-            if c_sub.button("Send & Next →", key=f"onb_conv_send_{step_key}", type="primary", use_container_width=True):
-                parsed = parse_conversational_answer(step_key, conv_reply)
-                if not parsed.get("_skipped"):
-                    profile.update(parsed)
-                save_onboarding_draft(owner_id, profile, current_step=min(len(ONBOARDING_STEPS) - 1, step + 1), onboarding_mode="conversational")
-                st.session_state["onb_step"] = min(len(ONBOARDING_STEPS) - 1, step + 1)
-                st.rerun()
-            if c_skip.button("Skip this question", key=f"onb_conv_skip_{step_key}", use_container_width=True):
-                save_onboarding_draft(owner_id, profile, current_step=min(len(ONBOARDING_STEPS) - 1, step + 1), onboarding_mode="conversational")
-                st.session_state["onb_step"] = min(len(ONBOARDING_STEPS) - 1, step + 1)
-                st.rerun()
+    # Welcome Assistant modal popup on first entry (login / Judge Demo)
+    if st.session_state.pop("show_welcome_popup", False) and not st.session_state.get("welcome_completed"):
+        tour_guide.open_welcome_popup(language, user_display_name=profile.get("full_name") or user_display_name)
 
-    # Step form fields (always rendered so farmers can inspect/edit parsed or manual values)
-    updates: dict = {}
-    with st.container(border=True):
-        if step_key == "personal":
-            c1, c2 = st.columns(2)
-            updates["full_name"] = c1.text_input("Full Name", value=profile.get("full_name") or "", key="onb_full_name")
-            updates["contact_info"] = c2.text_input("Phone / Contact (optional)", value=profile.get("contact_info") or "", key="onb_contact")
-            c3, c4 = st.columns(2)
-            lang_opts = ["en", "ur", "pa"]
-            curr_lang = profile.get("preferred_language") or lang
-            updates["preferred_language"] = c3.selectbox(
-                "Preferred Language",
-                lang_opts,
-                index=lang_opts.index(curr_lang) if curr_lang in lang_opts else 0,
-                format_func=lambda x: {"en": "English", "ur": "اردو (Urdu)", "pa": "پنجابی (Punjabi)"}[x],
-                key="onb_pref_lang",
-            )
-            exp_opts = ["", "Less than 2 years", "2–5 years", "5–10 years", "10–20 years", "20+ years"]
-            curr_exp = profile.get("experience_years") or ""
-            updates["experience_years"] = c4.selectbox(
-                "Farming Experience",
-                exp_opts,
-                index=exp_opts.index(curr_exp) if curr_exp in exp_opts else 0,
-                key="onb_experience",
-            )
+    # Top workspace toolbar: Module selector + Voice Assistant CTA + Profile Readiness
+    module = st.session_state["farmer_module"]
+    tb1, tb2, tb3 = st.columns([2.2, 1.1, 0.9], vertical_alignment="bottom")
+    with tb1:
+        sel = st.selectbox(
+            "Farmer Workspace Module (14 Modules)",
+            [m[0] for m in FARMER_MODULES],
+            index=[m[0] for m in FARMER_MODULES].index(module) if module in [m[0] for m in FARMER_MODULES] else 0,
+            format_func=lambda mid: dict(FARMER_MODULES)[mid],
+            key="farmer_module_select",
+        )
+    with tb2:
+        if st.button(
+            "🎙️ Speak to AI Assistant",
+            key="fp_toolbar_voice_ai",
+            type="primary" if module != "ai_advisor" else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["_pending_farmer_module"] = "ai_advisor"
+            st.rerun()
+    with tb3:
+        if st.button(f"Profile: {pct}% · Edit", key="fp_toolbar_edit_onb", use_container_width=True):
+            st.session_state["_pending_app_mode"] = "onboarding"
+            st.rerun()
+    if sel != module:
+        st.session_state["farmer_module"] = sel
+        module = sel
 
-        elif step_key == "location":
-            dist_opts = list(config.PILOT_DISTRICTS.keys())
-            cur_dist = profile.get("district_id") or dist_opts[0]
-            c1, c2, c3 = st.columns(3)
-            updates["district_id"] = c1.selectbox(
-                "District",
-                dist_opts,
-                index=dist_opts.index(cur_dist) if cur_dist in dist_opts else 0,
-                format_func=lambda d: config.PILOT_DISTRICTS[d],
-                key="onb_district",
-            )
-            tehsil_opts = [""] + PUNJAB_TEHSILS.get(updates["district_id"], [])
-            cur_tehsil = profile.get("tehsil") or ""
-            updates["tehsil"] = c2.selectbox(
-                "Tehsil",
-                tehsil_opts,
-                index=tehsil_opts.index(cur_tehsil) if cur_tehsil in tehsil_opts else 0,
-                key="onb_tehsil",
-            )
-            updates["village"] = c3.text_input("Village / Chak", value=profile.get("village") or "", key="onb_village")
-            updates["gps_consent"] = st.checkbox(
-                "I give permission to store optional GPS coordinates for my farm (never exposed publicly on regional maps).",
-                value=bool(profile.get("gps_consent", False)),
-                key="onb_gps_consent",
-            )
-            if updates["gps_consent"]:
-                g1, g2 = st.columns(2)
-                lat_val = g1.text_input("Latitude (optional)", value="" if profile.get("latitude") is None else str(profile.get("latitude")), key="onb_lat")
-                lon_val = g2.text_input("Longitude (optional)", value="" if profile.get("longitude") is None else str(profile.get("longitude")), key="onb_lon")
-                try:
-                    updates["latitude"] = float(lat_val) if lat_val.strip() else None
-                    updates["longitude"] = float(lon_val) if lon_val.strip() else None
-                except ValueError:
-                    st.warning("Enter valid numeric latitude and longitude, or leave blank.")
+    # Persistent compact AI Assistant drawer (available across all modules except full AI tab)
+    if module != "ai_advisor":
+        with st.expander("🎙️ Quick Voice & Text Ask — Rehbar AI Assistant", expanded=False):
+            central_assistant.render(language, owner_id=owner_id, compact=True)
 
-        elif step_key == "land":
-            c1, c2 = st.columns(2)
-            cur_acres = profile.get("total_land_acres")
-            updates["total_land_acres"] = c1.number_input(
-                "Total Cultivated Land (acres)",
-                min_value=0.1,
-                max_value=5000.0,
-                value=float(cur_acres) if cur_acres else 5.0,
-                step=0.5,
-                key="onb_acres",
-            )
-            own_opts = ["owner", "leaseholder", "tenant", "mixed"]
-            cur_own = profile.get("land_ownership") or "owner"
-            updates["land_ownership"] = c2.selectbox(
-                "Land Ownership / Tenancy",
-                own_opts,
-                index=own_opts.index(cur_own) if cur_own in own_opts else 0,
-                format_func=lambda x: {"owner": "Owner-Operated", "leaseholder": "Leaseholder (Theka)", "tenant": "Tenant (Batai)", "mixed": "Mixed"}[x],
-                key="onb_ownership",
-            )
-            st.markdown("##### Individual Fields (Optional)")
-            existing_fields = list_fields(owner_id)
-            for f in existing_fields:
-                fc1, fc2 = st.columns([4, 1])
-                fc1.markdown(f"**{escape(f['field_name'])}** — {f['acreage']} acres · {f.get('current_crop') or 'Crop TBD'} · Soil: {f.get('soil_type') or 'unknown'}")
-                if fc2.button("Remove", key=f"onb_del_field_{f['id']}"):
-                    delete_field(owner_id, f["id"])
+    # ------------------------------------------------------------------
+    # 1. FARM OVERVIEW
+    # ------------------------------------------------------------------
+    if module == "farm_overview":
+        _banner(
+            f"PERSONALIZED FARM DASHBOARD · {district_name.upper()}",
+            f"Welcome, {profile.get('full_name') or user_display_name}",
+            f"{district_name}{' · ' + profile['tehsil'] if profile.get('tehsil') else ''} — Profile {pct}% complete.",
+        )
+        fields = list_fields(owner_id)
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Total Land", f"{profile.get('total_land_acres') or 0} ac")
+        k2.metric("Registered Fields", len(fields))
+        k3.metric("Seasonal Budget", f"PKR {int(profile.get('farming_budget_pkr') or 0):,}")
+        k4.metric("Profile Readiness", f"{pct}%")
+
+        if missing:
+            st.info(f"You can strengthen personalized advice by completing: {', '.join(missing)}.")
+        if st.button("✏️ Edit / Resume Guided Onboarding", key="fp_edit_onb"):
+            st.session_state["_pending_app_mode"] = "onboarding"
+            st.rerun()
+
+        st.subheader("Active Alerts & Advisories")
+        pests = list_anonymized_pest_reports(district_id=district_id)
+        warnings = generate_location_warnings(owner_id=owner_id, district_id=district_id, profile=profile, recent_pest_reports=pests)
+        for w in warnings:
+            box = st.error if w["severity"] == "red" else (st.warning if w["severity"] == "amber" else st.info)
+            box(f"**{w['title']}** ({w['issued_date']})\n\n{w['message']}\n\n*Source:* {w['source_label']} — *Limitation:* {w['limitations']}")
+
+    # ------------------------------------------------------------------
+    # 2. FIELD MANAGEMENT
+    # ------------------------------------------------------------------
+    elif module == "field_management":
+        _banner("INDIVIDUAL FIELD RECORDS", "Field Management", f"Track individual plots, crops, soil, and tenancy for {district_name}.")
+        fields = list_fields(owner_id)
+        if not fields:
+            st.info("No individual fields recorded yet. Add your first plot below.")
+        else:
+            for f in fields:
+                with st.container(border=True):
+                    c1, c2 = st.columns([5, 1])
+                    c1.markdown(
+                        f"**{escape(f['field_name'])}** — {f['acreage']} acres · Ownership: `{f['ownership_type']}` · "
+                        f"Soil: `{f.get('soil_type') or 'unknown'}` · Crop: **{f.get('current_crop') or 'Not set'}** "
+                        f"({f.get('crop_stage') or 'stage TBD'})"
+                    )
+                    if f.get("boundary_note"):
+                        c1.caption(f"Boundary note: {f['boundary_note']}")
+                    if c2.button("Delete", key=f"fm_del_{f['id']}"):
+                        delete_field(owner_id, f["id"])
+                        st.rerun()
+
+        with st.form("fm_add_field_form", clear_on_submit=True):
+            st.markdown("#### Add New Field")
+            a, b, c = st.columns(3)
+            fname = a.text_input("Field Name")
+            facres = b.number_input("Acreage", min_value=0.1, value=1.0, step=0.5)
+            fown = c.selectbox("Ownership", ["owner", "leaseholder", "tenant", "mixed"])
+            d, e, g = st.columns(3)
+            fcrop = d.text_input("Current Crop", placeholder="e.g., wheat")
+            fsoil = e.selectbox("Soil Type", ["unknown", "loamy", "clayey", "sandy"])
+            fstage = g.selectbox("Crop Stage", ["", "pre_sowing", "germination", "vegetative", "flowering", "grain_filling", "maturity"])
+            fbnd = st.text_input("Boundary Description (optional — no exact public GPS exposed)")
+            if st.form_submit_button("Save Field", type="primary"):
+                if fname.strip():
+                    add_field(owner_id, field_name=fname, acreage=facres, ownership_type=fown, current_crop=fcrop or None, soil_type=fsoil, crop_stage=fstage or None, boundary_note=fbnd or None)
+                    st.success(f"Field '{fname}' saved.")
                     st.rerun()
-            with st.expander("+ Add a field record", expanded=False):
-                fa, fb, fc = st.columns(3)
-                nf_name = fa.text_input("Field Name", placeholder="e.g., North Canal Plot", key="onb_nf_name")
-                nf_acres = fb.number_input("Acres", min_value=0.1, value=1.0, step=0.5, key="onb_nf_acres")
-                nf_crop = fc.text_input("Current Crop", placeholder="e.g., wheat", key="onb_nf_crop")
-                if st.button("Add Field", key="onb_add_field_btn"):
-                    if nf_name.strip():
-                        add_field(owner_id, field_name=nf_name, acreage=nf_acres, current_crop=nf_crop or None, ownership_type=updates["land_ownership"])
-                        st.success(f"Added field '{nf_name}'.")
-                        st.rerun()
-                    else:
-                        st.warning("Enter a field name first.")
-
-        elif step_key == "soil":
-            st.info("Don't know your soil details? That's completely fine — leave any field as **Unknown** or blank.")
-            c1, c2, c3 = st.columns(3)
-            cur_soil = profile.get("soil_type") or "unknown"
-            updates["soil_type"] = c1.selectbox(
-                "Soil Type",
-                list(SOIL_TYPE_OPTIONS),
-                index=SOIL_TYPE_OPTIONS.index(cur_soil) if cur_soil in SOIL_TYPE_OPTIONS else 0,
-                format_func=lambda x: x.title(),
-                key="onb_soil_type",
-            )
-            fert_opts = ["unknown", "low", "moderate", "high"]
-            cur_fert = profile.get("soil_fertility") or "unknown"
-            updates["soil_fertility"] = c2.selectbox(
-                "Soil Fertility",
-                fert_opts,
-                index=fert_opts.index(cur_fert) if cur_fert in fert_opts else 0,
-                format_func=lambda x: x.title(),
-                key="onb_soil_fert",
-            )
-            drain_opts = ["unknown", "poor", "moderate", "good"]
-            cur_drain = profile.get("soil_drainage") or "unknown"
-            updates["soil_drainage"] = c3.selectbox(
-                "Drainage",
-                drain_opts,
-                index=drain_opts.index(cur_drain) if cur_drain in drain_opts else 0,
-                format_func=lambda x: x.title(),
-                key="onb_soil_drain",
-            )
-            ph_raw = st.text_input(
-                "Soil pH (optional, leave blank if untested)",
-                value="" if profile.get("soil_ph") is None else str(profile.get("soil_ph")),
-                key="onb_soil_ph",
-            )
-            try:
-                updates["soil_ph"] = float(ph_raw) if ph_raw.strip() else None
-            except ValueError:
-                updates["soil_ph"] = None
-                st.warning("Enter a number between 0 and 14 for soil pH, or leave blank.")
-            updates["soil_test_results"] = st.text_area(
-                "Soil Test Results / Notes (optional)",
-                value=profile.get("soil_test_results") or "",
-                placeholder="Paste lab findings if available (N, P, K, organic matter, EC)",
-                key="onb_soil_notes",
-            )
-
-        elif step_key == "water":
-            c1, c2 = st.columns(2)
-            src_opts = ["unknown", "canal", "tubewell", "canal_and_tubewell", "shared_tubewell", "rainfed"]
-            cur_src = profile.get("water_source") or "unknown"
-            updates["water_source"] = c1.selectbox(
-                "Water Source",
-                src_opts,
-                index=src_opts.index(cur_src) if cur_src in src_opts else 0,
-                format_func=lambda x: x.replace("_", " ").title(),
-                key="onb_water_src",
-            )
-            av_opts = ["unknown", "reliable", "limited", "rainfed"]
-            cur_av = profile.get("water_availability") or "unknown"
-            updates["water_availability"] = c2.selectbox(
-                "Water Availability",
-                av_opts,
-                index=av_opts.index(cur_av) if cur_av in av_opts else 0,
-                format_func=lambda x: x.title(),
-                key="onb_water_avail",
-            )
-            c3, c4 = st.columns(2)
-            meth_opts = ["unknown", "flood_surface", "furrow", "raised_bed", "drip", "sprinkler"]
-            cur_meth = profile.get("irrigation_method") or "unknown"
-            updates["irrigation_method"] = c3.selectbox(
-                "Irrigation Method",
-                meth_opts,
-                index=meth_opts.index(cur_meth) if cur_meth in meth_opts else 0,
-                format_func=lambda x: x.replace("_", " ").title(),
-                key="onb_irrig_method",
-            )
-            updates["irrigation_frequency"] = c4.text_input(
-                "Irrigation Frequency",
-                value=profile.get("irrigation_frequency") or "",
-                placeholder="e.g., Every 12–15 days",
-                key="onb_irrig_freq",
-            )
-            updates["water_problems"] = st.text_area(
-                "Water-Related Problems (optional)",
-                value=profile.get("water_problems") or "",
-                placeholder="e.g., Brackish tubewell water, canal tail-end shortage, high diesel cost",
-                key="onb_water_prob",
-            )
-
-        elif step_key == "crops":
-            crop_choices = ["wheat", "rice", "cotton", "maize", "sugarcane", "chickpea", "mung_bean", "potato", "fodder"]
-            updates["current_crops"] = st.multiselect(
-                "Current Crops",
-                crop_choices,
-                default=[c for c in (profile.get("current_crops") or []) if c in crop_choices],
-                key="onb_cur_crops",
-            )
-            updates["previous_crops"] = st.multiselect(
-                "Previous Crops",
-                crop_choices,
-                default=[c for c in (profile.get("previous_crops") or []) if c in crop_choices],
-                key="onb_prev_crops",
-            )
-            updates["planned_crops"] = st.multiselect(
-                "Planned Next Crops",
-                crop_choices,
-                default=[c for c in (profile.get("planned_crops") or []) if c in crop_choices],
-                key="onb_plan_crops",
-            )
-            c1, c2, c3 = st.columns(3)
-            updates["sowing_date"] = c1.text_input("Sowing Date (optional)", value=profile.get("sowing_date") or "", placeholder="YYYY-MM-DD", key="onb_sow")
-            updates["expected_harvest_date"] = c2.text_input("Expected Harvest Date (optional)", value=profile.get("expected_harvest_date") or "", placeholder="YYYY-MM-DD", key="onb_harv")
-            stg_opts = ["", "pre_sowing", "germination", "vegetative", "flowering", "grain_filling", "maturity", "harvested"]
-            cur_stg = profile.get("crop_stage") or ""
-            updates["crop_stage"] = c3.selectbox(
-                "Current Crop Stage",
-                stg_opts,
-                index=stg_opts.index(cur_stg) if cur_stg in stg_opts else 0,
-                format_func=lambda x: x.replace("_", " ").title() if x else "Not specified",
-                key="onb_stage",
-            )
-
-        elif step_key == "resources":
-            res = dict(profile.get("resources") or {})
-            c1, c2 = st.columns(2)
-            res["seeds"] = c1.text_input("Seeds Available", value=str(res.get("seeds") or ""), placeholder="e.g., Certified wheat seed", key="onb_res_seeds")
-            res["fertilizers"] = c2.text_input("Fertilizers on Hand", value=str(res.get("fertilizers") or ""), placeholder="e.g., 4 bags Urea, 2 DAP", key="onb_res_fert")
-            c3, c4 = st.columns(2)
-            res["machinery"] = c3.text_input("Machinery", value=str(res.get("machinery") or ""), placeholder="e.g., Own tractor / rented harvester", key="onb_res_mach")
-            res["labour"] = c4.text_input("Labour", value=str(res.get("labour") or ""), placeholder="e.g., Family + seasonal workers", key="onb_res_lab")
-            res["livestock"] = st.text_input("Livestock (if relevant)", value=str(res.get("livestock") or ""), placeholder="e.g., 3 buffaloes, 2 goats", key="onb_res_live")
-            updates["resources"] = res
-
-        elif step_key == "financial":
-            c1, c2 = st.columns(2)
-            cur_budget = profile.get("farming_budget_pkr")
-            updates["farming_budget_pkr"] = int(
-                c1.number_input(
-                    "Seasonal Farming Budget (PKR)",
-                    min_value=0,
-                    max_value=100_000_000,
-                    value=int(cur_budget) if cur_budget is not None else 150000,
-                    step=10000,
-                    key="onb_budget",
-                )
-            )
-            ic = dict(profile.get("input_costs") or {})
-            ic["notes"] = c2.text_input("Key Input Costs (PKR, optional)", value=str(ic.get("notes") or ""), placeholder="e.g., Seed 15k, Fertilizer 45k, Diesel 20k", key="onb_costs_note")
-            updates["input_costs"] = ic
-            updates["financial_limitations"] = st.text_input("Financial Limitations (optional)", value=profile.get("financial_limitations") or "", key="onb_fin_lim")
-            updates["financial_support_needs"] = st.text_input("Support Requirements (optional)", value=profile.get("financial_support_needs") or "", placeholder="e.g., Kissan Card, subsidized seed/fertilizer", key="onb_fin_sup")
-
-        elif step_key == "challenges":
-            ch_choices = [
-                "Pest & disease pressure",
-                "Water shortages",
-                "Soil fertility / salinity",
-                "Heatwave / weather risks",
-                "High input costs",
-                "Market price difficulties",
-                "Lack of storage / transport",
-            ]
-            updates["challenges"] = st.multiselect(
-                "Main Challenges",
-                ch_choices,
-                default=[c for c in (profile.get("challenges") or []) if c in ch_choices],
-                key="onb_challenges",
-            )
-            updates["goals_priorities"] = st.text_area(
-                "Goals & Priorities for Next Season",
-                value=profile.get("goals_priorities") or "",
-                placeholder="e.g., Reduce diesel cost, improve wheat yield, manage salinity",
-                key="onb_goals",
-            )
-
-        else:  # review
-            st.markdown("#### Profile Summary — Please Review")
-            r1, r2 = st.columns(2)
-            with r1:
-                st.write(f"**Name:** {profile.get('full_name') or 'Not provided'}")
-                st.write(f"**Contact:** {profile.get('contact_info') or 'Not provided'}")
-                st.write(f"**Location:** {profile.get('village') or '—'}, {profile.get('tehsil') or '—'}, {config.PILOT_DISTRICTS.get(profile.get('district_id') or '', 'Not set')}")
-                st.write(f"**Total Land:** {profile.get('total_land_acres') or 'Not set'} acres ({profile.get('land_ownership') or 'owner'})")
-                st.write(f"**Soil:** {profile.get('soil_type') or 'unknown'} | pH: {profile.get('soil_ph') if profile.get('soil_ph') is not None else 'unknown'} | Fertility: {profile.get('soil_fertility') or 'unknown'}")
-            with r2:
-                st.write(f"**Water:** {profile.get('water_source') or 'unknown'} ({profile.get('water_availability') or 'unknown'})")
-                st.write(f"**Current Crops:** {', '.join(profile.get('current_crops') or []) or 'None listed'}")
-                st.write(f"**Planned Crops:** {', '.join(profile.get('planned_crops') or []) or 'None listed'}")
-                st.write(f"**Seasonal Budget:** PKR {int(profile.get('farming_budget_pkr') or 0):,}")
-                st.write(f"**Challenges:** {', '.join(profile.get('challenges') or []) or 'None listed'}")
-            st.divider()
-            consent = st.checkbox(
-                "I confirm this information is accurate to the best of my knowledge and give permission to save my farm profile to power my private dashboard.",
-                value=bool(profile.get("consent_granted", False)),
-                key="onb_final_consent",
-            )
-            if st.button("✅ Confirm & Open My Personalized Dashboard", key="onb_finish_btn", type="primary", use_container_width=True):
-                if not consent:
-                    st.error("Please tick the permission checkbox above before saving your profile.")
                 else:
-                    try:
-                        complete_onboarding(owner_id, consent_granted=True)
-                    except Exception as exc:
-                        st.error(f"Could not complete onboarding: {exc}")
-                    else:
-                        st.session_state["_pending_app_mode"] = on_complete_mode
-                        st.session_state["_pending_farmer_module"] = "farm_overview"
-                        st.success("Your personalized Rehbar AI farm dashboard is ready!")
-                        st.rerun()
+                    st.warning("Field name is required.")
 
-    # Navigation controls
-    nav1, nav2, nav3 = st.columns([1, 1, 1])
-    if step > 0:
-        if nav1.button("← Back", key=f"onb_back_{step}", use_container_width=True):
-            profile.update(updates)
-            save_onboarding_draft(owner_id, profile, current_step=step - 1, onboarding_mode=st.session_state["onb_mode"])
-            st.session_state["onb_step"] = step - 1
-            st.rerun()
-    if step_key != "review":
-        if nav2.button("Skip / Next →", key=f"onb_skip_{step}", use_container_width=True):
-            save_onboarding_draft(owner_id, profile, current_step=step + 1, onboarding_mode=st.session_state["onb_mode"])
-            st.session_state["onb_step"] = step + 1
-            st.rerun()
-        if nav3.button("Save & Continue →", key=f"onb_next_{step}", type="primary", use_container_width=True):
-            profile.update(updates)
-            save_onboarding_draft(owner_id, profile, current_step=step + 1, onboarding_mode=st.session_state["onb_mode"])
-            st.session_state["onb_step"] = step + 1
-            st.rerun()
+    # ------------------------------------------------------------------
+    # 3. SOIL INTELLIGENCE
+    # ------------------------------------------------------------------
+    elif module == "soil_intelligence":
+        _banner("SOIL HEALTH & TESTING", "Soil Intelligence", "Personalized guidance based on your saved soil profile without inventing missing lab results.")
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Soil Type", str(profile.get("soil_type") or "unknown").title())
+        c2.metric("Soil pH", f"{profile['soil_ph']}" if profile.get("soil_ph") is not None else "Unknown")
+        c3.metric("Fertility", str(profile.get("soil_fertility") or "unknown").title())
+        c4.metric("Drainage", str(profile.get("soil_drainage") or "unknown").title())
+        if profile.get("soil_test_results"):
+            st.success(f"**Recorded Soil Test Notes:** {profile['soil_test_results']}")
+        else:
+            st.info("No soil lab test results recorded yet. Submit a composite sample to your **District Soil & Water Testing Laboratory** for exact N/P/K, EC, and organic matter values.")
+        if profile.get("soil_ph") is not None:
+            ph = float(profile["soil_ph"])
+            if ph > 8.2:
+                st.warning("Recorded pH suggests alkaline conditions common in parts of Punjab. Consult an agronomist regarding gypsum or organic matter management.")
+            elif ph < 6.0:
+                st.warning("Recorded pH is acidic; verify with a lab test before making lime amendments.")
+            else:
+                st.success("Recorded pH is within the typical neutral-to-slightly-alkaline productive range for major Punjab crops.")
+
+    # ------------------------------------------------------------------
+    # 4. CROP PLANNING (reuses existing rotation & season_planner views)
+    # ------------------------------------------------------------------
+    elif module == "crop_planning":
+        _banner("EVIDENCE-BASED ROTATION & PLANNING", "Crop Planning", "Uses Rehbar AI's deterministic rotation and seasonal planning engines.")
+        tab1, tab2 = st.tabs(["AI Season Planner", "Crop Rotation Comparison"])
+        with tab1:
+            season_planner.render(language, owner_id=owner_id)
+        with tab2:
+            rotation.render(language, owner_id=owner_id)
+
+    # ------------------------------------------------------------------
+    # 5. CROP HEALTH & DISEASE DETECTION
+    # ------------------------------------------------------------------
+    elif module == "crop_health":
+        _banner("PEST & DISEASE TRIAGE", "Crop Health & Disease Detection", "Structured symptom triage and anonymized outbreak reporting.")
+        st.warning("Note: Automated leaf-photo AI computer-vision classification requires an external/local vision model not yet deployed in this build. Use structured symptom reporting below and confirm diagnosis with an Extension Worker.")
+        with st.form("ch_pest_form", clear_on_submit=True):
+            c1, c2, c3 = st.columns(3)
+            crop = c1.selectbox("Crop", ["wheat", "rice", "cotton", "maize", "sugarcane", "chickpea", "mung_bean", "potato", "other"])
+            issue = c2.selectbox("Suspected Issue", ["Rust / Fungal Spots", "Aphids / Sucking Pests", "Stem Borer", "Wilting / Root Rot", "Nutrient Yellowing", "Unknown Symptoms"])
+            sev = c3.selectbox("Severity", ["low", "medium", "high", "critical"])
+            desc = st.text_area("Describe observed symptoms (PII automatically scrubbed)")
+            if st.form_submit_button("Submit Anonymized Report", type="primary"):
+                if desc.strip():
+                    submit_pest_report(
+                        reporter_user_id=owner_id,
+                        reporter_role="farmer",
+                        district_id=district_id,
+                        tehsil=profile.get("tehsil"),
+                        crop_id=crop,
+                        issue_type=issue,
+                        symptom_summary=desc,
+                        severity=sev,
+                    )
+                    st.success("Report submitted (anonymized for regional alerts).")
+                    st.rerun()
+                else:
+                    st.warning("Please describe the symptoms.")
+        st.subheader(f"Recent Anonymized Reports in {district_name}")
+        reps = list_anonymized_pest_reports(district_id=district_id)
+        if not reps:
+            st.info("No pest/disease reports recorded in your district yet.")
+        else:
+            st.dataframe(reps, use_container_width=True, hide_index=True)
+
+    # ------------------------------------------------------------------
+    # 6. WEATHER & CLIMATE (reuses existing climate view)
+    # ------------------------------------------------------------------
+    elif module == "weather_climate":
+        climate.render(language, owner_id=owner_id)
+
+    # ------------------------------------------------------------------
+    # 7. SMART IRRIGATION
+    # ------------------------------------------------------------------
+    elif module == "smart_irrigation":
+        _banner("WATER EFFICIENCY PLANNING", "Smart Irrigation", f"Tailored to your water source ({profile.get('water_source') or 'unknown'}) and soil ({profile.get('soil_type') or 'unknown'}).")
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Water Source", str(profile.get("water_source") or "unknown").replace("_", " ").title())
+        c2.metric("Availability", str(profile.get("water_availability") or "unknown").title())
+        c3.metric("Method", str(profile.get("irrigation_method") or "unknown").replace("_", " ").title())
+        if profile.get("water_problems"):
+            st.warning(f"Recorded water issue: {profile['water_problems']}")
+        soil_t = str(profile.get("soil_type") or "unknown")
+        tip = {
+            "sandy": "Sandy soil drains quickly — lighter, more frequent irrigations help reduce deep percolation loss.",
+            "clayey": "Clayey soil retains water longer — avoid standing water to prevent root hypoxia and salinity buildup.",
+            "loamy": "Loamy soil offers balanced water retention — adjust intervals around flowering/grain-filling stages and heatwaves.",
+        }.get(soil_t, "Update your soil type in onboarding/profile to receive soil-adjusted irrigation scheduling guidance.")
+        st.success(f"**Soil-Aware Guidance:** {tip}")
+        st.caption(f"Regional heatwave threshold: ≥ {pack.thresholds.get('heatwave_c', 42):.0f}°C. Shift pumping to dawn/dusk during peak heat to save diesel and reduce evaporation.")
+
+    # ------------------------------------------------------------------
+    # 8. FERTILIZER MANAGEMENT
+    # ------------------------------------------------------------------
+    elif module == "fertilizer_mgmt":
+        _banner("BALANCED NUTRIENT GUIDANCE", "Fertilizer Management", "Reference cost estimates scaled to your saved acreage.")
+        acres = float(profile.get("total_land_acres") or 1.0)
+        urea_ref = pack.fertilizer_rate("urea") or {}
+        dap_ref = pack.fertilizer_rate("dap") or {}
+        u_price = float(urea_ref.get("price_per_bag") or 0)
+        d_price = float(dap_ref.get("price_per_bag") or 0)
+        c1, c2 = st.columns(2)
+        u_bags = c1.number_input("Planned Urea bags / acre", min_value=0.0, max_value=10.0, value=2.0, step=0.5, key="fert_u_pa")
+        d_bags = c2.number_input("Planned DAP bags / acre", min_value=0.0, max_value=10.0, value=1.0, step=0.5, key="fert_d_pa")
+        total_cost = acres * (u_bags * u_price + d_bags * d_price)
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Est. Total Urea Bags", f"{acres * u_bags:.1f}")
+        m2.metric("Est. Total DAP Bags", f"{acres * d_bags:.1f}")
+        m3.metric("Ref. Input Cost", f"PKR {total_cost:,.0f}")
+        st.markdown(f'<div class="rh-source-note">{escape(pack.rate_provenance_note)} Always confirm exact dose against a lab soil test.</div>', unsafe_allow_html=True)
+
+    # ------------------------------------------------------------------
+    # 9. FINANCIAL MANAGEMENT (reuses existing economics view)
+    # ------------------------------------------------------------------
+    elif module == "financial_mgmt":
+        economics.render(language, owner_id=owner_id)
+
+    # ------------------------------------------------------------------
+    # 10. MARKET INTELLIGENCE
+    # ------------------------------------------------------------------
+    elif module == "market_intel":
+        _banner("REFERENCE BENCHMARKS", "Market Intelligence", "Indicative pilot reference prices with explicit provenance — not live mandi tickers.")
+        st.info(pack.rate_provenance_note)
+        rows = [
+            {"Crop": str(v.get("name", k)), "Reference Price": v.get("price_per_unit"), "Unit": f"{pack.currency}/{pack.yield_unit}", "Provenance": pack.rate_provenance}
+            for k, v in pack.crop_reference_rates.items()
+        ]
+        st.dataframe(rows, use_container_width=True, hide_index=True)
+
+    # ------------------------------------------------------------------
+    # 11. GOVERNMENT SCHEMES & SUPPORT
+    # ------------------------------------------------------------------
+    elif module == "govt_schemes":
+        _banner("PUBLIC SUPPORT PROGRAMMES", "Government Schemes & Support", "Eligibility checks use your saved profile. Informational reference only — no false submission claims.")
+        st.warning("Official government portal APIs are **not** connected in this deployment. Saving a scheme only tracks your personal preparation checklist locally.")
+        schemes = list_schemes_for_farmer(owner_id, profile)
+        for s in schemes:
+            with st.container(border=True):
+                st.markdown(f"### {escape(s['title'])}  <span class='rh-badge rh-badge-green'>{escape(s['match_level'])}</span>", unsafe_allow_html=True)
+                st.write(s["summary"])
+                st.caption(f"**Eligibility match:** {s['match_note']}")
+                st.write("**Required Documents:** " + " · ".join(s["required_documents"]))
+                st.caption(f"**How to apply:** {s['how_to_apply']}")
+                st.caption(f"*Source:* {s['source_label']} | *Integration:* {s['integration_status']}")
+                c1, c2 = st.columns([2, 1])
+                opts = ["saved_for_review", "preparing_documents", "external_application_planned"]
+                cur = s["local_status"] or opts[0]
+                chosen = c1.selectbox("Local checklist status", opts, index=opts.index(cur), format_func=lambda x: x.replace("_", " ").title(), key=f"sch_st_{s['id']}")
+                if c2.button("Save Checklist", key=f"sch_btn_{s['id']}", use_container_width=True):
+                    save_scheme_bookmark(owner_id, s["id"], local_status=chosen)
+                    st.success("Saved locally to your checklist.")
+
+    # ------------------------------------------------------------------
+    # 12. AI AGRICULTURAL ADVISOR
+    # ------------------------------------------------------------------
+    elif module == "ai_advisor":
+        central_assistant.render(language, owner_id=owner_id, compact=False)
+
+    # ------------------------------------------------------------------
+    # 13. EXTENSION WORKER SUPPORT
+    # ------------------------------------------------------------------
+    elif module == "extension_support":
+        _banner("ADVISORY & FIELD SUPPORT", "Extension Worker Support", "View assigned workers, track support requests, and message your extension team.")
+        assigns = list_extension_assignments(farmer_owner_id=owner_id)
+        if assigns:
+            st.success(f"Assigned Extension Worker: **{assigns[0]['worker_name']}** ({assigns[0]['status']})")
+        else:
+            st.info("No extension worker assigned yet. Submit a support request below to enter the district queue.")
+
+        with st.form("ext_sr_form", clear_on_submit=True):
+            st.markdown("#### New Support Request")
+            c1, c2 = st.columns(2)
+            cat = c1.selectbox("Category", ["Pest / Disease", "Soil Health", "Irrigation / Water", "Fertilizer / Seed", "Financial / Scheme"])
+            prio = c2.selectbox("Priority", ["low", "medium", "high", "urgent"], index=1)
+            subj = st.text_input("Subject")
+            desc = st.text_area("Describe what help you need")
+            if st.form_submit_button("Submit Request", type="primary"):
+                if subj.strip() and desc.strip():
+                    create_support_request(owner_id=owner_id, district_id=district_id, tehsil=profile.get("tehsil"), category=cat, subject=subj, description=desc, priority=prio)
+                    st.success("Support request submitted.")
+                    st.rerun()
+                else:
+                    st.warning("Subject and description are required.")
+
+        st.subheader("Your Support Requests")
+        reqs = list_support_requests(owner_id=owner_id)
+        if not reqs:
+            st.caption("No support requests yet.")
+        else:
+            for r in reqs:
+                st.markdown(f"- **{escape(r['subject'])}** (`{r['status']}`, {r['priority']}) — {escape(r['description'][:140])}")
+
+        st.subheader("Messages with Extension Worker")
+        msgs = list_support_messages(owner_id)
+        for m in msgs:
+            st.markdown(f"**{escape(m['sender_name'])}** ({m['sender_role']}): {escape(m['body'])}")
+        with st.form("ext_msg_form", clear_on_submit=True):
+            mbody = st.text_input("Send a message")
+            if st.form_submit_button("Send"):
+                if mbody.strip():
+                    send_support_message(farmer_owner_id=owner_id, sender_user_id=owner_id, sender_role="farmer", sender_name=profile.get("full_name") or user_display_name, body=mbody)
+                    st.rerun()
+
+    # ------------------------------------------------------------------
+    # 14. REPORTS & SEASONAL HISTORY
+    # ------------------------------------------------------------------
+    elif module == "reports_history":
+        report.render(language, owner_id=owner_id)
+        st.divider()
+        farm_profile.render(language, owner_id=owner_id)

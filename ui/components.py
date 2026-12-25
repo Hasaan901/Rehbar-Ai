@@ -40,7 +40,7 @@ def render_language_picker(language: str, key: str, *, before_rerun: Callable[[]
     options = {"en": "English", "ur": "اردو", "pa": "پنجابی"}
     current = options[canonical_language(language)]
     language_key = f"_{key}_rendered_language"
-    if st.session_state.get(language_key) != current:
+    if key not in st.session_state or st.session_state.get(language_key) != current:
         st.session_state[key] = current
         st.session_state[language_key] = current
     selected = st.radio(

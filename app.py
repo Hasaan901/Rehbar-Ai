@@ -4,11 +4,12 @@ import sqlite3
 import streamlit as st
 import config
 from services.auth import clear_per_user_session_state, get_session_user, revoke_session
+from services.rbac import get_effective_role, get_user_role_assignment, localized_role_label
 from services.regions import get_default_region_id, get_region_pack, list_region_ids
 from storage.database import InvalidDatabaseSchema, UnsupportedSchemaVersion, initialize_database
 from ui.layout import apply_styles,configure_page
 from ui.translations import canonical_language, is_rtl, t
-from views import assistant, auth, call_session, climate, copilot_home, dashboard, economics, farm_profile, govt_portal, overview, placeholders, report, rotation, season_planner, voice_assistant
+from views import assistant, auth, call_session, climate, copilot_home, dashboard, economics, extension_portal, farm_profile, farmer_platform, govt_portal, onboarding, overview, placeholders, report, rotation, season_planner, voice_assistant
 logging.basicConfig(level=logging.INFO,format="%(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("kisan_ai")
 PAGE_IDS = ("overview", "season_planner", "call_session", "farm_profile", "climate", "rotation", "economics", "assistant", "voice", "dashboard", "report")
@@ -105,39 +106,62 @@ def main() -> None:
             if "app_mode" not in st.session_state:
                 st.session_state.app_mode = "farmer_voice"
             _role_heading = {
-                "en": "Demo Role View",
-                "ur": "ڈیمو کردار کا انتخاب",
-                "pa": "ڈیمو کردار دی چون",
-            }.get(_lang_code, "Demo Role View")
+                "en": "Workspace View",
+                "ur": "ورک اسپیس کا انتخاب",
+                "pa": "ورک اسپیس دی چون",
+            }.get(_lang_code, "Workspace View")
             _mode_labels = {
+                "farmer_platform": {
+                    "en": "Farmer Dashboard (14 Modules)",
+                    "ur": "کسان ڈیش بورڈ (14 ماڈیول)",
+                    "pa": "کسان ڈیش بورڈ (14 ماڈیول)",
+                }.get(_lang_code, "Farmer Dashboard (14 Modules)"),
+                "onboarding": {
+                    "en": "Guided Farmer Onboarding",
+                    "ur": "کسان پروفائل رہنمائی",
+                    "pa": "کسان پروفائل رہنمائی",
+                }.get(_lang_code, "Guided Farmer Onboarding"),
                 "farmer_voice": {
                     "en": "Farmer Voice Co-Pilot",
                     "ur": "کسان وائس کو پائلٹ",
                     "pa": "کسان وائس کو پائلٹ",
                 }.get(_lang_code, "Farmer Voice Co-Pilot"),
                 "govt_portal": {
-                    "en": "Govt / Co-op Command (Demo)",
-                    "ur": "سرکاری کمانڈ (ڈیمو)",
-                    "pa": "سرکاری کمانڈ (ڈیمو)",
-                }.get(_lang_code, "Govt / Co-op Command (Demo)"),
+                    "en": "Government Officer Portal",
+                    "ur": "سرکاری آفیسر پورٹل",
+                    "pa": "سرکاری افسر پورٹل",
+                }.get(_lang_code, "Government Officer Portal"),
+                "extension_portal": {
+                    "en": "Extension Worker Portal",
+                    "ur": "زرعی توسیعی کارکن پورٹل",
+                    "pa": "زرعی توسیعی کارکن پورٹل",
+                }.get(_lang_code, "Extension Worker Portal"),
                 "advanced_tabs": {
-                    "en": "Advanced / Officer Mode",
-                    "ur": "ایڈوانسڈ / آفیسر موڈ",
-                    "pa": "ایڈوانسڈ / آفیسر موڈ",
-                }.get(_lang_code, "Advanced / Officer Mode"),
+                    "en": "Classic Tools (M01–M11)",
+                    "ur": "کلاسک ٹولز",
+                    "pa": "کلاسک ٹولز",
+                }.get(_lang_code, "Classic Tools (M01–M11)"),
             }
+            _eff_role = st.session_state.get("effective_role") or get_effective_role(current_user)
+            if config.ALLOW_DEMO_LOGIN:
+                _available_modes = ("farmer_platform", "onboarding", "farmer_voice", "govt_portal", "extension_portal", "advanced_tabs")
+            elif _eff_role == "government_officer":
+                _available_modes = ("govt_portal",)
+            elif _eff_role == "extension_worker":
+                _available_modes = ("extension_portal",)
+            else:
+                _available_modes = ("farmer_platform", "onboarding", "farmer_voice", "advanced_tabs")
+            if st.session_state.app_mode not in _available_modes:
+                st.session_state.app_mode = _available_modes[0]
             st.radio(
                 _role_heading,
-                ("farmer_voice", "govt_portal", "advanced_tabs"),
+                _available_modes,
                 format_func=lambda m: _mode_labels[m],
                 key="app_mode",
             )
             st.caption(
-                {
-                    "en": "Role switcher enabled for live demo; production enforces officer RBAC.",
-                    "ur": "لائیو ڈیمو کے لیے کردار تبدیل کریں؛ پروڈکشن میں آفیسر اجازت لازم ہے۔",
-                    "pa": "لائیو ڈیمو لئی کردار بدلو؛ پروڈکشن وچ آفیسر اجازت لازمی اے۔",
-                }.get(_lang_code, "Role switcher enabled for live demo; production enforces officer RBAC.")
+                f"Active role: {localized_role_label(_eff_role, _lang_code)}"
+                + (" · Preview switching enabled for demo." if config.ALLOW_DEMO_LOGIN else " · Enforced by RBAC.")
             )
             if st.session_state.app_mode == "advanced_tabs":
                 st.divider()
@@ -192,7 +216,23 @@ def main() -> None:
     owner_id = current_user.id
     st.session_state["_active_owner_id"] = owner_id
     active_region = st.session_state.get("active_region_id", get_default_region_id())
-    if st.session_state.get("app_mode", "farmer_voice") == "farmer_voice":
+    active_mode = st.session_state.get("app_mode", "farmer_voice")
+    if active_mode == "onboarding":
+        onboarding.render(st.session_state.language, owner_id=owner_id, on_complete_mode="farmer_platform")
+        return
+    if active_mode == "farmer_platform":
+        farmer_platform.render(st.session_state.language, owner_id=owner_id, user_display_name=current_user.display_name)
+        return
+    if active_mode == "extension_portal":
+        ra = get_user_role_assignment(owner_id) or {}
+        extension_portal.render(
+            st.session_state.language,
+            worker_user_id=owner_id,
+            worker_name=current_user.display_name,
+            assigned_district=ra.get("assigned_district"),
+        )
+        return
+    if active_mode == "farmer_voice":
         copilot_home.render(
             st.session_state.language,
             owner_id=owner_id,
@@ -200,7 +240,7 @@ def main() -> None:
             strip_names=(current_user.display_name, current_user.username),
         )
         return
-    if st.session_state.get("app_mode") == "govt_portal":
+    if active_mode == "govt_portal":
         govt_portal.render(st.session_state.language, officer_name=current_user.display_name, region_id=active_region)
         return
     if st.session_state.page=="overview": overview.render(st.session_state.language, owner_id=owner_id)

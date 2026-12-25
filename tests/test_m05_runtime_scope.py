@@ -63,6 +63,12 @@ def test_m05_runtime_scope_against_m04():
         "services/batai.py", "storage/extension_tables.py", "services/alert_engine.py",
         "services/govt_bridge.py", "services/copilot_orchestrator.py",
         "views/copilot_home.py", "views/govt_portal.py",
+        # Rehbar AI Next-Gen platform (Stages 1-6): RBAC, onboarding, 14-module dashboard,
+        # central AI assistant, extension portal, schemes, early warnings, regional maps.
+        "storage/nextgen_tables.py", "services/rbac.py", "services/onboarding_service.py",
+        "services/schemes_service.py", "services/early_warnings.py", "services/extension_service.py",
+        "views/onboarding.py", "views/central_assistant.py", "views/farmer_platform.py",
+        "views/extension_portal.py", "views/regional_maps.py",
     }
     files = set(ROOT / name for name in ROOT_FILES)
     for prefix in PREFIXES:

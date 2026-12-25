@@ -330,7 +330,17 @@ def _load_crop_facts_step(season: str | None) -> tuple[AgentStep, list[dict[str,
         if seasonal_need.get("min") is not None and seasonal_need.get("max") is not None:
             water_text = f"{seasonal_need['min']}–{seasonal_need['max']} mm (global guide)"
         else:
-            water_text = "Not recorded"
+            try:
+                from services.regions import get_region_pack
+                crop_ref = get_region_pack("pk_punjab").crop_rate(crop_id) or {}
+                irrig_n = crop_ref.get("irrigation_events")
+            except Exception:
+                irrig_n = None
+            if irrig_n is not None:
+                level = "low water" if int(irrig_n) <= 3 else ("medium water" if int(irrig_n) <= 7 else "high water")
+                water_text = f"~{int(irrig_n)} irrigations ({level} · region guide)"
+            else:
+                water_text = "Confirm locally"
 
         ev = record.get("evidence") or {}
         src_ids: set[str] = set()
@@ -388,14 +398,24 @@ def _compute_crop_demo(
         provenance=prov,
     )
     result = calculate_base(econ_input)
-    metrics = result.get("metrics", {})
+    base_obj = result.get("base")
+    base_dict = base_obj.to_dict() if hasattr(base_obj, "to_dict") else (base_obj or {})
+    metrics = base_dict.get("metrics", {})
 
     def _m(name: str) -> Any:
         entry = metrics.get(name) or {}
         return entry.get("value") if entry.get("available") else None
 
+    def _m_dec(name: str) -> Decimal | None:
+        raw = _m(name)
+        return Decimal(str(raw)) if raw is not None else None
+
+    def _m_float(name: str) -> float | None:
+        raw = _m(name)
+        return float(raw) if raw is not None else None
+
     def _conv(val: Any) -> Decimal | None:
-        return convert_from_pkr(val, currency_code) if val is not None else None
+        return convert_from_pkr(Decimal(str(val)), currency_code) if val is not None else None
 
     return {
         "crop_id": crop_id,
@@ -403,10 +423,10 @@ def _compute_crop_demo(
         "acreage": str(acreage),
         "total_cost": _conv(_m("total_production_cost")),
         "revenue": _conv(_m("total_gross_revenue")),
-        "profit": _conv(_m("net_profit_or_loss")),
-        "roi_pct": _m("return_on_investment_pct"),
-        "breakeven_price": _conv(_m("break_even_selling_price")),
-        "breakeven_yield": _m("break_even_yield_per_acre"),
+        "profit": _conv(_m("total_net_profit")),
+        "roi_pct": _m_float("roi_percent"),
+        "breakeven_price": _conv(_m("break_even_price_per_yield_unit")),
+        "breakeven_yield": _m_dec("break_even_yield_per_acre"),
         "budget_balance": _conv(_m("seasonal_budget_balance")),
         "currency_code": currency_code,
     }

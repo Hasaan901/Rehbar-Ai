@@ -82,7 +82,9 @@ def render(language: str, *, owner_id: str, user_display_name: str = "Farmer") -
 
     # Welcome Assistant modal popup on first entry (login / Judge Demo)
     if st.session_state.pop("show_welcome_popup", False) and not st.session_state.get("welcome_completed"):
-        tour_guide.open_welcome_popup(language, user_display_name=profile.get("full_name") or user_display_name)
+        tour_guide.open_welcome_popup(
+            language, owner_id=owner_id, user_display_name=profile.get("full_name") or user_display_name
+        )
 
     # Top workspace toolbar: Module selector + Voice Assistant CTA + Profile Readiness
     module = st.session_state["farmer_module"]

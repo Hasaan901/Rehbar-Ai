@@ -9,6 +9,7 @@ from __future__ import annotations
 from html import escape
 import streamlit as st
 
+from services.auth import get_session_user
 from services.voice.audio import compute_audio_digest
 from services.voice.cloud_speech import (
     speech_backend_status,
@@ -131,6 +132,9 @@ def render(language: str, *, user_display_name: str = "", modal: bool = False) -
         elif tts_res.error_message:
             st.warning(tts_res.error_message)
 
+    if modal:
+        return
+
     # Optional voice or text input to express intent
     with st.container(border=True):
         st.caption(f"🎙️ {c['voice_or_type']}")
@@ -178,5 +182,8 @@ def render(language: str, *, user_display_name: str = "", modal: bool = False) -
 
 
 @st.dialog("Rehbar AI Assistant", width="medium")
-def open_welcome_popup(language: str, *, user_display_name: str = "") -> None:
+def open_welcome_popup(language: str, *, owner_id: str, user_display_name: str = "") -> None:
+    user = get_session_user(st.session_state)
+    if user is None or user.id != owner_id:
+        st.rerun()
     render(language, user_display_name=user_display_name, modal=True)
